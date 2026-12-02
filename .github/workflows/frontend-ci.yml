@@ -104,23 +104,17 @@ jobs:
       # Same version as frontend-deploy.yml; change both together.
       VERCEL_CLI: vercel@59.1.4
     steps:
-      # A team scope is passed as teamId; a personal account needs none.
-      - name: Check the token against the Vercel API
-        run: |
-          set -euo pipefail
-          scope=""
-          case "$VERCEL_ORG_ID" in team_*) scope="?teamId=$VERCEL_ORG_ID" ;; esac
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VERCEL_TOKEN" \
-            "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID$scope")
-          echo "Vercel API answered HTTP $code for the project."
-          case "$code" in
-            200) ;;
-            401|403) echo "::error::VERCEL_TOKEN is rejected or has no access to the project."; exit 1 ;;
-            404) echo "::error::VERCEL_PROJECT_ID or VERCEL_ORG_ID does not name a project this token can see."; exit 1 ;;
-            *) echo "::error::Unexpected answer from the Vercel API (HTTP $code)."; exit 1 ;;
-          esac
+      - name: Checkout code
+        uses: actions/checkout@v7
 
+      # Reports length, prefix, whitespace and a one-way fingerprint per secret,
+      # then the HTTP answers for the token alone, its teams and the project.
+      - name: Diagnose the Vercel credentials
+        run: bash .github/scripts/check-vercel-token.sh
+
+      # Runs even when the diagnosis fails, so one run shows both views.
       - name: Check the token with the pinned Vercel CLI
+        if: always()
         run: npx --yes "$VERCEL_CLI" whoami
 
   yaml-lint:
