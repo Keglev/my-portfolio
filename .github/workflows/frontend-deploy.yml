@@ -35,8 +35,10 @@ permissions:
   contents: read
 
 env:
-  # Pinned: the CLI receives the deploy token, so its version is a reviewed choice.
-  VERCEL_CLI: vercel@68.2.0
+  # Pinned to the last version that deployed this project (2026-08-18). 68.x,
+  # the native-binary CLI published 2026-12-01, rejected the same unexpired
+  # token. Upgrade through a reviewed pull request once a deploy proves it.
+  VERCEL_CLI: vercel@59.1.4
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
@@ -62,10 +64,12 @@ jobs:
       - name: Set up Node.js and install dependencies
         uses: ./.github/actions/node-setup
 
+      # The CLI reads VERCEL_TOKEN from the step environment: never a command
+      # line (process listings), never the job environment (npm install scripts).
       - name: Pull the Vercel production settings
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx --yes "$VERCEL_CLI" pull --yes --environment=production --token "$VERCEL_TOKEN"
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment=production
 
       # Without the key the build succeeds and the contact form fails silently in
       # production. Presence is checked; the value is never printed.
@@ -80,12 +84,12 @@ jobs:
       - name: Build with Vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx --yes "$VERCEL_CLI" build --prod --token "$VERCEL_TOKEN"
+        run: npx --yes "$VERCEL_CLI" build --prod
 
       - name: Deploy to production
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx --yes "$VERCEL_CLI" deploy --prebuilt --prod --token "$VERCEL_TOKEN"
+        run: npx --yes "$VERCEL_CLI" deploy --prebuilt --prod
 
       # The custom domain, not the *.vercel.app URL: the platform host can serve
       # a healthy build while the domain assignment is broken. -L follows the
