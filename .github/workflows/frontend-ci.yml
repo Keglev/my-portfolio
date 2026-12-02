@@ -15,7 +15,10 @@
 #
 # FAILURE MODE: a lint error, a high or critical advisory outside the
 # allowlist in scripts/audit-check.js, a failing test, a coverage threshold or
-# a build error fails the frontend job, and build-and-test-frontend with it.
+# a build error fails the frontend job; a Vercel token that the API or the
+# pinned CLI rejects fails vercel-token-check. Either fails
+# build-and-test-frontend, so a broken deploy credential stops a pull request
+# instead of a production deploy.
 # =============================================================================
 name: Frontend CI - Lint, Test & Build
 
@@ -81,6 +84,45 @@ jobs:
           path: coverage/
           retention-days: 7
 
+  # Proves the deploy credential works before anything reaches main. Prints HTTP
+  # status codes and the account name only; the token stays in the step
+  # environment. Skipped where GitHub withholds secrets: fork and Dependabot
+  # pull requests.
+  vercel-token-check:
+    needs: changes
+    if: >-
+      needs.changes.outputs.run == 'true' &&
+      github.actor != 'dependabot[bot]' &&
+      (github.event_name != 'pull_request' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # Same version as frontend-deploy.yml; change both together.
+      VERCEL_CLI: vercel@59.1.4
+    steps:
+      # A team scope is passed as teamId; a personal account needs none.
+      - name: Check the token against the Vercel API
+        run: |
+          set -euo pipefail
+          scope=""
+          case "$VERCEL_ORG_ID" in team_*) scope="?teamId=$VERCEL_ORG_ID" ;; esac
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v9/projects/$VERCEL_PROJECT_ID$scope")
+          echo "Vercel API answered HTTP $code for the project."
+          case "$code" in
+            200) ;;
+            401|403) echo "::error::VERCEL_TOKEN is rejected or has no access to the project."; exit 1 ;;
+            404) echo "::error::VERCEL_PROJECT_ID or VERCEL_ORG_ID does not name a project this token can see."; exit 1 ;;
+            *) echo "::error::Unexpected answer from the Vercel API (HTTP $code)."; exit 1 ;;
+          esac
+
+      - name: Check the token with the pinned Vercel CLI
+        run: npx --yes "$VERCEL_CLI" whoami
+
   yaml-lint:
     needs: changes
     if: needs.changes.outputs.run == 'true'
@@ -88,24 +130,26 @@ jobs:
 
   # The one required check of this claimant. Passes when the gate says the pull
   # request is not frontend work; otherwise requires the frontend job, and the
-  # YAML lint to succeed or skip.
+  # token check and the YAML lint to succeed or skip.
   build-and-test:
     name: build-and-test-frontend
-    needs: [changes, frontend, yaml-lint]
+    needs: [changes, frontend, vercel-token-check, yaml-lint]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require the frontend job and the YAML lint
+      - name: Require the frontend job, the token check and the YAML lint
         env:
           GATE: ${{ needs.changes.result }}
           RUN: ${{ needs.changes.outputs.run }}
           FRONTEND: ${{ needs.frontend.result }}
+          TOKEN_CHECK: ${{ needs.vercel-token-check.result }}
           YAML_LINT: ${{ needs.yaml-lint.result }}
         run: |
           set -eu
-          echo "gate=$GATE/$RUN frontend=$FRONTEND yaml-lint=$YAML_LINT"
+          echo "gate=$GATE/$RUN frontend=$FRONTEND token-check=$TOKEN_CHECK yaml-lint=$YAML_LINT"
           [ "$GATE" = "success" ] || exit 1
           [ "$RUN" = "false" ] && exit 0
           [ "$FRONTEND" = "success" ] || exit 1
+          case "$TOKEN_CHECK" in success|skipped) ;; *) exit 1 ;; esac
           case "$YAML_LINT" in success|skipped) ;; *) exit 1 ;; esac

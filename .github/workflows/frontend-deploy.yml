@@ -37,7 +37,8 @@ permissions:
 env:
   # Pinned to the last version that deployed this project (2026-08-18). 68.x,
   # the native-binary CLI published 2026-12-01, rejected the same unexpired
-  # token. Upgrade through a reviewed pull request once a deploy proves it.
+  # token. Upgrade through a reviewed pull request once a deploy proves it;
+  # frontend-ci.yml checks the token with the same version, change both.
   VERCEL_CLI: vercel@59.1.4
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
