@@ -102,7 +102,7 @@ jobs:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       # Same version as frontend-deploy.yml; change both together.
-      VERCEL_CLI: vercel@59.1.4
+      VERCEL_CLI: vercel@68.2.0
     steps:
       - name: Checkout code
         uses: actions/checkout@v7

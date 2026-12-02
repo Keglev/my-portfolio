@@ -35,11 +35,11 @@ permissions:
   contents: read
 
 env:
-  # Pinned to the last version that deployed this project (2026-08-18). 68.x,
-  # the native-binary CLI published 2026-12-01, rejected the same unexpired
-  # token. Upgrade through a reviewed pull request once a deploy proves it;
+  # Pinned: the CLI receives the deploy token, so its version is a reviewed
+  # choice. 59.x cannot read project settings with a team-scoped token (it
+  # needs a user or team read first); upgrade through a reviewed pull request.
   # frontend-ci.yml checks the token with the same version, change both.
-  VERCEL_CLI: vercel@59.1.4
+  VERCEL_CLI: vercel@68.2.0
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
