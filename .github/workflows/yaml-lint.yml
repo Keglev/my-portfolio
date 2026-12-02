@@ -1,0 +1,76 @@
+# =============================================================================
+# yaml-lint.yml - YAML hygiene for pull requests (reusable)
+#
+# Usage: called by frontend-ci.yml and docs-pr-check.yml as a job behind their
+#        aggregator; also runnable by hand (workflow_dispatch).
+# Produces: the check-yaml.sh report. The rules and the file scope live in that
+#        script, so there is one place to change either.
+#
+# Both claimants call it because workflow files belong to both families: a pull
+# request confined to one family is reported by that family's claimant alone.
+# Three outcomes: a pull request that changes a YAML file or the script runs the
+# lint over the whole tree; a manual run always lints; anything else skips it,
+# and the caller treats a skip as a pass.
+#
+# FAILURE MODE: a parse error, trailing whitespace or a missing final newline
+# fails the lint job, and the caller's required check with it.
+# =============================================================================
+name: YAML Lint
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Decide whether the lint is relevant
+        id: decide
+        run: |
+          set -euo pipefail
+          case "$GITHUB_EVENT_NAME" in
+            workflow_dispatch) echo "run=true" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            pull_request) ;;
+            *) echo "run=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          changed=$(git diff --name-only HEAD^ HEAD)
+          relevant=$(grep -E '\.ya?ml$|^\.github/scripts/check-yaml\.sh$' <<< "$changed" || true)
+          if [ -n "$relevant" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No YAML file changed; the YAML lint is skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  yaml-lint:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      # Pinned: a parser that changes version changes what the gate means.
+      - name: Install the YAML parser
+        run: npm install -g js-yaml@5.5.0
+
+      - name: Check YAML
+        run: bash .github/scripts/check-yaml.sh
