@@ -12,7 +12,8 @@
 
 ## Status
 
-Accepted (2026-08-17).
+Accepted (2026-08-17). Superseded by
+[ADR-011](ADR-011-claimant-gate-and-tested-commit-deploys.md) (2026-12-02).
 
 Supersedes [ADR-004](ADR-004-three-workflow-cicd.md), whose three-workflow
 sequential chain no longer exists. ADR-004's body is left as the record of
