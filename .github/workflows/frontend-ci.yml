@@ -112,10 +112,11 @@ jobs:
       - name: Diagnose the Vercel credentials
         run: bash .github/scripts/check-vercel-token.sh
 
-      # Runs even when the diagnosis fails, so one run shows both views.
+      # The deploy's first CLI step, against preview settings so no production
+      # values reach a pull-request job. Runs even when the diagnosis fails.
       - name: Check the token with the pinned Vercel CLI
         if: always()
-        run: npx --yes "$VERCEL_CLI" whoami
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment=preview
 
   yaml-lint:
     needs: changes

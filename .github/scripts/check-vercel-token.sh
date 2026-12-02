@@ -10,9 +10,11 @@
 # prefix, whether it contains whitespace or a line break, and a short SHA-256
 # fingerprint (one-way: it identifies a value without revealing it). Then asks
 # the Vercel API three separate questions, so a failure names its cause:
-#   1. /v2/user      - does Vercel accept the token at all?
-#   2. /v2/teams     - which teams can it see, and is VERCEL_ORG_ID one of them?
-#   3. /v9/projects  - can it reach the project in that scope?
+#   1. /v2/user      - is it a personal token? A team-scoped token has no user
+#                      identity and answers 404 not_found, which is fine.
+#   2. /v2/teams     - which teams can it see? Team-scoped tokens may not list
+#                      teams (403); informational only.
+#   3. /v9/projects  - can it reach the project in that scope? This decides.
 # Each answer is reported as HTTP status plus Vercel's error code and message;
 # response bodies are never printed.
 #
@@ -57,11 +59,11 @@ fi
 
 echo "== 1. Token alone"
 call "GET /v2/user" "$api/v2/user"
-if [ "$code" = "200" ]; then
-  echo "Token accepted for account '$(jq -r '.user.username // "?"' "$body")'."
-else
-  echo "::error::Vercel rejects the token itself (no team or project involved)."
-fi
+case "$code" in
+  200) echo "Personal token, accepted for account '$(jq -r '.user.username // "?"' "$body")'." ;;
+  404) echo "No user identity: a team-scoped token. Deploys only need step 3." ;;
+  *) echo "::error::Vercel rejects the token itself (no team or project involved)." ;;
+esac
 
 echo "== 2. Teams visible to the token"
 call "GET /v2/teams" "$api/v2/teams?limit=100"
@@ -72,6 +74,8 @@ if [ "$code" = "200" ]; then
   else
     echo "::warning::VERCEL_ORG_ID is not among the teams this token can see."
   fi
+else
+  echo "The team list is not available to this token; step 3 decides."
 fi
 
 echo "== 3. Project in the configured scope"
