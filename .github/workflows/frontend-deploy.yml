@@ -1,0 +1,107 @@
+# =============================================================================
+# frontend-deploy.yml - build and publish the tested commit to Vercel production
+#
+# Usage: starts by itself when frontend-ci.yml succeeds on a push to main
+#        (workflow_run), or by hand (workflow_dispatch) for the selected ref.
+# Produces: a production deployment on Vercel, served at carloskeglevich.de.
+#
+# Production is deployed only from here; Vercel's Git integration builds
+# preview deployments for pull requests and skips main (vercel.json
+# git.deploymentEnabled). The commit deployed is workflow_run.head_sha, the one
+# CI tested, never "whatever main is now" (ADR-011). `vercel build` reads
+# vercel.json, so redirects are declared once, and the build uses the
+# production environment variables stored in the Vercel project.
+#
+# FAILURE MODE: a missing Web3Forms key in the production environment, a build
+# error, a failed upload or a custom domain that does not answer 200 fails the
+# job; the previous production deployment stays live.
+# =============================================================================
+name: Frontend Deploy - Vercel
+
+on:
+  workflow_run:
+    workflows: ["Frontend CI - Lint, Test & Build"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+# Deploys queue instead of cancelling each other, so every tested commit on
+# main reaches production in order.
+concurrency:
+  group: frontend-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # Pinned: the CLI receives the deploy token, so its version is a reviewed
+  # choice. 59.x cannot read project settings with a team-scoped token (it
+  # needs a user or team read first); upgrade through a reviewed pull request.
+  # frontend-ci.yml checks the token with the same version, change both.
+  VERCEL_CLI: vercel@68.2.0
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    # A dispatch has no workflow_run to inspect and is admitted on the event name.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://carloskeglevich.de
+    steps:
+      - name: Checkout the tested commit
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/node-setup
+
+      # The CLI reads VERCEL_TOKEN from the step environment: never a command
+      # line (process listings), never the job environment (npm install scripts).
+      - name: Pull the Vercel production settings
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes "$VERCEL_CLI" pull --yes --environment=production
+
+      # Without the key the build succeeds and the contact form fails silently in
+      # production. Presence is checked; the value is never printed.
+      - name: Verify the Web3Forms key is set for production
+        run: |
+          if ! grep -qE '^VITE_WEB3FORMS_KEY="?[^"[:space:]]' .vercel/.env.production.local; then
+            echo "::error::VITE_WEB3FORMS_KEY is missing or empty in the Vercel production environment."
+            exit 1
+          fi
+          echo "VITE_WEB3FORMS_KEY is set (value not printed)."
+
+      - name: Build with Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes "$VERCEL_CLI" build --prod
+
+      - name: Deploy to production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes "$VERCEL_CLI" deploy --prebuilt --prod
+
+      # The custom domain, not the *.vercel.app URL: the platform host can serve
+      # a healthy build while the domain assignment is broken. -L follows the
+      # www -> apex redirect.
+      - name: Smoke test the custom domain
+        run: |
+          for attempt in 1 2 3; do
+            status=$(curl -sL -o /dev/null -w '%{http_code}' https://carloskeglevich.de)
+            echo "Attempt $attempt: HTTP $status"
+            [ "$status" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "::error::https://carloskeglevich.de did not answer 200."
+          exit 1

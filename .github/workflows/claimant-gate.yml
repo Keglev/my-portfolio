@@ -1,0 +1,46 @@
+# =============================================================================
+# claimant-gate.yml - decides whether a pull request belongs to the caller
+#
+# Usage: the first job of frontend-ci.yml and docs-pr-check.yml
+#        (`uses: ./.github/workflows/claimant-gate.yml` with a claimant input).
+# Produces: the output `run` (true|false); the rules live in
+#        .github/scripts/claimant-gate.sh.
+#
+# No chain prefix: it serves both chains. No concurrency block: both callers
+# of one pull request share a ref and must not cancel each other.
+#
+# FAILURE MODE: an unknown claimant or a checkout without the parent commit
+# fails the job, and the caller's required check fails with it.
+# =============================================================================
+name: CI Claimant Gate
+
+on:
+  workflow_call:
+    inputs:
+      claimant:
+        type: string
+        required: true
+    outputs:
+      run:
+        value: ${{ jobs.gate.outputs.run }}
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Decide whether the pull request touches this family
+        id: decide
+        env:
+          CLAIMANT: ${{ inputs.claimant }}
+        run: bash .github/scripts/claimant-gate.sh "$CLAIMANT"

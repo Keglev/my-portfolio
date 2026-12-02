@@ -37,9 +37,8 @@ export default defineConfig({
   publicDir: 'public',
 
   build: {
-    // 'dist' is Vite's default and the directory vercel.json and
-    // scripts/prepareVercelOutput.sh both expect. CRA used 'build/', which
-    // is still listed in .gitignore for the same reason.
+    // 'dist' is Vite's default and the outputDirectory vercel.json names;
+    // `vercel build` in frontend-deploy.yml reads it from there.
     outDir: 'dist',
 
     // Sourcemaps are published with the deployed bundle. This is a public
@@ -188,8 +187,7 @@ export default defineConfig({
         '**/src/data/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
-        // Carve-out: detectPipelineScope.js has its own entry further down.
-        '**/scripts/ci/!(detectPipelineScope).js': {
+        '**/scripts/ci/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
         // Carve-out: markedConfig.js has its own entry further down.
@@ -238,18 +236,6 @@ export default defineConfig({
         // violation than the uncovered branches are.
         '**/scripts/docs/build_docs.js': {
           statements: 95, branches: 50, functions: 90, lines: 95,
-        },
-
-        // Branch gap only, and only since the codeRef flag was removed
-        // (ADR-009). The one uncovered branch is the `require.main === module`
-        // CLI guard, which cannot be covered in-process: taking it means
-        // running the file as a child process, and istanbul does not
-        // instrument one. It was under the 85% group until this file shrank
-        // from ~12 branches to 6, at which point the same single unreachable
-        // branch went from 8% of the total to 17%. Nothing became less
-        // tested -- the denominator moved. Every other metric is >= 96.
-        '**/scripts/ci/detectPipelineScope.js': {
-          statements: 96, branches: 83, functions: 100, lines: 95,
         },
 
         // projects.config.js used to hold a 0/0/0/0 entry here, on the

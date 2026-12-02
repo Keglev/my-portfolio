@@ -2,6 +2,9 @@
   "github": {
     "productionBranch": "main"
   },
+  "git": {
+    "deploymentEnabled": { "main": false }
+  },
   "buildCommand": "vite build",
   "outputDirectory": "dist",
   "redirects": [

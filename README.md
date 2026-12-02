@@ -2,8 +2,8 @@
 
 **Bilingual (DE/EN) personal portfolio — React 18, Vite, styled-components, deployed on Vercel**
 
-![CI](https://github.com/Keglev/my-portfolio/actions/workflows/ci.yml/badge.svg)
-![Deploy](https://github.com/Keglev/my-portfolio/actions/workflows/deploy.yml/badge.svg)
+![Frontend CI](https://github.com/Keglev/my-portfolio/actions/workflows/frontend-ci.yml/badge.svg)
+![Deploy](https://github.com/Keglev/my-portfolio/actions/workflows/frontend-deploy.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
 A single-page portfolio presenting my work as a software engineer: an introduction, a career and education strip, a skills overview, a project showcase, a contact form, and legal notices — every section available in German and English. German is the default locale rather than the fallback, because the intended audience is German-speaking recruiters and employers and the site should open in their language.
@@ -32,7 +32,7 @@ The application has no backend of its own. Project data is hand-curated code bun
 
 - **Internationalisation as structure, not string swapping.** i18next with German configured as the default and English as the fallback. Section content lives in translation catalogues rather than in components, so switching language re-renders from data and no component holds a hard-coded sentence.
 - **A two-theme design token system.** Every colour, spacing, and shadow value is a CSS custom property declared twice — once for dark, once under `[data-theme='light']`. Components reference token *names*, so no component needs to know which theme is active. Card-scoped tokens deliberately invert, keeping cards dark on a light page.
-- **Four-workflow conditional CI/CD.** A change-scope resolver decides which downstream work a push actually needs, then dispatches deployment and documentation publishing *in parallel* rather than in sequence. A documentation edit never rebuilds the app; a source change never waits on docs.
+- **CI/CD that deploys exactly what it tested.** Two CI workflows each own one required check and decide from the diff whether their work is needed; deployment and documentation publishing start from the successful CI run and build that same commit. A documentation edit never rebuilds the app; a source change never waits on docs.
 - **A documentation site, generated and published.** Twelve arc42 chapters and nine architecture decision records, built from Markdown by the project's own scripts and deployed to GitHub Pages with a bilingual landing page.
 - **Coverage enforced per file, not in aggregate.** Every measured module carries its own 85% threshold, with a short list of documented exceptions that each name the uncovered mechanism and the cost of covering it. An aggregate percentage would let a well-covered module hide an untested one.
 
@@ -109,9 +109,9 @@ One runner: Vitest, in a jsdom environment, with the istanbul coverage provider.
 
 ## CI/CD & Deployment
 
-Four workflows. `ci.yml` runs lint, the test suite, and coverage on every push and pull request; on a push to `main` it resolves what changed and dispatches `deploy.yml` (always) and `coverage.yml` (only when a source change could have altered the report) at the same time, so deployment and documentation publishing run in parallel. `architecture-docs.yml` sits outside that chain and triggers directly on documentation pushes, which keeps a typo fix out of the build pipeline. Each workflow holds its own concurrency group — a shared one once let a queued documentation run silently cancel the queued deploy, and no build reached production until that was found.
+Two CI workflows report the required checks: `frontend-ci.yml` (lint, dependency audit, tests with coverage, build) and `docs-pr-check.yml` (architecture-site build). Both run on every pull request and skip their work when the diff does not touch their area, so both checks always report. A successful CI run on `main` starts `frontend-deploy.yml` and `docs-deploy.yml`, which build and publish the commit that run tested and its coverage report. The reasoning is recorded in [ADR-011](docs/architecture/09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md).
 
-Deployment ships a prebuilt artifact: GitHub Actions builds the application and hands Vercel a finished `.vercel/output/`, so Vercel performs no build step of its own. The result is smoke-tested against the live domain rather than the generated `*.vercel.app` URL, because a healthy build behind broken DNS should fail the deploy, not pass it.
+Vercel builds a preview deployment for every pull request; production is deployed only from GitHub Actions with a pinned Vercel CLI. The result is smoke-tested against the live domain rather than the generated `*.vercel.app` URL, because a healthy build behind broken DNS should fail the deploy, not pass it.
 
 ---
 
