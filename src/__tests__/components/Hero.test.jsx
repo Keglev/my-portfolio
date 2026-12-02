@@ -32,7 +32,7 @@ describe('Hero', () => {
 
     render(<Hero />);
 
-    expect(screen.getByRole('link', { name: 'hero.ctaCv' })).toHaveAttribute('href', '/Carlos_Keglevich_Lebenslauf_DE.pdf');
+    expect(screen.getByRole('link', { name: 'hero.ctaCv' })).toHaveAttribute('href', '/Carlos_Keglevich_Java_Entwickler.pdf');
   });
 
   it('should scroll to the Projects section when the primary CTA is clicked', () => {

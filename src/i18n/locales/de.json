@@ -1,6 +1,6 @@
 {
   "name": "Carlos Keglevich",
-  "title": "Software Engineer",
+  "title": "Java-Entwickler",
   "about": "Über mich",
   "projects": "Projekte",
   "footerMessage": "Design & Entwicklung von",
@@ -25,18 +25,20 @@
     "careerHeading": "Werdegang im Überblick",
     "educationHeading": "Bildung & Zertifizierung",
     "career": [
-      "11.2024 – heute · SmartSupplyPro — Full-Stack-Entwicklung (Java/Spring Boot, React), eigenes Produktivprojekt",
-      "04.2023 – 08.2025 · Duagon GmbH — Maschinenbediener & Software-Analyst, Elektronikfertigung",
-      "03.2019 – 09.2021 · K&K Brands (USA/Brasilien) — Einkäufer & Datenanalyst, internationaler Handel",
-      "02.2018 – 12.2018 · Alcon-Novartis (USA) — Produktion & Prozessoptimierung",
-      "05.2015 – 11.2017 · Thriftshopper (USA) — Logistik",
-      "10.2005 – 03.2015 · Polícia Civil (Brasilien) — Kriminalermittler"
+      "11.2024 – heute · Eigenständige Praxisprojekte — Wartungsassistent, StockEase, SmartSupplyPro (Java/Spring Boot, Angular, React)",
+      "04.2023 – 11.2025 · duagon Germany GmbH, Nürnberg — Operator Selective Soldering, Elektronikfertigung",
+      "10.2022 – 03.2023 · Umzug nach Deutschland, Deutsch-Intensivkurs",
+      "03.2019 – 09.2022 · K&K Brands (USA/Brasilien) — Einkäufer & Datenanalyst",
+      "02.2018 – 12.2018 · Alcon-Novartis (USA) — Produktionsmitarbeiter, Medizintechnikfertigung",
+      "03.2015 – 11.2017 · Thriftshopper (USA) — Datenanalyst & Einkaufsassistent",
+      "10.2005 – 03.2015 · Polizei, Goiânia (Brasilien) — Kriminalfallermittler"
     ],
     "educationItems": [
-      "B.A. Betriebswirtschaftslehre (BWL) — PUCRS, Brasilien · KMK-anerkannt in Deutschland",
-      "Anwendungs- und Datenbankentwicklung — Comcave College, Deutschland (2025–2026)",
-      "Oracle Java SE Zertifizierung (OCA/OCP) — in Vorbereitung",
-      "Full-Stack-Entwicklung — DIO (2023–2024)"
+      "AWS Certified Developer – Associate (DVA-C03) — Zertifikat in Vorbereitung (IBB, 2026)",
+      "Oracle Java SE (OCA/OCP) — Zertifikat in Vorbereitung (2026)",
+      "Anwendungs- und Datenbankentwicklung — Comcave College, Fürth (12.2025 – 05.2026, Note 1,0)",
+      "Full-Stack-Entwicklung (Bootcamp) — Digital Innovation One (2024)",
+      "B.A. Betriebswirtschaftslehre (BWL) — PUCRS, Brasilien · KMK-anerkannt in Deutschland"
     ]
   },
   "viewOnGithub": "Auf GitHub ansehen",
@@ -50,7 +52,7 @@
     "impressumHeading": "Impressum",
     "impressumContent": "<p>Angaben gemäß § 5 DDG (ehem. TMG)</p><p>Carlos Keglevich</p><p><strong>Kontakt:</strong><br/>E-Mail: Bitte klicken Sie auf das Brief-Icon, um zu kontaktieren</p><p><strong>Verantwortlich für den Inhalt:</strong><br/>Carlos Keglevich</p><h4>Haftung für Inhalte</h4><p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen.</p><h4>Haftung für Links</h4><p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.</p><h4>Urheberrecht</h4><p>Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht.</p>",
     "datenschutzHeading": "Datenschutzerklärung",
-    "datenschutzContent": "<p>Diese Website respektiert Ihre Privatsphäre. Es werden keine personenbezogenen Daten aktiv erhoben, gespeichert oder ohne Ihre Einwilligung weitergegeben.</p><p>Die Website verwendet keine Cookies, Analysen oder Tracking-Dienste. Serverprotokolle können automatisch vom Hosting-Anbieter zu Sicherheits- und Leistungszwecken erhoben werden und werden innerhalb eines angemessenen Zeitraums automatisch gelöscht.</p><p>Wenn Sie mich per E-Mail kontaktieren, werden die von Ihnen bereitgestellten Informationen (z. B. Name, E-Mail-Adresse und Nachricht) ausschließlich verarbeitet, um Ihre Anfrage zu beantworten.</p><p>Zuletzt aktualisiert: Oktober 2025</p>"
+    "datenschutzContent": "<p><strong>Verantwortlich:</strong> Carlos Keglevich, Fürth. Kontakt über das Kontaktformular auf dieser Website.</p><h4>Hosting</h4><p>Diese Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, gehostet. Beim Aufruf der Website verarbeitet Vercel technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser- und Systeminformationen), um die Website auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung). Vercel ist unter dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission und ergänzend auf die EU-Standardvertragsklauseln.</p><h4>Reichweitenmessung und Ladezeiten</h4><p>Diese Website nutzt Vercel Web Analytics und Vercel Speed Insights. Beide Dienste setzen keine Cookies und speichern keine Kennungen, mit denen Besucher wiedererkannt oder seitenübergreifend verfolgt werden können. Erfasst werden anonyme Datenpunkte wie aufgerufene Seite, Referrer, Land, Browser, Gerätetyp, Betriebssystem und Ladezeiten; ausgewertet wird nur in aggregierter Form. Zweck ist zu erkennen, welche Inhalte genutzt werden und wie schnell die Website lädt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p><h4>Kontaktformular</h4><p>Wenn Sie das Kontaktformular nutzen, werden Name, E-Mail-Adresse und Nachricht über den Dienst Web3Forms (web3forms.com) an mein E-Mail-Postfach weitergeleitet und ausschließlich zur Beantwortung Ihrer Anfrage verarbeitet. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit mit Wirkung für die Zukunft widerrufen können. Die Daten werden gelöscht, sobald die Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p><h4>Ihre Rechte</h4><p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde, für Bayern beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA).</p><p>Stand: Dezember 2026</p>"
   },
   "hero": {
     "eyebrow": "Java · Spring Boot · Full-Stack · Fürth",

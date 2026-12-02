@@ -3,17 +3,15 @@
  * @module data/cvAssets.config
  * @summary Language -> CV PDF asset path mapping.
  * @enterprise Single source of truth for the locale-conditional CV
- * download, per the i18n standing decision: the mapping lives in one
- * place, not scattered ternaries. Previously duplicated independently in
- * Hero.js and SidebarMenu.js, which had drifted to two different matching
- * rules (exact 'de' equality vs. a 'de' prefix check) -- a real
- * inconsistency for regional codes like 'de-DE'. getCvFile() standardizes
- * on the prefix check so both consumers resolve regional German variants
- * to the German PDF.
+ * download: Hero and SidebarMenu both resolve the file here, so a regional
+ * code such as 'de-DE' gets the same file from both buttons; getCvFile()
+ * uses a prefix check for that reason. Superseded file names redirect to
+ * these paths (vercel.json for preview builds, scripts/prepareVercelOutput.sh
+ * for production builds).
  */
 
 const CV_ASSETS = {
-  de: '/Carlos_Keglevich_Lebenslauf_DE.pdf',
+  de: '/Carlos_Keglevich_Java_Entwickler.pdf',
   en: '/Carlos_Keglevich_CV_EN.pdf',
 };
 

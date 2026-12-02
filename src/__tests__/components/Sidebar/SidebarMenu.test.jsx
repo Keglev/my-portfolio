@@ -43,7 +43,7 @@ describe('SidebarMenu', () => {
 
     expect(screen.getByRole('link', { name: /lebenslauf herunterladen/i })).toHaveAttribute(
       'href',
-      '/Carlos_Keglevich_Lebenslauf_DE.pdf'
+      '/Carlos_Keglevich_Java_Entwickler.pdf'
     );
   });
 
