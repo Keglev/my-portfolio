@@ -22,7 +22,7 @@ const skillGroups = [
     id: 'backend',
     titleKey: 'skillsSection.backend',
     descKey: 'skillsSection.backendDesc',
-    items: ['Java 17/21', 'Spring Boot 4', 'Spring Modulith', 'Spring Security', 'Keycloak / OAuth2 / JWT', 'Hibernate / JPA', 'REST APIs', 'OpenAPI / Swagger', 'Flyway'],
+    items: ['Java 21', 'Spring Boot 4', 'Spring Modulith', 'Spring Security', 'Keycloak / OAuth2 / JWT', 'Hibernate / JPA', 'REST APIs', 'OpenAPI / Swagger', 'Flyway'],
   },
   {
     id: 'ai',
@@ -40,7 +40,7 @@ const skillGroups = [
     id: 'devops',
     titleKey: 'skillsSection.devops',
     descKey: 'skillsSection.devopsDesc',
-    items: ['Docker', 'Docker Compose', 'GitHub Actions (CI/CD)', 'Maven', 'Vite', 'JUnit 5', 'Mockito', 'Testcontainers', 'Vitest', 'Playwright', 'JaCoCo'],
+    items: ['Docker', 'Docker Compose', 'Nginx', 'GitHub Actions (CI/CD)', 'Trivy', 'Maven', 'Vite', 'JUnit 5', 'Mockito', 'Testcontainers', 'Vitest', 'Playwright', 'JaCoCo'],
   },
   {
     id: 'databases',
