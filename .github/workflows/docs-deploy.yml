@@ -1,0 +1,122 @@
+# =============================================================================
+# docs-deploy.yml - publish the coverage report and the architecture site
+#
+# Usage: starts by itself when frontend-ci.yml succeeds on a push to main
+#        (workflow_run: coverage), on pushes to main that touch the docs family
+#        (push: architecture site), or by hand (workflow_dispatch: both).
+# Produces: gh-pages/coverage/ and the architecture site at the gh-pages root,
+#        served at keglev.github.io/my-portfolio/.
+#
+# The coverage job publishes the report of the CI run that triggered it,
+# downloaded by run id, so the report always matches the commit that was
+# tested and deployed. Both jobs share the job-level gh-pages concurrency group
+# so their pushes to gh-pages never race. The coverage publish is confined to
+# coverage/; the architecture publish keeps other files (keep_files), so
+# neither deletes the other's output.
+#
+# FAILURE MODE: a missing artifact, a docs build error or a rejected push to
+# gh-pages fails the job; the previously published pages stay online.
+# =============================================================================
+name: Docs Deploy - GitHub Pages
+
+on:
+  workflow_run:
+    workflows: ["Frontend CI - Lint, Test & Build"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish-coverage:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # A manual run has no triggering CI run: it takes the newest successful
+      # push run on main instead.
+      - name: Resolve the CI run that produced the report
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list --workflow frontend-ci.yml --branch main --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          fi
+          [ -n "$RUN_ID" ] || { echo "::error::No successful CI run on main to publish."; exit 1; }
+          echo "run-id=$RUN_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Download the coverage report
+        uses: actions/download-artifact@v7
+        with:
+          name: coverage-report
+          path: site/coverage
+          run-id: ${{ steps.source.outputs.run-id }}
+          github-token: ${{ github.token }}
+
+      # The report has its own page shell, so the docs header never appears on
+      # it; the script adds one link back and is idempotent.
+      - name: Add the back-to-docs link
+        run: node scripts/ci/injectBackLink.js site/coverage/index.html
+
+      - name: Publish coverage to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ github.token }}
+          publish_dir: ./site/coverage
+          destination_dir: coverage
+          publish_branch: gh-pages
+          commit_message: "docs: publish coverage report"
+
+  publish-architecture:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/node-setup
+
+      - name: Build the architecture site
+        run: npm run docs:build
+
+      # keep_files below means this publish never deletes coverage/, and a page
+      # removed from docs/ stays on gh-pages until removed there by hand.
+      - name: Publish the architecture site to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ github.token }}
+          publish_dir: ./docs
+          exclude_assets: '.github,coverage'
+          keep_files: true
+          publish_branch: gh-pages
+          commit_message: "docs: publish architecture site"

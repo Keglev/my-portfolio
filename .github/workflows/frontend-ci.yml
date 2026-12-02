@@ -1,0 +1,111 @@
+# =============================================================================
+# frontend-ci.yml - lint, audit, test and build the site (CI claimant)
+#
+# Usage: runs on every pull request to main, on pushes to main that touch the
+#        frontend family, and by hand (workflow_dispatch).
+# Produces: the required check build-and-test-frontend and, on every run, the
+#        coverage-report artifact. A successful run on a push to main starts
+#        frontend-deploy.yml and docs-deploy.yml (workflow_run), which build
+#        and publish exactly the commit tested here (ADR-011).
+#
+# Every pull request runs this workflow, docs-only ones included, so the
+# required check always reports; the `changes` job decides whether the real
+# work runs (claimant-gate.sh). The push filter repeats that script's frontend
+# family: everything outside docs/.
+#
+# FAILURE MODE: a lint error, a high or critical advisory outside the
+# allowlist in scripts/audit-check.js, a failing test, a coverage threshold or
+# a build error fails the frontend job, and build-and-test-frontend with it.
+# =============================================================================
+name: Frontend CI - Lint, Test & Build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+  workflow_dispatch:
+
+# Pull requests cancel their superseded runs; runs on main never cancel each
+# other, because each one may start a deploy.
+concurrency:
+  group: frontend-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    uses: ./.github/workflows/claimant-gate.yml
+    with:
+      claimant: frontend
+
+  frontend:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/node-setup
+
+      - name: Lint
+        run: npm run lint
+
+      # Before the tests: a blocking advisory is not worth three minutes of test
+      # time to reach. It can fail on an unchanged tree when an advisory is
+      # published; the answer is an upgrade or a reasoned allowlist entry.
+      - name: Audit dependencies
+        run: npm run audit:ci
+
+      # All test and coverage settings live in vite.config.js, so this step
+      # carries no flags and cannot drift from a local run.
+      - name: Run tests with coverage
+        run: npm run test:coverage
+
+      # Proves the bundle builds. The deploy builds again with Vercel's project
+      # settings and secrets; this build ships nowhere.
+      - name: Build
+        run: npm run build
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+  yaml-lint:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    uses: ./.github/workflows/yaml-lint.yml
+
+  # The one required check of this claimant. Passes when the gate says the pull
+  # request is not frontend work; otherwise requires the frontend job, and the
+  # YAML lint to succeed or skip.
+  build-and-test:
+    name: build-and-test-frontend
+    needs: [changes, frontend, yaml-lint]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require the frontend job and the YAML lint
+        env:
+          GATE: ${{ needs.changes.result }}
+          RUN: ${{ needs.changes.outputs.run }}
+          FRONTEND: ${{ needs.frontend.result }}
+          YAML_LINT: ${{ needs.yaml-lint.result }}
+        run: |
+          set -eu
+          echo "gate=$GATE/$RUN frontend=$FRONTEND yaml-lint=$YAML_LINT"
+          [ "$GATE" = "success" ] || exit 1
+          [ "$RUN" = "false" ] && exit 0
+          [ "$FRONTEND" = "success" ] || exit 1
+          case "$YAML_LINT" in success|skipped) ;; *) exit 1 ;; esac

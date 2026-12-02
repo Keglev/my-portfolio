@@ -1,0 +1,76 @@
+# =============================================================================
+# docs-pr-check.yml - build the architecture site for pull requests (CI claimant)
+#
+# Usage: runs on every pull request to main and by hand (workflow_dispatch).
+# Produces: the required check build-and-test-docs. Nothing is published; the
+#        site is published from main by docs-deploy.yml.
+#
+# Every pull request runs this workflow so the required check always reports;
+# the `changes` job decides whether the docs build runs (claimant-gate.sh). A
+# broken template or Markdown file is caught here instead of on main.
+#
+# FAILURE MODE: a docs build error (missing template, unreadable page) fails
+# the docs job, and build-and-test-docs with it.
+# =============================================================================
+name: Docs PR Check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: docs-pr-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    uses: ./.github/workflows/claimant-gate.yml
+    with:
+      claimant: docs
+
+  docs:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js and install dependencies
+        uses: ./.github/actions/node-setup
+
+      - name: Build the architecture site
+        run: npm run docs:build
+
+  yaml-lint:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    uses: ./.github/workflows/yaml-lint.yml
+
+  # The one required check of this claimant; same rules as
+  # build-and-test-frontend in frontend-ci.yml.
+  build-and-test:
+    name: build-and-test-docs
+    needs: [changes, docs, yaml-lint]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require the docs job and the YAML lint
+        env:
+          GATE: ${{ needs.changes.result }}
+          RUN: ${{ needs.changes.outputs.run }}
+          DOCS: ${{ needs.docs.result }}
+          YAML_LINT: ${{ needs.yaml-lint.result }}
+        run: |
+          set -eu
+          echo "gate=$GATE/$RUN docs=$DOCS yaml-lint=$YAML_LINT"
+          [ "$GATE" = "success" ] || exit 1
+          [ "$RUN" = "false" ] && exit 0
+          [ "$DOCS" = "success" ] || exit 1
+          case "$YAML_LINT" in success|skipped) ;; *) exit 1 ;; esac

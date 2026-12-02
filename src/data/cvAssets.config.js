@@ -6,8 +6,7 @@
  * download: Hero and SidebarMenu both resolve the file here, so a regional
  * code such as 'de-DE' gets the same file from both buttons; getCvFile()
  * uses a prefix check for that reason. Superseded file names redirect to
- * these paths (vercel.json for preview builds, scripts/prepareVercelOutput.sh
- * for production builds).
+ * these paths through the redirects in vercel.json.
  */
 
 const CV_ASSETS = {
