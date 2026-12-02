@@ -20,7 +20,8 @@ import { useTranslation } from 'react-i18next';
 
 const baseProject = {
   slug: 'demo',
-  displayName: 'Demo Project',
+  displayNameEn: 'Demo Project',
+  displayNameDe: 'Demo-Projekt',
   summaryEn: 'english summary',
   summaryDe: 'deutsche Zusammenfassung',
   tech: ['React', 'Jest'],
@@ -57,6 +58,15 @@ describe('ProjectCard', () => {
     expect(screen.queryByText('english summary')).toBeNull();
   });
 
+  it('should render the German project name as the title when the language is de', () => {
+    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'de' } });
+
+    render(<ProjectCard project={baseProject} index={0} />);
+
+    expect(screen.getByRole('heading', { name: 'Demo-Projekt' })).toBeInTheDocument();
+    expect(screen.queryByText('Demo Project')).toBeNull();
+  });
+
   it('should select the dark English preview image when the language is English', () => {
     useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
 
@@ -70,7 +80,7 @@ describe('ProjectCard', () => {
 
     render(<ProjectCard project={baseProject} index={0} />);
 
-    expect(screen.getByAltText('Demo Project preview')).toHaveAttribute('src', '/projects/demo-dark-de.png');
+    expect(screen.getByAltText('Demo-Projekt preview')).toHaveAttribute('src', '/projects/demo-dark-de.png');
   });
 
   it('should render only the repo link when no optional links are present', () => {
@@ -157,7 +167,7 @@ describe('ProjectCard', () => {
     // The card picks a screenshot by active theme first, then by language.
     // Every step below the first exists so that one missing asset degrades to
     // a slightly-wrong-but-correct-looking image instead of an empty card.
-    const imageOf = () => screen.getByAltText('Demo Project preview').getAttribute('src');
+    const imageOf = () => screen.getByRole('img').getAttribute('src');
 
     beforeEach(() => {
       window.localStorage.clear();

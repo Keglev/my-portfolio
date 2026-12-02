@@ -22,9 +22,9 @@ vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k, def) => def ||
 // project added without one still renders instead of collapsing the list.
 vi.mock('../../data/projects.config', () => ({
   default: [
-    { slug: 'proj-a', displayName: 'Proj A' },
-    { slug: 'proj-b', displayName: 'Proj B' },
-    { displayName: 'Proj C (no slug yet)' },
+    { slug: 'proj-a', displayNameEn: 'Proj A' },
+    { slug: 'proj-b', displayNameEn: 'Proj B' },
+    { displayNameEn: 'Proj C (no slug yet)' },
   ],
 }));
 

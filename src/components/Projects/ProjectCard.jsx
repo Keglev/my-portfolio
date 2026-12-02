@@ -35,6 +35,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
   // then to the dark English image so a missing light asset never breaks a card.
   const { theme } = useTheme();
   const lang = (i18n.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+  const title = lang === 'de' ? project.displayNameDe : project.displayNameEn;
   const themeSet = (project.images && project.images[theme]) || {};
   const imageSrc =
     themeSet[lang] ||
@@ -47,7 +48,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
     const img = e.currentTarget;
     if (img.getAttribute('data-fallback') !== '1') {
       img.setAttribute('data-fallback', '1');
-      img.src = generatePlaceholderSVGDataUrl(project.displayName);
+      img.src = generatePlaceholderSVGDataUrl(title);
     }
     setLoadedImages(prev => ({ ...prev, [index]: true }));
   };
@@ -57,7 +58,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
       <div className="image-wrap">
         <img
           src={imageSrc}
-          alt={project.displayName + ' preview'}
+          alt={title + ' preview'}
           className={'project-image ' + (loadedImages[index] ? 'loaded' : '')}
           loading="lazy"
           onLoad={() => setLoadedImages(prev => ({ ...prev, [index]: true }))}
@@ -65,7 +66,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
         />
       </div>
       <div className="project-content">
-        <h3>{project.displayName}</h3>
+        <h3>{title}</h3>
         <ProjectSummary project={project} language={i18n.language} />
         <div className="technologies">
           {project.tech.map((word, idx) => (
