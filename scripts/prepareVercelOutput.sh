@@ -33,11 +33,15 @@ cp -r dist/* .vercel/output/static/
 mkdir -p .vercel/output/functions || true
 
 # Vercel Build Output API v3 routing config.
+# Prebuilt deploys ignore vercel.json, so its redirects are repeated here and
+# must stay in step with it: without the route, the catch-all below would
+# answer a superseded CV URL with index.html instead of a 308.
 # "handle": "filesystem" serves real static files first; the catch-all
 # routes all other paths to index.html to support client-side routing.
 printf '%s\n' '{' \
   '  "version": 3,' \
   '  "routes": [' \
+  '    { "src": "^/Carlos_Keglevich_Lebenslauf_DE\\.pdf$", "status": 308, "headers": { "Location": "/Carlos_Keglevich_Java_Entwickler.pdf" } },' \
   '    { "handle": "filesystem" },' \
   '    { "src": "\\/(.*)", "dest": "/index.html" }' \
   '  ]' \
