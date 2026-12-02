@@ -1,0 +1,398 @@
+<!--
+  File: header.html
+  Summary: Shared page shell (DOCTYPE, head, body open, site header)
+    assembled into every generated docs page by build_docs.js via
+    scripts/docs/lib/renderPages.js.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Replaced at build time: full page title set by each consumer (page vs. landing) -->
+  <title>ADR-011: Claimant Gates and Tested-Commit Deploys — my-portfolio docs</title>
+
+  <!-- Set the theme before paint to avoid a flash. Dark is the fallback
+       default, mirroring src/context/ThemeContext.js's own no-storage
+       fallback -- see docs/_theme/js/docs.js for the storage key. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("portfolio-docs-theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Path adjusted at build time for pages nested below docs/ root (see adjustTemplate in scripts/docs/lib/renderPages.js) -->
+  <link rel="stylesheet" href="../../_theme/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- --- Site header: breadcrumb + language switch + theme toggle + external nav --- -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__title" href="https://keglev.github.io/">Portfolio</a>
+      <span class="site-header__sep">/</span>
+      <!-- href adjusted at build time for subdirectory pages -->
+      <a class="site-header__title" href="../../index.html">my-portfolio</a>
+      <span class="site-header__sep">/</span>
+      <span class="site-header__section">Docs</span>
+      <div class="site-header__spacer"></div>
+      <nav aria-label="Docs navigation">
+        <ul class="site-header__nav">
+          <!-- No trailing arrow glyph: U+2197 has an emoji presentation form and
+               renders in colour on some platforms, which the zero-emoji rule for
+               docs output excludes. target/rel already carry the "opens elsewhere"
+               semantics for assistive tech. -->
+          <li><a href="https://github.com/Keglev/my-portfolio" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <!-- Hrefs resolved at runtime by docs.js against the current page's translated twin, if any -->
+      <span class="lang-switch">
+        <a href="../../index.html" aria-current="true">EN</a>
+        <a href="../../index-de.html">DE</a>
+      </span>
+      <button class="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle light or dark theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+<!--
+  File: page.html
+  Summary: Doc-page body partial (TOC sidebar + article + client-side
+    Mermaid/TOC-highlight/nav-active scripts), assembled between
+    header.html and footer.html by build_docs.js.
+-->
+
+  <!-- --- Doc layout: sticky TOC sidebar + article --- -->
+  <div class="doc-layout" id="main">
+
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="doc-toc__label">On this page</p>
+      <!-- Replaced at build time by tocBuilder.buildToc() (see
+           scripts/docs/lib/tocBuilder.js); empty string when the page
+           has fewer than two headings -->
+      <ul class="doc-toc__list">
+  <li><a href="#table-of-contents">Table of Contents</a></li>
+  <li><a href="#status">Status</a></li>
+  <li><a href="#context">Context</a></li>
+  <li><a href="#decision">Decision</a></li>
+  <li><a href="#consequences">Consequences</a></li>
+  <li><a href="#references">References</a></li>
+</ul>
+    </aside>
+
+    <article class="article">
+      <!-- Replaced at build time by renderPages.convertMd() (see
+           scripts/docs/lib/renderPages.js) -->
+      <h1 id="adr-011-claimant-gates-and-tested-commit-deploys">ADR-011: Claimant Gates and Tested-Commit Deploys</h1>
+<p><a href="index.html">← Decisions index</a></p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#status">Status</a></li>
+<li><a href="#context">Context</a></li>
+<li><a href="#decision">Decision</a></li>
+<li><a href="#consequences">Consequences</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Accepted (2026-12-02).</p>
+<p>Supersedes <a href="ADR-010-four-workflow-dispatch-topology.html">ADR-010</a>.</p>
+<h2 id="context">Context</h2>
+<p>The four-workflow topology of ADR-010 had three weaknesses:</p>
+<ul>
+<li><strong>The deploy did not build the tested commit.</strong> <code>ci.yml</code> dispatched
+<code>deploy.yml</code> with <code>--ref main</code>, so the deploy built whatever <code>main</code> was when
+it started. A second push landing in between shipped a commit that had not
+passed CI.</li>
+<li><strong>Production was deployed twice.</strong> The repository is connected to Vercel&#39;s
+Git integration, which also built and deployed <code>main</code> on every push, next to
+the prebuilt deploy from GitHub Actions. Whichever finished last was live.</li>
+<li><strong>The coverage publish could pick the wrong report.</strong> <code>coverage.yml</code> took
+the newest successful CI run of any event, which could be a pull-request run.</li>
+</ul>
+<p>The same structure also made every documentation-only pull request run the
+full test suite, because one workflow owned the only required check.</p>
+<h2 id="decision">Decision</h2>
+<p>The pipeline follows the claimant pattern used in the inventory-service and
+maintenance-assistant repositories.</p>
+<p><strong>Two claimants, two required checks.</strong> <code>frontend-ci.yml</code> reports
+<code>build-and-test-frontend</code>; <code>docs-pr-check.yml</code> reports <code>build-and-test-docs</code>.
+Both run on every pull request, so both checks always report. Their first job
+calls the reusable <code>claimant-gate.yml</code>, whose script
+(<code>.github/scripts/claimant-gate.sh</code>) decides from the pull request&#39;s diff
+whether the family is touched; when it is not, the other jobs are skipped and
+the aggregator job passes. The docs family is <code>docs/</code>, <code>scripts/docs/</code> and the
+docs workflows; the frontend family is everything outside <code>docs/</code>.
+<code>scripts/docs/</code> belongs to both, because the docs build runs it and its unit
+tests run in the frontend suite.</p>
+<p><strong>Deploys build the tested commit.</strong> <code>frontend-deploy.yml</code> and
+<code>docs-deploy.yml</code> start through <code>workflow_run</code> when the frontend CI run of a
+push to <code>main</code> succeeds. They check out <code>workflow_run.head_sha</code> and download
+the coverage report of that same run by its id. A push that touches only the
+docs family starts <code>docs-deploy.yml</code> directly.</p>
+<p><strong>Vercel builds previews, GitHub Actions deploys production.</strong> <code>vercel.json</code>
+disables Git deployments for <code>main</code>; pull requests keep their preview
+deployments. Production is built with <code>vercel build</code> and uploaded with
+<code>vercel deploy --prebuilt --prod</code>, using a pinned CLI version and the
+production environment variables stored in the Vercel project. <code>vercel build</code>
+reads <code>vercel.json</code>, so redirects and other routing are declared once, for
+previews and production alike.</p>
+<p><strong>Shared YAML lint.</strong> Both claimants call the reusable <code>yaml-lint.yml</code>, which
+parses every YAML file and rejects trailing whitespace and missing final
+newlines.</p>
+<h2 id="consequences">Consequences</h2>
+<p><strong>Positive</strong></p>
+<ul>
+<li>What reaches production is exactly what CI tested.</li>
+<li>One production deploy per push; previews stay available for review.</li>
+<li>A documentation-only pull request skips the frontend suite, and a code-only
+pull request skips the docs build, while both required checks still report.</li>
+<li>The routing configuration lives in one file.</li>
+</ul>
+<p><strong>Negative</strong></p>
+<ul>
+<li>The repository ruleset must require <code>build-and-test-frontend</code> and
+<code>build-and-test-docs</code> instead of <code>lint-and-test</code>.</li>
+<li>The production build depends on the Web3Forms key being set in the Vercel
+project&#39;s production environment; the deploy checks that it is present.</li>
+<li><code>scripts/docs/</code> changes run both claimants.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><code>.github/workflows/frontend-ci.yml</code>, <code>docs-pr-check.yml</code>,
+<code>claimant-gate.yml</code>, <code>yaml-lint.yml</code>, <code>frontend-deploy.yml</code>,
+<code>docs-deploy.yml</code></li>
+<li><code>.github/scripts/claimant-gate.sh</code>, <code>.github/scripts/check-yaml.sh</code></li>
+<li><code>vercel.json</code></li>
+<li><a href="https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#workflow_run">GitHub Docs: Events that trigger workflows, <code>workflow_run</code></a></li>
+<li><a href="https://vercel.com/docs/cli/build">Vercel Docs: Deploying from CI with <code>vercel build</code></a></li>
+</ul>
+
+    </article>
+
+  </div>
+
+  <!-- Mermaid: client-side diagram rendering when the mmdc pre-render was
+       skipped, which is what happens in CI today -- @mermaid-js/mermaid-cli
+       is not installed, so build_mermaid.js exits as a no-op and every
+       diagram on the published site is rendered here, in the browser.
+
+       themeVariables are still explicit rather than the reference theme's
+       mermaid.css approach, but they are now DERIVED FROM the theme tokens
+       at render time instead of being hardcoded dark hex values. Mermaid
+       bakes colours into the SVG when it renders, so a stylesheet cannot
+       restyle a finished diagram: following the theme means re-rendering. -->
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    const SOURCE_ATTR = 'data-diagram-source';
+
+    /** Reads a theme token off :root, resolved for whichever theme is active. */
+    const token = (name, fallback) =>
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+
+    /** '#rgb' / '#rrggbb' -> [r, g, b]. Theme tokens used here are all hex. */
+    function parseHex(value) {
+      let h = value.replace('#', '').trim();
+      if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    }
+
+    /** Blends two hex colours; t = 0 returns a, t = 1 returns b. */
+    function mix(a, b, t) {
+      const [x, y] = [parseHex(a), parseHex(b)];
+      const c = x.map((v, i) => Math.round(v + (y[i] - v) * t));
+      return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Level shading. Diagrams mark nesting depth with `class <nodes> l1..l4`;
+    // the palette for those levels is built here, from --surface toward
+    // --accent, so it inverts with the theme instead of being pinned to one.
+    //
+    // The fractions are not arbitrary. Each step is far enough from its
+    // neighbour to read as a distinct level (contrast ratio ~1.2 between
+    // adjacent steps in both themes) while the darkest step still holds
+    // 5.99:1 against --text in dark and 7.56:1 in light -- WCAG AA on every
+    // level, in both themes, not just at the comfortable end.
+    const LEVEL_STEPS = [0.12, 0.26, 0.40, 0.54];
+
+    function levelClassDefs() {
+      const surface = token('--surface', '#1A1D2E');
+      const accent = token('--accent', '#3B82F6');
+      const heading = token('--heading', '#F8FAFC');
+      const text = token('--text', '#E2E8F0');
+
+      return LEVEL_STEPS.map((step, i) =>
+        `  classDef l${i + 1} fill:${mix(surface, accent, step)},` +
+        `stroke:${mix(accent, heading, step * 0.6)},stroke-width:2px,color:${text}`
+      ).join('\n');
+    }
+
+    /** True when a diagram assigns nodes to level classes. */
+    const usesLevels = (source) => /\bclass\s+[\w,]+\s+l[1-4]\b/.test(source);
+
+    /**
+     * Mermaid's colour set for the current theme, built from tokens.css.
+     * Read fresh on every render -- the same call returns light values once
+     * data-theme flips, which is the whole point.
+     */
+    function themeVariables() {
+      const surface = token('--surface', '#1A1D2E');
+      const surface2 = token('--surface-2', '#141622');
+      const text = token('--text', '#E2E8F0');
+      const heading = token('--heading', '#F8FAFC');
+      const accent = token('--accent', '#3B82F6');
+      const link = token('--link', '#60A5FA');
+      const bg = token('--bg', '#0F1117');
+
+      return {
+        fontFamily: 'Inter, sans-serif',
+        background: bg,
+        primaryColor: surface,
+        primaryTextColor: text,
+        primaryBorderColor: accent,
+        lineColor: link,
+        secondaryColor: surface2,
+        tertiaryColor: surface2,
+        edgeLabelBackground: bg,
+        clusterBkg: surface2,
+        clusterBorder: accent,
+        titleColor: heading,
+        noteBkgColor: surface,
+        noteTextColor: text,
+        actorBkg: surface,
+        actorBorder: accent,
+        actorTextColor: text,
+        actorLineColor: link,
+        activationBkgColor: surface2,
+        activationBorderColor: accent,
+        signalColor: link,
+        signalTextColor: text,
+        labelBoxBkgColor: surface,
+        labelBoxBorderColor: accent,
+        labelTextColor: text,
+        loopTextColor: text,
+        sequenceNumberColor: text,
+      };
+    }
+
+    const diagrams = Array.from(document.querySelectorAll('.mermaid-wrapper .mermaid'));
+
+    // Stash the source BEFORE the first render. After rendering, the node's
+    // content is SVG -- the diagram definition is gone, and a re-render would
+    // have nothing to work from.
+    diagrams.forEach((el) => {
+      if (!el.hasAttribute(SOURCE_ATTR)) el.setAttribute(SOURCE_ATTR, el.textContent);
+    });
+
+    async function render() {
+      if (!diagrams.length) return;
+
+      diagrams.forEach((el) => {
+        const source = el.getAttribute(SOURCE_ATTR);
+        // textContent, not innerHTML: the source is plain text and may contain
+        // characters that would otherwise be parsed as markup.
+        // The level palette is appended per render, so it is regenerated for
+        // the current theme rather than carried over from the previous one.
+        el.textContent = usesLevels(source) ? source + '\n' + levelClassDefs() + '\n' : source;
+        // Mermaid skips any node it has already processed.
+        el.removeAttribute('data-processed');
+      });
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        // Render at natural size instead of stretching to the container.
+        // With useMaxWidth on, mermaid emits width="100%" and a wide diagram
+        // is squeezed into the column until its labels are unreadable. Off,
+        // it keeps its real width and .mermaid-wrapper scrolls -- which is
+        // what the wrapper's overflow-x has always been there for.
+        flowchart: { useMaxWidth: false },
+        sequence: { useMaxWidth: false },
+        themeVariables: themeVariables(),
+      });
+      await mermaid.run({ nodes: diagrams });
+    }
+
+    // startOnLoad is off and the first render is explicit, so there is exactly
+    // one render path -- initial paint and re-theme run identical code, and a
+    // page opened directly in light theme cannot render dark first.
+    render();
+
+    // A MutationObserver on the attribute rather than a click handler on the
+    // toggle button: this fires for any change to data-theme, whoever made it.
+    // The button is one such source; header.html's pre-paint boot script is
+    // another. Binding to the button would silently miss the rest.
+    new MutationObserver(render).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  </script>
+
+  <!-- TOC: highlight the active section heading as the user scrolls -->
+  <script>
+    (function () {
+      const headings = Array.from(document.querySelectorAll('.article h2, .article h3'));
+      const items    = Array.from(document.querySelectorAll('.doc-toc__list li'));
+
+      if (!headings.length || !items.length) return;
+
+      const io = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            items.forEach(li => li.classList.remove('active'));
+            const hit = document.querySelector(
+              '.doc-toc__list li a[href="#' + entry.target.id + '"]'
+            );
+            if (hit) hit.closest('li').classList.add('active');
+          });
+        },
+        /* rootMargin pushes the activation zone toward the top quarter of the viewport */
+        { rootMargin: '-10% 0% -80% 0%' }
+      );
+
+      headings.forEach(h => io.observe(h));
+    })();
+  </script>
+
+  <!-- Nav: mark the current page link as active in the site header -->
+  <script>
+    (function () {
+      const page = location.pathname.split('/').pop() || 'index.html';
+      const link = document.querySelector('.site-header__nav a[href="' + page + '"]');
+      if (link) link.classList.add('active');
+    })();
+  </script>
+
+<!--
+  File: footer.html
+  Summary: Shared site footer + closing body/html tags, assembled at the
+    end of every generated docs page by build_docs.js.
+-->
+
+  <!-- --- Site footer --- -->
+  <footer class="site-footer">
+    <span>© Carlos Keglevich. Content and code available under their respective licenses.</span>
+    <span>
+      <a href="mailto:carlos.keglevich@gmail.com">carlos.keglevich@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/carloskeglevich" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </footer>
+
+  <!-- Theme toggle, active-link marking, and the EN/DE language switch (see docs/_theme/js/docs.js). Path adjusted at build time like the stylesheet link above. -->
+  <script src="../../_theme/js/docs.js"></script>
+
+</body>
+</html>

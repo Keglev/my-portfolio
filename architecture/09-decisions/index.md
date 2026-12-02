@@ -20,7 +20,8 @@ is the fastest way to understand *why* the project is structured the way it is.
 | [ADR-007](ADR-007-vite-migration.md) | Vite as the Build Tool (replacing Create React App) | Accepted |
 | [ADR-008](ADR-008-code-reference.md) | Keep the Generated Reference, Renamed "Code Reference" | Superseded |
 | [ADR-009](ADR-009-retire-code-reference.md) | Retire the Published Code Reference | Accepted |
-| [ADR-010](ADR-010-four-workflow-dispatch-topology.md) | Four-Workflow Dispatch Topology | Accepted |
+| [ADR-010](ADR-010-four-workflow-dispatch-topology.md) | Four-Workflow Dispatch Topology | Superseded |
+| [ADR-011](ADR-011-claimant-gate-and-tested-commit-deploys.md) | Claimant Gates and Tested-Commit Deploys | Accepted |
 
 ## How to read an ADR
 
