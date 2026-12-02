@@ -11,7 +11,7 @@
 
 const CV_ASSETS = {
   de: '/Carlos_Keglevich_Java_Entwickler.pdf',
-  en: '/Carlos_Keglevich_CV_EN.pdf',
+  en: '/Carlos_Keglevich_Java_Developer.pdf',
 };
 
 /**
