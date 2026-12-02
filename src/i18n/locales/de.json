@@ -1,6 +1,6 @@
 {
   "name": "Carlos Keglevich",
-  "title": "Software Engineer",
+  "title": "Java-Entwickler",
   "about": "Über mich",
   "projects": "Projekte",
   "footerMessage": "Design & Entwicklung von",
@@ -25,18 +25,20 @@
     "careerHeading": "Werdegang im Überblick",
     "educationHeading": "Bildung & Zertifizierung",
     "career": [
-      "11.2024 – heute · SmartSupplyPro — Full-Stack-Entwicklung (Java/Spring Boot, React), eigenes Produktivprojekt",
-      "04.2023 – 08.2025 · Duagon GmbH — Maschinenbediener & Software-Analyst, Elektronikfertigung",
-      "03.2019 – 09.2021 · K&K Brands (USA/Brasilien) — Einkäufer & Datenanalyst, internationaler Handel",
-      "02.2018 – 12.2018 · Alcon-Novartis (USA) — Produktion & Prozessoptimierung",
-      "05.2015 – 11.2017 · Thriftshopper (USA) — Logistik",
-      "10.2005 – 03.2015 · Polícia Civil (Brasilien) — Kriminalermittler"
+      "11.2024 – heute · Eigenständige Praxisprojekte — Wartungsassistent, StockEase, SmartSupplyPro (Java/Spring Boot, Angular, React)",
+      "04.2023 – 11.2025 · duagon Germany GmbH, Nürnberg — Operator Selective Soldering, Elektronikfertigung",
+      "10.2022 – 03.2023 · Umzug nach Deutschland, Deutsch-Intensivkurs",
+      "03.2019 – 09.2022 · K&K Brands (USA/Brasilien) — Einkäufer & Datenanalyst",
+      "02.2018 – 12.2018 · Alcon-Novartis (USA) — Produktionsmitarbeiter, Medizintechnikfertigung",
+      "03.2015 – 11.2017 · Thriftshopper (USA) — Datenanalyst & Einkaufsassistent",
+      "10.2005 – 03.2015 · Polizei, Goiânia (Brasilien) — Kriminalfallermittler"
     ],
     "educationItems": [
-      "B.A. Betriebswirtschaftslehre (BWL) — PUCRS, Brasilien · KMK-anerkannt in Deutschland",
-      "Anwendungs- und Datenbankentwicklung — Comcave College, Deutschland (2025–2026)",
-      "Oracle Java SE Zertifizierung (OCA/OCP) — in Vorbereitung",
-      "Full-Stack-Entwicklung — DIO (2023–2024)"
+      "AWS Certified Developer – Associate (DVA-C03) — Zertifikat in Vorbereitung (IBB, 2026)",
+      "Oracle Java SE (OCA/OCP) — Zertifikat in Vorbereitung (2026)",
+      "Anwendungs- und Datenbankentwicklung — Comcave College, Fürth (12.2025 – 05.2026, Note 1,0)",
+      "Full-Stack-Entwicklung (Bootcamp) — Digital Innovation One (2024)",
+      "B.A. Betriebswirtschaftslehre (BWL) — PUCRS, Brasilien · KMK-anerkannt in Deutschland"
     ]
   },
   "viewOnGithub": "Auf GitHub ansehen",
