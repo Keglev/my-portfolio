@@ -1,6 +1,6 @@
 {
   "name": "Carlos Keglevich",
-  "title": "Software Engineer",
+  "title": "Java Developer",
   "about": "About",
   "projects": "Projects",
   "footerMessage": "Designed & developed by",
@@ -25,18 +25,20 @@
     "careerHeading": "Career at a glance",
     "educationHeading": "Education & certification",
     "career": [
-      "11.2024 – present · SmartSupplyPro — full-stack development (Java/Spring Boot, React), personal production project",
-      "04.2023 – 08.2025 · Duagon GmbH — machine operator & software analyst, electronics manufacturing",
-      "03.2019 – 09.2021 · K&K Brands (USA/Brazil) — buyer & data analyst, international trade",
-      "02.2018 – 12.2018 · Alcon-Novartis (USA) — production & process improvement",
-      "05.2015 – 11.2017 · Thriftshopper (USA) — logistics",
-      "10.2005 – 03.2015 · Polícia Civil (Brazil) — criminal investigator"
+      "11.2024 – present · Independent projects — Maintenance Assistant, StockEase, SmartSupplyPro (Java/Spring Boot, Angular, React)",
+      "04.2023 – 11.2025 · duagon Germany GmbH, Nuremberg — Selective Soldering Operator, electronics manufacturing",
+      "10.2022 – 03.2023 · Relocation to Germany, intensive German course",
+      "03.2019 – 09.2022 · K&K Brands (USA/Brazil) — Buyer & Data Analyst",
+      "02.2018 – 12.2018 · Alcon-Novartis (USA) — Production Associate, medical-device manufacturing",
+      "03.2015 – 11.2017 · Thriftshopper (USA) — Data Analyst & Purchasing Assistant",
+      "10.2005 – 03.2015 · Civil Police, Goiânia (Brazil) — Criminal Investigator"
     ],
     "educationItems": [
-      "B.A. Business Administration (BWL) — PUCRS, Brazil · KMK-recognized in Germany",
-      "Application & Database Development — Comcave College, Germany (2025–2026)",
-      "Oracle Java SE Certification (OCA/OCP) — in progress",
-      "Full-Stack Development — DIO (2023–2024)"
+      "AWS Certified Developer – Associate (DVA-C03) — certificate in preparation (IBB, 2026)",
+      "Oracle Java SE (OCA/OCP) — certificate in preparation (2026)",
+      "Application and Database Development — Comcave College, Fürth (12.2025 – 05.2026, grade 1.0)",
+      "Full-Stack Development (bootcamp) — Digital Innovation One (2024)",
+      "B.A. Business Administration — PUCRS, Brazil · recognized in Germany (KMK)"
     ]
   },
   "viewOnGithub": "View on GitHub",
