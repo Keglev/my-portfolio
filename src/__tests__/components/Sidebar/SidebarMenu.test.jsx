@@ -3,8 +3,8 @@
  * @module src/__tests__/components/Sidebar/SidebarMenu
  * @testing components/Sidebar/SidebarMenu.js
  * @description Contract tests for the sidebar menu: language-button click
- * behavior, the German CV link/label swap, and nav-link rendering across
- * activeSection values.
+ * behavior, the German CV link/label swap, and one nav link per page
+ * section pointing at the section wrapper ids in App.
  *
  * Out of scope: real translation resolution of the dynamic NAV_ITEMS keys
  * (t(key) where key is a variable, not a literal in source) -- covered
@@ -27,7 +27,7 @@ describe('SidebarMenu', () => {
     const changeLanguage = vi.fn();
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en', changeLanguage } });
 
-    render(<SidebarMenu activeSection="Projects" />);
+    render(<SidebarMenu />);
 
     fireEvent.click(screen.getByRole('button', { name: /switch to english/i }));
     fireEvent.click(screen.getByRole('button', { name: /auf deutsch umschalten/i }));
@@ -39,7 +39,7 @@ describe('SidebarMenu', () => {
   it('should render the German CV label and file when the active language is de', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de', changeLanguage: vi.fn() } });
 
-    render(<SidebarMenu activeSection="About" />);
+    render(<SidebarMenu />);
 
     expect(screen.getByRole('link', { name: /lebenslauf herunterladen/i })).toHaveAttribute(
       'href',
@@ -47,16 +47,15 @@ describe('SidebarMenu', () => {
     );
   });
 
-  it('should render the nav link for each recognized activeSection value when activeSection changes across rerenders', () => {
+  it('should render one nav link per page section pointing at its section id', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en', changeLanguage: vi.fn() } });
 
-    const { rerender } = render(<SidebarMenu activeSection="Skills" />);
+    render(<SidebarMenu />);
 
-    expect(screen.getByRole('link', { name: /^skills$/i })).toBeInTheDocument();
-
-    rerender(<SidebarMenu activeSection="Contact" />);
-
-    expect(screen.getByRole('link', { name: /^contact$/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^about$/i })).toHaveAttribute('href', '#About');
+    expect(screen.getByRole('link', { name: /^skills$/i })).toHaveAttribute('href', '#Skills');
+    expect(screen.getByRole('link', { name: /^projects$/i })).toHaveAttribute('href', '#Projects');
+    expect(screen.getByRole('link', { name: /^contact$/i })).toHaveAttribute('href', '#Contact');
   });
 
   describe('theme switch', () => {
@@ -76,7 +75,7 @@ describe('SidebarMenu', () => {
     it('should offer to switch to the light theme while the dark theme is active', () => {
       render(
         <ThemeProvider>
-          <SidebarMenu activeSection="About" />
+          <SidebarMenu />
         </ThemeProvider>
       );
 
@@ -91,7 +90,7 @@ describe('SidebarMenu', () => {
 
       render(
         <ThemeProvider>
-          <SidebarMenu activeSection="About" />
+          <SidebarMenu />
         </ThemeProvider>
       );
 
@@ -104,7 +103,7 @@ describe('SidebarMenu', () => {
     it('should switch the theme when the visitor clicks the toggle', () => {
       render(
         <ThemeProvider>
-          <SidebarMenu activeSection="About" />
+          <SidebarMenu />
         </ThemeProvider>
       );
 
