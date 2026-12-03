@@ -83,6 +83,16 @@ describe('ProjectCard', () => {
     expect(screen.getByAltText('projectCard.preview')).toHaveAttribute('src', '/projects/demo-dark-de.png');
   });
 
+  it('should give the preview image its intrinsic width and height to prevent layout shift', () => {
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
+
+    render(<ProjectCard project={baseProject} index={0} />);
+    const img = screen.getByAltText('projectCard.preview');
+
+    expect(img).toHaveAttribute('width', '1929');
+    expect(img).toHaveAttribute('height', '860');
+  });
+
   it('should render only the repo link when no optional links are present', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 

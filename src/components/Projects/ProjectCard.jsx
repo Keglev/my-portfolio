@@ -18,6 +18,11 @@ import ProjectSummary from './ProjectSummary';
 import { useTheme } from '../../context/useTheme';
 import { getLocale } from '../../i18n/language';
 
+// Intrinsic size shared by every screenshot in public/projects; lets the
+// browser reserve the image box before the file loads (no layout shift)
+const SCREENSHOT_WIDTH = 1929;
+const SCREENSHOT_HEIGHT = 860;
+
 /**
  * @param {Object} project - Curated project data (ProjectConfig shape from src/data/projects.config)
  * @param {number} index - Position in the projects array; key into loadedImages
@@ -58,6 +63,8 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
           src={imageSrc}
           alt={t('projectCard.preview', { title })}
           className={'project-image ' + (loadedImages[index] ? 'loaded' : '')}
+          width={SCREENSHOT_WIDTH}
+          height={SCREENSHOT_HEIGHT}
           loading="lazy"
           onLoad={() => setLoadedImages(prev => ({ ...prev, [index]: true }))}
           onError={handleError}
