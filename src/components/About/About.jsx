@@ -34,7 +34,7 @@ const About = () => {
   };
 
   return (
-    <div className="about-container" id="About">
+    <div className="about-container">
       <div className="about-header">
         <img
           src="/profile.jpg"
