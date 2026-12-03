@@ -21,7 +21,6 @@ import Skills from './components/Skills/Skills';
 import Contact from './components/Contact/Contact';
 import { ThemeProvider } from './context/ThemeContext';
 import Legal from './components/Legal/Legal';
-import { GlobalStyles } from './styles/GlobalStyles';
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 import "./i18n"; // must be imported before any translated component renders
@@ -34,7 +33,6 @@ function App() {
     <ThemeProvider>
       <SpeedInsights />
       <Analytics />
-      <GlobalStyles />
       <div className="container">
         <Sidebar />
         {/* id matches the containerId prop used by react-scroll in SidebarMenu */}

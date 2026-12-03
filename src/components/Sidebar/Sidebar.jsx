@@ -10,12 +10,7 @@
  */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  SidebarContainer,
-  NameTitle,
-  FooterMessage,
-  LegalButton,
-} from './SidebarStyles';
+import './Sidebar.css';
 import SidebarMenu from './SidebarMenu';
 
 /**
@@ -25,34 +20,36 @@ const Sidebar = () => {
   const { t } = useTranslation();
 
   return (
-    <SidebarContainer>
-      <NameTitle>
+    <div className="sidebar">
+      <div className="sidebar-name">
         <h1>{t('name')}</h1>
         <h2>{t('title')}</h2>
-      </NameTitle>
+      </div>
       <SidebarMenu />
-      <FooterMessage>
+      <div className="sidebar-footer">
         <p>{t('footerMessage')}</p>
         <p className="footer-name">Carlos Keglevich</p>
         <div style={{ marginTop: '1rem', display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <LegalButton
+          <button
+            className="sidebar-legal-btn"
             type="button"
             aria-label="Jump to Impressum section"
             onClick={() => document.getElementById('Impressum')?.scrollIntoView({ behavior: 'smooth' })}
           >
             {t('impressumLink')}
-          </LegalButton>
+          </button>
           <span style={{ color: 'var(--color-text-muted)' }}>|</span>
-          <LegalButton
+          <button
+            className="sidebar-legal-btn"
             type="button"
             aria-label="Jump to privacy policy section"
             onClick={() => document.getElementById('Datenschutz')?.scrollIntoView({ behavior: 'smooth' })}
           >
             {t('datenschutzLink')}
-          </LegalButton>
+          </button>
         </div>
-      </FooterMessage>
-    </SidebarContainer>
+      </div>
+    </div>
   );
 };
 
