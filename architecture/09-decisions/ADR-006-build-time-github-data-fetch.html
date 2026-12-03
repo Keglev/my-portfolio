@@ -26,9 +26,6 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- Path adjusted at build time for pages nested below docs/ root (see adjustTemplate in scripts/docs/lib/renderPages.js) -->
   <link rel="stylesheet" href="../../_theme/css/styles.css" />
 </head>
@@ -180,19 +177,15 @@ portfolio on the next successful build without any code change</li>
 
   </div>
 
-  <!-- Mermaid: client-side diagram rendering when the mmdc pre-render was
-       skipped, which is what happens in CI today -- @mermaid-js/mermaid-cli
-       is not installed, so build_mermaid.js exits as a no-op and every
-       diagram on the published site is rendered here, in the browser.
-
-       themeVariables are still explicit rather than the reference theme's
-       mermaid.css approach, but they are now DERIVED FROM the theme tokens
-       at render time instead of being hardcoded dark hex values. Mermaid
-       bakes colours into the SVG when it renders, so a stylesheet cannot
-       restyle a finished diagram: following the theme means re-rendering. -->
+  <!-- Mermaid: every diagram is rendered here, in the browser, from the
+       self-hosted copy in _theme/vendor (build_docs.js copies it from npm).
+       It is imported only on pages that draw a diagram; the path is
+       adjusted at build time for nested pages (renderPages.js).
+       themeVariables are derived from the theme tokens at render time.
+       Mermaid bakes colours into the SVG when it renders, so a stylesheet
+       cannot restyle a finished diagram: following the theme means
+       re-rendering. -->
   <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
     const SOURCE_ATTR = 'data-diagram-source';
 
     /** Reads a theme token off :root, resolved for whichever theme is active. */
@@ -293,8 +286,12 @@ portfolio on the next successful build without any code change</li>
       if (!el.hasAttribute(SOURCE_ATTR)) el.setAttribute(SOURCE_ATTR, el.textContent);
     });
 
+    let mermaidModule;
+
     async function render() {
       if (!diagrams.length) return;
+      mermaidModule ??= import('../../_theme/vendor/mermaid/mermaid.esm.min.mjs');
+      const { default: mermaid } = await mermaidModule;
 
       diagrams.forEach((el) => {
         const source = el.getAttribute(SOURCE_ATTR);
@@ -310,12 +307,17 @@ portfolio on the next successful build without any code change</li>
       mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
+        // Mermaid 12 defaults to the ELK layout, a new look and a uniform
+        // minimum node width; these three settings keep the dagre layout,
+        // classic styling and content-sized nodes the diagrams were drawn for.
+        layout: 'dagre',
+        look: 'classic',
         // Render at natural size instead of stretching to the container.
         // With useMaxWidth on, mermaid emits width="100%" and a wide diagram
         // is squeezed into the column until its labels are unreadable. Off,
         // it keeps its real width and .mermaid-wrapper scrolls -- which is
         // what the wrapper's overflow-x has always been there for.
-        flowchart: { useMaxWidth: false },
+        flowchart: { useMaxWidth: false, minNodeWidth: 1, wrappingWidth: 200 },
         sequence: { useMaxWidth: false },
         themeVariables: themeVariables(),
       });
@@ -384,7 +386,11 @@ portfolio on the next successful build without any code change</li>
     <span>© Carlos Keglevich. Content and code available under their respective licenses.</span>
     <span>
       <a href="mailto:carlos.keglevich@gmail.com">carlos.keglevich@gmail.com</a> ·
-      <a href="https://www.linkedin.com/in/carloskeglevich" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/carloskeglevich" target="_blank" rel="noopener">LinkedIn</a> ·
+      <!-- German law requires both pages to be reachable from every page;
+           they live on the portfolio site, which scrolls to the hash on load -->
+      <a href="https://carloskeglevich.de/#Impressum">Impressum</a> ·
+      <a href="https://carloskeglevich.de/#Datenschutz">Datenschutz</a>
     </span>
   </footer>
 

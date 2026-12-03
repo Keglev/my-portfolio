@@ -65,7 +65,7 @@ before. Per-file means every module carries its own weight.
 
 ### Exceptions
 
-Four modules are held to lower numbers. Each is a case where 85% is only
+Three modules are held to lower numbers. Each is a case where 85% is only
 reachable through filler assertions, or through a change that would make the
 suite worse than the gap it closes. The thresholds are set at or just under
 the measured value, so they are regression guards — a **drop** still fails
@@ -73,7 +73,6 @@ the build.
 
 | Module | Held at | Uncovered mechanism |
 |---|---|---|
-| `scripts/docs/build_mermaid.js` | 65 / 45 / 90 / 65 | `renderDiagram` and `run`'s rendering loop need a real `mmdc` binary. Covering them means adding `@mermaid-js/mermaid-cli` (and Chromium) as a devDependency, or mocking the subprocess under test. The path CI actually takes — mmdc absent, clean no-op exit — *is* covered. |
 | `scripts/docs/lib/markedConfig.js` | 80 / 45 / 90 / 80 | Two load-time `process.exit` fail-fast paths and the library-version resolution ternaries. All run at import, before any export exists, through a CommonJS `require` that `vi.mock` cannot intercept. |
 | `scripts/docs/build_docs.js` | 95 / 50 / 90 / 95 | Branch gap only. The uncovered branches are CLI default-param bindings; exercising them requires letting a test write to the real, tracked `docs/` tree. |
 | `scripts/ci/detectPipelineScope.js` | 96 / 83 / 100 / 95 | Branch gap only. The one uncovered branch is the `require.main === module` CLI guard, which cannot be exercised in-process — running the file as a child process is not instrumented. It fell below the group threshold only when the file shrank (see [ADR-009](09-decisions/ADR-009-retire-code-reference.md)); the same single branch simply became a larger share of a smaller total. |
