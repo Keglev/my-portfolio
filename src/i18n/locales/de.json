@@ -81,7 +81,7 @@
     "devopsDesc": "Mehrstufige CI/CD-Pipelines mit Coverage- und Audit-Gates, Docker-Deployments und End-to-End-Tests mit Playwright — selbst aufgebaut, nicht kopiert.",
     "databasesDesc": "PostgreSQL mit pgvector und Oracle Autonomous DB im Produktivbetrieb; SQL aus Jahren der Datenanalyse.",
     "cloud": "AWS – DVA-C03 in Vorbereitung",
-    "cloudDesc": "Zertifizierungsvorbereitung AWS Certified Developer – Associate: serverlose Architekturen, Speicher, Identitätsmanagement und Monitoring in der AWS-Cloud."
+    "cloudDesc": "Zertifizierungsvorbereitung AWS Certified Developer – Associate: serverlose Architekturen, Speicher, Identitätsmanagement und Monitoring in der AWS-Cloud sowie KI-Integration mit Amazon Bedrock und KI-gestützte Entwicklung mit Kiro."
   },
   "contactSection": {
     "heading": "Kontakt",

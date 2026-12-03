@@ -81,7 +81,7 @@
     "devopsDesc": "Multi-workflow CI/CD with coverage and audit gates, Docker deployments, and end-to-end tests with Playwright — built from scratch, not copied.",
     "databasesDesc": "PostgreSQL with pgvector and Oracle Autonomous DB in production; SQL from years of data analysis.",
     "cloud": "AWS – DVA-C03 in preparation",
-    "cloudDesc": "Preparing for AWS Certified Developer – Associate: serverless architectures, storage, identity management, and monitoring on AWS."
+    "cloudDesc": "Preparing for AWS Certified Developer – Associate: serverless architectures, storage, identity management, and monitoring on AWS, plus AI integration with Amazon Bedrock and AI-assisted development with Kiro."
   },
   "contactSection": {
     "heading": "Contact",
