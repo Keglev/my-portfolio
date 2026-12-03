@@ -178,7 +178,7 @@ export default defineConfig({
         '**/src/components/**/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
-        '**/src/{i18n,styles}/**/*.js': {
+        '**/src/{context,i18n,styles}/**/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
         // No carve-out needed: the two data configs that used to require one

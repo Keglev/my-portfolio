@@ -16,7 +16,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Menu, StyledLink, LanguageWrapper, CVDownloadWrapper, CVDownloadLink } from './SidebarStyles';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { getCvFile } from '../../data/cvAssets.config';
 
 const NAV_ITEMS = [

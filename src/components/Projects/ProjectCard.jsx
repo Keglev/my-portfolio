@@ -18,7 +18,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePlaceholderSVGDataUrl } from './projectsUtils';
 import ProjectSummary from './ProjectSummary';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 
 /**
  * @param {Object} project - Curated project data (ProjectConfig shape from src/data/projects.config)
