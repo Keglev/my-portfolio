@@ -72,7 +72,7 @@ jobs:
       - name: Audit dependencies
         run: npm run audit:ci
 
-      # All test and coverage settings live in vite.config.js, so this step
+      # All test and coverage settings live in vite.config.mjs, so this step
       # carries no flags and cannot drift from a local run.
       - name: Run tests with coverage
         run: npm run test:coverage

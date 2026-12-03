@@ -46,7 +46,7 @@ export default [
       },
       parserOptions: {
         // Enables JSX parsing without a separate parser. The automatic runtime
-        // means no `import React` is needed, matching vite.config.js and the
+        // means no `import React` is needed, matching vite.config.mjs and the
         // Jest babel transform.
         ecmaFeatures: { jsx: true },
       },
