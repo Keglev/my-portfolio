@@ -136,6 +136,38 @@ export default [
   },
 
   {
+    // Node tooling: the docs build, the CI helpers and the audit gate are
+    // CommonJS run by Node, never bundled by Vite.
+    files: ['scripts/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'commonjs',
+      globals: { ...globals.node },
+    },
+  },
+
+  {
+    // ES modules loaded by Node: the root tool configs and the Vitest setup files.
+    files: ['*.{js,mjs}', 'config/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: { ...globals.node },
+    },
+  },
+
+  {
+    // Plain browser script published with every docs page (footer.html loads
+    // it without type="module"), so it is linted as a classic script.
+    files: ['docs/_theme/js/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: { ...globals.browser },
+    },
+  },
+
+  {
     // Tests for scripts/ exercise Node modules and never touch React Testing
     // Library. The plugin's heuristics key on call-site NAMES, so any local
     // helper starting with "render" (renderHeading, renderPages) is mistaken
