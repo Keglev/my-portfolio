@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:3fb6dbbb-62f7-41a0-ae9f-af4c461a6566",
+  "serialNumber": "urn:uuid:62e9ff16-fae0-4dad-9a81-c127ba3f99bb",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-03T19:48:59.374Z",
+    "timestamp": "2026-12-03T19:50:33.531Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -35,64 +35,6 @@
     }
   },
   "components": [
-    {
-      "bom-ref": "@emotion/is-prop-valid@1.4.0",
-      "type": "library",
-      "name": "@emotion/is-prop-valid",
-      "version": "1.4.0",
-      "scope": "required",
-      "description": "A function to check whether a prop is valid for HTML and SVG elements",
-      "purl": "pkg:npm/%40emotion/is-prop-valid@1.4.0",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/@emotion/is-prop-valid/-/is-prop-valid-1.4.0.tgz"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "4200f87f2b1c19c6db2b0266a8dbd4312134d8eb0751afa501629d1142092a0a9ee48c1148a77bf8a8626c459d68ac208cb8f40d148703d6e2008a86064d3997"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "@emotion/memoize@0.9.0",
-      "type": "library",
-      "name": "@emotion/memoize",
-      "version": "0.9.0",
-      "scope": "required",
-      "description": "emotion's memoize utility",
-      "purl": "pkg:npm/%40emotion/memoize@0.9.0",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/@emotion/memoize/-/memoize-0.9.0.tgz"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "df41408fbfc4a09e66c153ce5a1032097f853df303ad579c24033e230f4d4684a5e0104041eaa3e1c0291c7517395bc83e02d50ec085a33fe1183fb94100f519"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
     {
       "bom-ref": "@fontsource/inter@5.3.0",
       "type": "library",
@@ -170,43 +112,6 @@
       ]
     },
     {
-      "bom-ref": "@types/stylis@4.2.7",
-      "type": "library",
-      "name": "@types/stylis",
-      "version": "4.2.7",
-      "scope": "required",
-      "description": "TypeScript definitions for stylis",
-      "purl": "pkg:npm/%40types/stylis@4.2.7",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/@types/stylis/-/stylis-4.2.7.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/stylis"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "5600cda24a41a0a17ec2b76f84001f4b9e4e310a4be904609704f0342de422006bcd9c40e16b058fed9e2df100fee3140f305c1216268d26f041a927fe2dda8c"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "@vercel/analytics@2.0.1",
       "type": "library",
       "name": "@vercel/analytics",
@@ -268,146 +173,6 @@
         {
           "license": {
             "id": "Apache-2.0"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "camelize@1.0.1",
-      "type": "library",
-      "name": "camelize",
-      "version": "1.0.1",
-      "scope": "required",
-      "author": "James Halliday",
-      "description": "recursively transform key strings to camel-case",
-      "purl": "pkg:npm/camelize@1.0.1",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/camelize/-/camelize-1.0.1.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git://github.com/ljharb/camelize.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/ljharb/camelize"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "754f93c767ecca9c5382d2e8137ea7a62dd4a9c8d248c3587e4aa09a8121b59aeb68fe555aad0aec591655361af1e30fb6753f1b6b7156c7dd0894e7f6ece9b9"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "css-color-keywords@1.0.0",
-      "type": "library",
-      "name": "css-color-keywords",
-      "version": "1.0.0",
-      "scope": "required",
-      "author": "Jakob Krigovsky <jakob@krigovsky.com>",
-      "description": "A list of all CSS color keywords.",
-      "purl": "pkg:npm/css-color-keywords@1.0.0",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/css-color-keywords/-/css-color-keywords-1.0.0.tgz"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "172cab0c764a1235c3a4d258bd5b15f7ad058aa4325dcfcb9589acc65d8171d31bd963f1d0e1915604e0e79acf4b22d234ca8fe7647dafc81e4a9edaa4ddce7e"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "css-to-react-native@3.2.0",
-      "type": "library",
-      "name": "css-to-react-native",
-      "version": "3.2.0",
-      "scope": "required",
-      "author": "Jacob Parker",
-      "description": "Convert CSS text to a React Native stylesheet object",
-      "purl": "pkg:npm/css-to-react-native@3.2.0",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/css-to-react-native/-/css-to-react-native-3.2.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/styled-components/css-to-react-native.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/styled-components/css-to-react-native#readme"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/styled-components/css-to-react-native/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "7bc44a68b5cc3858a2fb4da63a5ab08db0f4d0a4842aa6e59e93bd7befb56974b57cf40ea52d58a2a7551c1a8f8c7368c5e1769a29b356a6b09b62826c476d1d"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "csstype@3.2.3",
-      "type": "library",
-      "name": "csstype",
-      "version": "3.2.3",
-      "scope": "required",
-      "author": "Fredrik Nicol <fredrik.nicol@gmail.com>",
-      "description": "Strict TypeScript and Flow types for style based on MDN data",
-      "purl": "pkg:npm/csstype@3.2.3",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "cf51c629c632db103c00641fc2b9f43c0cbe3c1ed7fc64a3dd45495bda8aca7e37c566be825e675e6538aaa2cc4735952c50bc2aeb145fc4ffd240a2398a4021"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
           }
         }
       ]
@@ -516,48 +281,6 @@
         {
           "alg": "SHA-512",
           "content": "c0891409f54aa55b16a3725266573ef0c0798adfb600de56f09ed854c493df452bbdc40d6753a46e3fab6d59e28a34d613a146632e1726afeb1e46acf2a24c2d"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "postcss-value-parser@4.2.0",
-      "type": "library",
-      "name": "postcss-value-parser",
-      "version": "4.2.0",
-      "scope": "required",
-      "author": "Bogdan Chadkin <trysound@yandex.ru>",
-      "description": "Transforms css values and at-rule params into the tree",
-      "purl": "pkg:npm/postcss-value-parser@4.2.0",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/TrySound/postcss-value-parser.git"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/TrySound/postcss-value-parser"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/TrySound/postcss-value-parser/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "d4d342b3abaeadf9156de5c6e12f09153f6dd7d9b8e480a789ff3358b779a0f499e74427c0c7caf87de3bf8d3c7788f0ffb06db6fe5ac52e48887a0b69534779"
         }
       ],
       "licenses": [
@@ -690,82 +413,6 @@
       ]
     },
     {
-      "bom-ref": "styled-components@6.7.0",
-      "type": "library",
-      "name": "styled-components",
-      "version": "6.7.0",
-      "scope": "required",
-      "author": "Glen Maddern",
-      "description": "Fast, expressive styling for React.",
-      "purl": "pkg:npm/styled-components@6.7.0",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/styled-components/-/styled-components-6.7.0.tgz"
-        },
-        {
-          "type": "vcs",
-          "url": "git+https://github.com/styled-components/styled-components.git"
-        },
-        {
-          "type": "website",
-          "url": "https://styled-components.com"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/styled-components/styled-components/issues"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "6d740f1c75954b236d2df09df06338ca0e22e42abecbba43ba3e60b3f866e7edef4371b842278043d4326ca978a754c7477aaa1220daff0e24a950e367fb0ee5"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
-      "bom-ref": "stylis@4.3.6",
-      "type": "library",
-      "name": "stylis",
-      "version": "4.3.6",
-      "scope": "required",
-      "author": "Sultan Tarimo <sultantarimo@me.com>",
-      "description": "A Light–weight CSS Preprocessor",
-      "purl": "pkg:npm/stylis@4.3.6",
-      "properties": [],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/stylis/-/stylis-4.3.6.tgz"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/thysultan/stylis.js"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "c90debc055917f035463b1f9be9534c1f7643529ef9c98a7845f7cdf44b095ac65d37cec3a309f997d2e81a73edcbb4ad256128302ff29773ca182f7986e1815"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "void-elements@3.1.0",
       "type": "library",
       "name": "void-elements",
@@ -815,19 +462,8 @@
         "i18next@25.10.10",
         "react-i18next@14.1.3",
         "react-icons@5.7.0",
-        "react-scroll@1.9.3",
-        "styled-components@6.7.0"
+        "react-scroll@1.9.3"
       ]
-    },
-    {
-      "ref": "@emotion/is-prop-valid@1.4.0",
-      "dependsOn": [
-        "@emotion/memoize@0.9.0"
-      ]
-    },
-    {
-      "ref": "@emotion/memoize@0.9.0",
-      "dependsOn": []
     },
     {
       "ref": "@fontsource/inter@5.3.0",
@@ -838,35 +474,11 @@
       "dependsOn": []
     },
     {
-      "ref": "@types/stylis@4.2.7",
-      "dependsOn": []
-    },
-    {
       "ref": "@vercel/analytics@2.0.1",
       "dependsOn": []
     },
     {
       "ref": "@vercel/speed-insights@2.1.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "camelize@1.0.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "css-color-keywords@1.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "css-to-react-native@3.2.0",
-      "dependsOn": [
-        "camelize@1.0.1",
-        "css-color-keywords@1.0.0",
-        "postcss-value-parser@4.2.0"
-      ]
-    },
-    {
-      "ref": "csstype@3.2.3",
       "dependsOn": []
     },
     {
@@ -881,10 +493,6 @@
     },
     {
       "ref": "lodash.throttle@4.1.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "postcss-value-parser@4.2.0",
       "dependsOn": []
     },
     {
@@ -903,20 +511,6 @@
       "dependsOn": [
         "lodash.throttle@4.1.1"
       ]
-    },
-    {
-      "ref": "styled-components@6.7.0",
-      "dependsOn": [
-        "@emotion/is-prop-valid@1.4.0",
-        "@types/stylis@4.2.7",
-        "css-to-react-native@3.2.0",
-        "csstype@3.2.3",
-        "stylis@4.3.6"
-      ]
-    },
-    {
-      "ref": "stylis@4.3.6",
-      "dependsOn": []
     },
     {
       "ref": "void-elements@3.1.0",
