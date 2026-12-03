@@ -25,28 +25,28 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>10/10</span>
+                <span class='fraction'>7/7</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>2/2</span>
+                <span class='fraction'>0/0</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>3/3</span>
+                <span class='fraction'>2/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>10/10</span>
+                <span class='fraction'>7/7</span>
             </div>
         
             
@@ -118,12 +118,7 @@
 <a name='L53'></a><a href='#L53'>53</a>
 <a name='L54'></a><a href='#L54'>54</a>
 <a name='L55'></a><a href='#L55'>55</a>
-<a name='L56'></a><a href='#L56'>56</a>
-<a name='L57'></a><a href='#L57'>57</a>
-<a name='L58'></a><a href='#L58'>58</a>
-<a name='L59'></a><a href='#L59'>59</a>
-<a name='L60'></a><a href='#L60'>60</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L56'></a><a href='#L56'>56</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -144,20 +139,16 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -169,7 +160,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">48x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -188,19 +180,22 @@
  * condensed career/education strip.
  * @enterprise Storytelling blocks are the career-changer pitch, in a fixed
  * order (BLOCKS) matching aboutSection.&lt;key&gt; in the locale files. The photo
- * prefers /profile.jpg (a curated public/ file, swappable without a
- * rebuild) and falls back to the bundled src/assets asset on load error, so
- * a missing public file never breaks the layout. Renders CareerStrip as its
- * final section.
+ * is a single bundled asset (src/assets), so Vite fingerprints it and a
+ * missing file fails the build instead of the page. Renders CareerStrip as
+ * its final section.
  */
 import React from 'react';
 import './About.css';
-import ProfilePicFallback from '../../assets/profile-pic.jpg';
+import profilePic from '../../assets/profile-pic.jpg';
 import { useTranslation } from 'react-i18next';
 import CareerStrip from './CareerStrip';
 &nbsp;
 // Render order of the four storytelling blocks; keys map to aboutSection.&lt;key&gt; in the locales
 const BLOCKS = ['block1', 'block2', 'block3', 'block4'];
+&nbsp;
+// Intrinsic size of profile-pic.jpg; lets the browser reserve space before it loads
+const PROFILE_WIDTH = 638;
+const PROFILE_HEIGHT = 640;
 &nbsp;
 /**
  * @returns {JSX.Element}
@@ -208,21 +203,14 @@ const BLOCKS = ['block1', 'block2', 'block3', 'block4'];
 const About = () =&gt; {
   const { t } = useTranslation();
 &nbsp;
-  const handleImgError = (e) =&gt; {
-    const img = e.currentTarget;
-    if (img.getAttribute('data-fallback') !== '1') {
-      img.setAttribute('data-fallback', '1');
-      img.src = ProfilePicFallback;
-    }
-  };
-&nbsp;
   return (
     &lt;div className="about-container"&gt;
       &lt;div className="about-header"&gt;
         &lt;img
-          src="/profile.jpg"
+          src={profilePic}
           alt="Carlos Keglevich portrait"
-          onError={handleImgError}
+          width={PROFILE_WIDTH}
+          height={PROFILE_HEIGHT}
         /&gt;
         &lt;h2&gt;{t('aboutSection.heading')}&lt;/h2&gt;
       &lt;/div&gt;
@@ -247,7 +235,7 @@ export default About;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-03T19:50:32.809Z
+                at 2026-12-03T20:02:10.788Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
