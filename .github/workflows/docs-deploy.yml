@@ -3,26 +3,31 @@
 # site
 #
 # Usage: starts by itself when frontend-ci.yml succeeds on a push to main
-#        (workflow_run: reports), on pushes to main that touch the docs family
-#        (push: architecture site), or by hand (workflow_dispatch: both).
+#        (workflow_run), on pushes to main that touch the docs family (push),
+#        or by hand (workflow_dispatch: everything).
 # Produces: gh-pages/coverage/, gh-pages/sbom/sbom.cdx.json and the
 #        architecture site at the gh-pages root, served at
 #        keglev.github.io/my-portfolio/.
 #
-# The reports job publishes the artifacts of the CI run that triggered it,
-# downloaded by run id, so both always match the commit that was tested and
-# deployed. Its gate skips it when the merge cannot have changed the coverage
-# or the dependencies (publish-gate.sh reports); a manual run always publishes.
-#
-# Both jobs share the job-level gh-pages concurrency group with queue: max:
-# one push to gh-pages at a time, and every other publish waits its turn
-# instead of being cancelled. A merge that touches code and docs starts two
-# runs (push and workflow_run); both publish. The report publishes are
-# confined to their directories; the architecture publish keeps other files
-# (keep_files), so none deletes another's output.
+# Every run writes at most ONE commit to gh-pages. GitHub Pages builds each
+# gh-pages commit and cancels a build that a newer commit overtakes, so two
+# commits per merge left a cancelled "pages build and deployment" run behind.
+# The gate job decides what this run publishes:
+#   reports       the coverage report and the SBOM of the CI run that
+#                 triggered it (downloaded by run id, so they match the tested
+#                 commit), unless publish-gate.sh reports skips the merge;
+#                 workflow_run and manual runs only.
+#   architecture  the docs build, decided by architecture-gate.sh: a merge
+#                 that also touches paths outside docs/ is published by the
+#                 workflow_run run alone, never by both runs.
+# The publish job stages both into site/ and writes them in one commit
+# (publish-gh-pages.sh). It runs in the gh-pages-deploy concurrency group with
+# queue: max: one publish at a time, every other one waits its turn.
 #
 # FAILURE MODE: a missing artifact, a docs build error or a rejected push to
-# gh-pages fails the job; the previously published pages stay online.
+# gh-pages fails the publish job; the previously published pages stay online.
+# If frontend-ci.yml fails on a merge that also changed docs/, the
+# architecture site waits for the next publish or a manual run.
 # =============================================================================
 name: Docs Deploy - GitHub Pages
 
@@ -42,19 +47,19 @@ permissions:
   contents: read
 
 jobs:
-  reports-gate:
+  gate:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'workflow_run' &&
-       github.event.workflow_run.conclusion == 'success' &&
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      run: ${{ steps.decide.outputs.run }}
+      reports: ${{ steps.reports.outputs.run == 'true' }}
+      architecture: ${{ steps.architecture.outputs.run == 'true' }}
     steps:
-      # The merge with its parent, so the gate can diff them.
+      # The merge with its parent, so the gates can diff them.
       - name: Checkout the tested commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,13 +67,19 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
+      # A push run has no CI artifacts to publish.
       - name: Decide whether the merge changes the reports
-        id: decide
+        id: reports
+        if: github.event_name != 'push'
         run: git diff --name-only HEAD^ HEAD | bash .github/scripts/publish-gate.sh reports
 
-  publish-reports:
-    needs: reports-gate
-    if: needs.reports-gate.outputs.run == 'true'
+      - name: Decide whether this run publishes the architecture site
+        id: architecture
+        run: git diff --name-only HEAD^ HEAD | bash .github/scripts/architecture-gate.sh
+
+  publish:
+    needs: gate
+    if: needs.gate.outputs.reports == 'true' || needs.gate.outputs.architecture == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -78,16 +89,36 @@ jobs:
       group: gh-pages-deploy
       cancel-in-progress: false
       queue: max
+    env:
+      REPORTS: ${{ needs.gate.outputs.reports }}
+      ARCHITECTURE: ${{ needs.gate.outputs.architecture }}
     steps:
-      - name: Checkout code
+      - name: Checkout the tested commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
+
+      - name: Set up Node.js and install dependencies
+        if: env.ARCHITECTURE == 'true'
+        uses: ./.github/actions/node-setup
+
+      - name: Build the architecture site
+        if: env.ARCHITECTURE == 'true'
+        run: npm run docs:build
+
+      - name: Stage the architecture site
+        if: env.ARCHITECTURE == 'true'
+        run: |
+          mkdir -p site
+          cp -a docs/. site/
+          rm -rf site/.github site/coverage
 
       # A manual run has no triggering CI run: it takes the newest successful
       # push run on main instead.
-      - name: Resolve the CI run that produced the report
+      - name: Resolve the CI run that produced the reports
         id: source
+        if: env.REPORTS == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
@@ -99,6 +130,7 @@ jobs:
           echo "run-id=$RUN_ID" >> "$GITHUB_OUTPUT"
 
       - name: Download the coverage report
+        if: env.REPORTS == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-report
@@ -109,18 +141,11 @@ jobs:
       # The report has its own page shell, so the docs header never appears on
       # it; the script adds one link back and is idempotent.
       - name: Add the back-to-docs link
+        if: env.REPORTS == 'true'
         run: node scripts/ci/injectBackLink.js site/coverage/index.html
 
-      - name: Publish coverage to gh-pages
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ github.token }}
-          publish_dir: ./site/coverage
-          destination_dir: coverage
-          publish_branch: gh-pages
-          commit_message: "docs: publish coverage report"
-
       - name: Download the SBOM
+        if: env.REPORTS == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: sbom
@@ -128,53 +153,21 @@ jobs:
           run-id: ${{ steps.source.outputs.run-id }}
           github-token: ${{ github.token }}
 
-      - name: Publish the SBOM to gh-pages
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ github.token }}
-          publish_dir: ./site/sbom
-          destination_dir: sbom
-          publish_branch: gh-pages
-          commit_message: "docs: publish SBOM"
-
-  publish-architecture:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    concurrency:
-      group: gh-pages-deploy
-      cancel-in-progress: false
-      queue: max
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Node.js and install dependencies
-        uses: ./.github/actions/node-setup
-
-      - name: Build the architecture site
-        run: npm run docs:build
-
       # The Vercel project is connected to this repository, so every push to
       # gh-pages would start a Vercel build of the docs branch, which fails.
-      # Vercel reads vercel.json from the commit it builds; this one, at the
-      # gh-pages root, turns Git deployments off for that branch.
+      # Vercel reads vercel.json from the commit it builds; this one turns Git
+      # deployments off for that branch.
       - name: Disable Vercel builds of gh-pages
         run: |
-          echo '{ "git": { "deploymentEnabled": false } }' > docs/vercel.json
+          mkdir -p site
+          echo '{ "git": { "deploymentEnabled": false } }' > site/vercel.json
 
-      # keep_files below means this publish never deletes coverage/, and a page
-      # removed from docs/ stays on gh-pages until removed there by hand.
-      - name: Publish the architecture site to gh-pages
-        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
-        with:
-          github_token: ${{ github.token }}
-          publish_dir: ./docs
-          exclude_assets: '.github,coverage'
-          keep_files: true
-          publish_branch: gh-pages
-          commit_message: "docs: publish architecture site"
+      - name: Publish to gh-pages in one commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          what=""
+          [ "$ARCHITECTURE" = "true" ] && what="architecture site"
+          [ "$REPORTS" = "true" ] && what="${what:+$what, }coverage report and SBOM"
+          bash .github/scripts/publish-gh-pages.sh site "docs: publish $what for ${SOURCE_SHA:0:7}"
