@@ -29,8 +29,8 @@ describe('SidebarMenu', () => {
 
     render(<SidebarMenu />);
 
-    fireEvent.click(screen.getByRole('button', { name: /switch to english/i }));
-    fireEvent.click(screen.getByRole('button', { name: /auf deutsch umschalten/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'sidebar.switchToEn' }));
+    fireEvent.click(screen.getByRole('button', { name: 'sidebar.switchToDe' }));
 
     expect(changeLanguage).toHaveBeenCalledWith('en');
     expect(changeLanguage).toHaveBeenCalledWith('de');
@@ -41,7 +41,7 @@ describe('SidebarMenu', () => {
 
     render(<SidebarMenu />);
 
-    expect(screen.getByRole('link', { name: /lebenslauf herunterladen/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'sidebar.cvDownload' })).toHaveAttribute(
       'href',
       '/Carlos_Keglevich_Java_Entwickler.pdf'
     );
@@ -79,7 +79,7 @@ describe('SidebarMenu', () => {
         </ThemeProvider>
       );
 
-      const button = screen.getByRole('button', { name: 'Switch to light theme' });
+      const button = screen.getByRole('button', { name: 'sidebar.switchToLight' });
 
       expect(button).toHaveAttribute('title', 'theme.light');
       expect(button).toHaveTextContent('☀');
@@ -94,7 +94,7 @@ describe('SidebarMenu', () => {
         </ThemeProvider>
       );
 
-      const button = screen.getByRole('button', { name: 'Switch to dark theme' });
+      const button = screen.getByRole('button', { name: 'sidebar.switchToDark' });
 
       expect(button).toHaveAttribute('title', 'theme.dark');
       expect(button).toHaveTextContent('☾');
@@ -107,10 +107,10 @@ describe('SidebarMenu', () => {
         </ThemeProvider>
       );
 
-      fireEvent.click(screen.getByRole('button', { name: 'Switch to light theme' }));
+      fireEvent.click(screen.getByRole('button', { name: 'sidebar.switchToLight' }));
 
       expect(document.documentElement.getAttribute('data-theme')).toBe('light');
-      expect(screen.getByRole('button', { name: 'Switch to dark theme' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'sidebar.switchToDark' })).toBeInTheDocument();
     });
   });
 });
