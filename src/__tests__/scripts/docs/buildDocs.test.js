@@ -149,13 +149,25 @@ describe('build_docs', () => {
       expect(fs.existsSync(path.join(docsDir, 'guide.html'))).toBe(true);
     });
 
-    it('should write the concatenated stylesheet in cascade order', () => {
+    it('should write the font faces first, then the theme parts in cascade order', () => {
       scaffold();
 
       run({ docsDir, tmplDir, cssDir });
       const css = fs.readFileSync(path.join(cssDir, 'styles.css'), 'utf8');
+      const themeParts = CSS_PARTS.map((n) => `/* ${n} */`).join('\n');
 
-      expect(css).toBe(CSS_PARTS.map((n) => `/* ${n} */`).join('\n'));
+      expect(css.endsWith('\n' + themeParts)).toBe(true);
+      expect(css.indexOf('@font-face')).toBeLessThan(css.indexOf('/* tokens.css */'));
+    });
+
+    it('should vendor the fonts and Mermaid next to the stylesheet', () => {
+      scaffold();
+
+      run({ docsDir, tmplDir, cssDir });
+      const themeDir = path.dirname(cssDir);
+
+      expect(fs.readdirSync(path.join(themeDir, 'fonts')).some((f) => f.startsWith('inter-latin-400'))).toBe(true);
+      expect(fs.existsSync(path.join(themeDir, 'vendor', 'mermaid', 'mermaid.esm.min.mjs'))).toBe(true);
     });
 
     it('should write both language landings with their own titles and bodies', () => {

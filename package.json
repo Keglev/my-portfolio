@@ -27,7 +27,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "audit:ci": "node scripts/audit-check.js",
-    "docs:build": "node scripts/docs/build_docs.js && node scripts/docs/build_mermaid.js"
+    "docs:build": "node scripts/docs/build_docs.js"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
@@ -45,6 +45,7 @@
     "globals": "^17.14.0",
     "jsdom": "^29.1.1",
     "marked": "^9.0.0",
+    "mermaid": "12.4.1",
     "vite": "^8.4.1",
     "vitest": "^4.1.10"
   }
