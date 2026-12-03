@@ -5,7 +5,8 @@
  * @description Contract tests for the root App component: the top-level
  * render produces the container/scroll wrapper and all six section
  * wrappers (Hero, About, Projects, Skills, Contact, Legal) in the order
- * the sidebar nav expects.
+ * the sidebar nav expects, and a URL hash naming a section scrolls to it
+ * on load.
  *
  * Out of scope: each section's own internal rendering (covered by that
  * section's own test file); Projects is stubbed here to a bare marker
@@ -100,6 +101,44 @@ describe('App', () => {
     const ids = Array.from(document.querySelectorAll('.section')).map((el) => el.id);
 
     expect(ids).toEqual(['Hero', 'About', 'Projects', 'Skills', 'Contact', 'Legal']);
+  });
+
+  describe('URL hash on load', () => {
+    let scrollIntoView;
+
+    beforeEach(() => {
+      // jsdom does not implement scrollIntoView
+      scrollIntoView = vi.fn();
+      Element.prototype.scrollIntoView = scrollIntoView;
+    });
+
+    afterEach(() => {
+      delete Element.prototype.scrollIntoView;
+      window.history.replaceState(null, '', '/');
+    });
+
+    it('should scroll to the section named in the hash when App mounts', () => {
+      window.history.replaceState(null, '', '/#Impressum');
+
+      setup();
+
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView.mock.contexts[0].id).toBe('Impressum');
+    });
+
+    it('should not scroll when the URL has no hash', () => {
+      setup();
+
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    });
+
+    it('should not scroll when the hash names no element', () => {
+      window.history.replaceState(null, '', '/#NoSuchSection');
+
+      setup();
+
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    });
   });
 
   it('should keep every id unique when App mounts', () => {

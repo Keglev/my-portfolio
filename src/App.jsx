@@ -12,7 +12,7 @@
  * side effect only (i18next init) and must run before any translated
  * component renders.
  */
-import React from 'react';
+import React, { useEffect } from 'react';
 import './App.css';
 import Projects from './components/Projects/Projects';
 import About from './components/About/About';
@@ -30,6 +30,14 @@ import "./i18n"; // must be imported before any translated component renders
  * @returns {JSX.Element}
  */
 function App() {
+  // The browser tries to jump to a URL hash (#Impressum from the docs-site
+  // footer) before React has rendered the target, so the jump is lost; repeat
+  // it once after the first render, when every section exists.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
   return (
     <ThemeProvider>
       <SpeedInsights />
