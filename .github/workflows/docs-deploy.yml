@@ -12,10 +12,14 @@
 # The reports job publishes the artifacts of the CI run that triggered it,
 # downloaded by run id, so both always match the commit that was tested and
 # deployed. Its gate skips it when the merge cannot have changed the coverage
-# or the dependencies (publish-gate.sh reports); a manual run always publishes. Both jobs share the job-level gh-pages concurrency group so their
-# pushes to gh-pages never race. The report publishes are confined to their
-# directories; the architecture publish keeps other files (keep_files), so
-# none deletes another's output.
+# or the dependencies (publish-gate.sh reports); a manual run always publishes.
+#
+# Both jobs share the job-level gh-pages concurrency group with queue: max:
+# one push to gh-pages at a time, and every other publish waits its turn
+# instead of being cancelled. A merge that touches code and docs starts two
+# runs (push and workflow_run); both publish. The report publishes are
+# confined to their directories; the architecture publish keeps other files
+# (keep_files), so none deletes another's output.
 #
 # FAILURE MODE: a missing artifact, a docs build error or a rejected push to
 # gh-pages fails the job; the previously published pages stay online.
@@ -73,6 +77,7 @@ jobs:
     concurrency:
       group: gh-pages-deploy
       cancel-in-progress: false
+      queue: max
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -141,6 +146,7 @@ jobs:
     concurrency:
       group: gh-pages-deploy
       cancel-in-progress: false
+      queue: max
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
