@@ -156,3 +156,19 @@ jobs:
           done
           echo "::error::https://carloskeglevich.de did not answer 200."
           exit 1
+
+      # The headers come from vercel.json; a broken or dropped headers block
+      # deploys without any error, so the live response is checked by name.
+      - name: Verify the security headers
+        run: |
+          headers=$(curl -sIL https://carloskeglevich.de | tr -d '\r' | tr '[:upper:]' '[:lower:]')
+          missing=0
+          for name in content-security-policy x-content-type-options x-frame-options referrer-policy permissions-policy; do
+            if printf '%s\n' "$headers" | grep -q "^$name:"; then
+              echo "Present: $name"
+            else
+              echo "::error::Missing response header: $name"
+              missing=1
+            fi
+          done
+          exit $missing

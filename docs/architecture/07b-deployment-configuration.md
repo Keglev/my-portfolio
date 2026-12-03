@@ -36,7 +36,7 @@ Separately, the `VERCEL_TOKEN`/`VERCEL_ORG_ID`/`VERCEL_PROJECT_ID` triple is dep
 
 Deployment runs through GitHub Actions using a prebuilt artifact. Vercel does not run the build itself — GitHub Actions builds the app and hands Vercel a ready-to-serve `.vercel/output/` directory.
 
-A `vercel.json` in the project root configures three fields: `github.productionBranch: "main"` anchors any Vercel GitHub integration to the `main` branch (preventing the `gh-pages` documentation branch from being treated as a production source), and `buildCommand: "vite build"` with `outputDirectory: "dist"` records the correct build command and output location. The `buildCommand` is never invoked in practice because `vercel --prod --prebuilt` delivers a finished artifact and Vercel performs no build step. `ignoreCommand` skips Vercel's own git-integration auto-build whenever the pushed ref is `gh-pages` (exit 0 = skip): that branch only carries generated docs output, never app code, so a Vercel build triggered by it would be wasted work — the app only ever deploys from `main`, via `deploy.yml`'s prebuilt-artifact path above.
+`vercel.json` in the project root holds four settings. `git.deploymentEnabled.main: false` stops Vercel's Git integration from deploying `main`, so Vercel builds preview deployments only and production always comes from the tested commit via `frontend-deploy.yml` ([ADR-011](09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md)). `buildCommand` and `outputDirectory` tell those preview builds how to build the app. `redirects` keeps the old CV file names working. `headers` sets the security response headers for every path; see [Security](#security).
 
 1. Connect the GitHub repository to a Vercel project and record `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` as GitHub Actions secrets (first-time setup only).
 2. Push to `main` — `ci.yml` detects the push, runs linting and tests, then dispatches `deploy.yml`.
@@ -88,6 +88,19 @@ npx vercel --prebuilt . --token $env:VERCEL_TOKEN --yes
 ## Security
 
 - Do not commit tokens to source control — store them in GitHub Actions secrets.
+- `vercel.json` sends these response headers on every path; Vercel adds `Strict-Transport-Security` itself:
+
+| Header | Value and reason |
+|---|---|
+| `Content-Security-Policy` | Same-origin by default. Exceptions: `api.web3forms.com` (contact form submit), `data:` images (the project-card placeholder) and fonts (small font files Vite inlines), and `vercel.live`, `vercel.com`, `assets.vercel.com` and the Pusher websocket for the Vercel toolbar on preview deployments. The toolbar also requires `'unsafe-inline'` in `style-src`; scripts stay without it. `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`. |
+| `X-Content-Type-Options` | `nosniff` |
+| `X-Frame-Options` | `DENY`, for browsers that ignore `frame-ancestors` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Permissions-Policy` | Camera, microphone, geolocation, payment and USB disabled |
+| `Cross-Origin-Opener-Policy` | `same-origin` |
+
+- `frontend-deploy.yml` checks after every production deploy that the live site still sends these headers, and fails the run if one is missing.
+- Changing what the site loads (a new third-party script, font or API) requires a matching CSP change, otherwise the browser blocks it.
 
 ## Troubleshooting
 
