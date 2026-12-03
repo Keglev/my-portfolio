@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:cbe09462-12fe-4378-b6ea-3c4906a90e8e",
+  "serialNumber": "urn:uuid:6fb91ec7-45c2-4023-a297-a546bc19cbf7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-03T19:40:34.988Z",
+    "timestamp": "2026-12-03T19:42:49.991Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -89,6 +89,82 @@
         {
           "license": {
             "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@fontsource/inter@5.3.0",
+      "type": "library",
+      "name": "@fontsource/inter",
+      "version": "5.3.0",
+      "scope": "required",
+      "author": "Google Inc.",
+      "description": "Self-host the Inter font in a neatly bundled NPM package.",
+      "purl": "pkg:npm/%40fontsource/inter@5.3.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@fontsource/inter/-/inter-5.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/fontsource/font-files.git"
+        },
+        {
+          "type": "website",
+          "url": "https://fontsource.org/fonts/inter"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "4687ccca56668e52447c42d778d1c558145c4acef9ac653fe9b5764b68df9efbffdeb3d73c67b42e05094e495c1d9f6533839998054585c24f9c009f6fdd40de"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "@fontsource/jetbrains-mono@5.3.0",
+      "type": "library",
+      "name": "@fontsource/jetbrains-mono",
+      "version": "5.3.0",
+      "scope": "required",
+      "author": "Google Inc.",
+      "description": "Self-host the JetBrains Mono font in a neatly bundled NPM package.",
+      "purl": "pkg:npm/%40fontsource/jetbrains-mono@5.3.0",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@fontsource/jetbrains-mono/-/jetbrains-mono-5.3.0.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/fontsource/font-files.git"
+        },
+        {
+          "type": "website",
+          "url": "https://fontsource.org/fonts/jetbrains-mono"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "7ea0df07923d7f5a754d5e3ce9a52007db7cccff383f43b516d411e4e97dbe3c0fcbe4be1081a55589b572f8f65b9b217193138369d915d54ca07e7016ef1ad4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
           }
         }
       ]
@@ -732,6 +808,8 @@
     {
       "ref": "my-portfolio@0.1.0",
       "dependsOn": [
+        "@fontsource/inter@5.3.0",
+        "@fontsource/jetbrains-mono@5.3.0",
         "@vercel/analytics@2.0.1",
         "@vercel/speed-insights@2.1.0",
         "i18next@25.10.10",
@@ -749,6 +827,14 @@
     },
     {
       "ref": "@emotion/memoize@0.9.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@fontsource/inter@5.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "@fontsource/jetbrains-mono@5.3.0",
       "dependsOn": []
     },
     {

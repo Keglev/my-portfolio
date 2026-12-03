@@ -466,8 +466,8 @@ TN:
 SF:src/index.jsx
 FNF:0
 FNH:0
-DA:16,1
-DA:17,1
+DA:20,1
+DA:21,1
 LF:2
 LH:2
 BRF:0
@@ -978,7 +978,7 @@ TN:
 SF:src/styles/GlobalStyles.js
 FNF:0
 FNH:0
-DA:14,1
+DA:15,1
 LF:1
 LH:1
 BRF:0
