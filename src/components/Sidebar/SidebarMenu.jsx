@@ -10,11 +10,11 @@
  * translating "DE" through i18n would be circular. All other UI text
  * (CV label, aria-labels, theme-switch labels) routes through i18n keys
  * in the sidebar namespace. Language detection uses the shared
- * i18n/language helper.
+ * i18n/language helper. Styling comes from the class names in Sidebar.css.
  */
 import React from 'react';
+import { Link } from 'react-scroll';
 import { useTranslation } from 'react-i18next';
-import { Menu, StyledLink, LanguageWrapper, CVDownloadWrapper, CVDownloadLink } from './SidebarStyles';
 import { useTheme } from '../../context/useTheme';
 import { getCvFile } from '../../data/cvAssets.config';
 import { isGerman } from '../../i18n/language';
@@ -38,16 +38,17 @@ const SidebarMenu = () => {
 
   return (
     <>
-      <Menu>
+      <div className="sidebar-menu">
         {NAV_ITEMS.map(({ id, key }) => (
-          <StyledLink
+          <Link
+            className="sidebar-link"
             key={id}
             to={id}
             smooth={true}
             duration={500}
             spy={true}
             // spy marks the link of the section in view inside #scroll-container;
-            // 'active' is the class SidebarStyles' StyledLink styles.
+            // 'active' is the class Sidebar.css styles for the current section.
             activeClass="active"
             containerId="scroll-container"
             // The sidebar is static on mobile (no fixed top bar), so we stop
@@ -55,11 +56,11 @@ const SidebarMenu = () => {
             offset={-10}
           >
             {t(key)}
-          </StyledLink>
+          </Link>
         ))}
-      </Menu>
+      </div>
 
-      <LanguageWrapper role="group" aria-label={t('sidebar.languageSwitch')}>
+      <div className="sidebar-lang-group" role="group" aria-label={t('sidebar.languageSwitch')}>
         {/* Compact DE | EN text switch (flags are ambiguous for languages); active one is accented */}
         <button
           onClick={() => i18n.changeLanguage('de')}
@@ -82,10 +83,11 @@ const SidebarMenu = () => {
         >
           {theme === 'dark' ? '☀' : '☾'}
         </button>
-      </LanguageWrapper>
+      </div>
 
-      <CVDownloadWrapper>
-        <CVDownloadLink
+      <div className="sidebar-cv-wrapper">
+        <a
+          className="sidebar-cv-link"
           href={cvFile}
           download
           target="_blank"
@@ -93,8 +95,8 @@ const SidebarMenu = () => {
           aria-label={cvLabel}
         >
           {cvLabel}
-        </CVDownloadLink>
-      </CVDownloadWrapper>
+        </a>
+      </div>
     </>
   );
 };
