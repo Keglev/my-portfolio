@@ -88,6 +88,7 @@
   <li><a href="#context">Context</a></li>
   <li><a href="#decision">Decision</a></li>
   <li><a href="#consequences">Consequences</a></li>
+  <li><a href="#amendment-2026-12-03">Amendment (2026-12-03)</a></li>
   <li><a href="#references">References</a></li>
 </ul>
     </aside>
@@ -168,6 +169,13 @@ pull request skips the docs build, while both required checks still report.</li>
 project&#39;s production environment; the deploy checks that it is present.</li>
 <li><code>scripts/docs/</code> changes run both claimants.</li>
 </ul>
+<h2 id="amendment-2026-12-03">Amendment (2026-12-03)</h2>
+<p>The Web3Forms key is not taken from the Vercel project. Vercel stores it as a
+Sensitive variable and never hands its value to the CLI (<code>vercel pull</code> writes
+the placeholder <code>[SENSITIVE]</code>). <code>frontend-deploy.yml</code> therefore builds with the
+GitHub secret <code>VITE_WEB3FORMS_KEY</code>, checks that it is not empty, and checks
+that the built bundle contains it. Vercel keeps its own copy for preview
+builds, so a changed key is updated in both places.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><code>.github/workflows/frontend-ci.yml</code>, <code>docs-pr-check.yml</code>,
