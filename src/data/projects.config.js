@@ -18,7 +18,8 @@
  *
  * @typedef {Object} ProjectConfig
  * @property {string} slug            Stable id / key (kebab-case).
- * @property {string} displayName     Human-facing product name shown as the card title.
+ * @property {string} displayNameEn   Product name shown as the card title in English.
+ * @property {string} displayNameDe   Product name shown as the card title in German.
  * @property {string} summaryEn       Plain-text English summary.
  * @property {string} summaryDe       Plain-text German summary.
  * @property {string[]} tech          Clean technology labels (already normalized).
@@ -36,9 +37,10 @@
 const projects = [
   {
     slug: 'maintenance-assistant',
-    displayName: 'Wartungsassistent',
+    displayNameEn: 'Maintenance Assistant',
+    displayNameDe: 'Wartungsassistent',
     summaryEn:
-      'A retrieval-augmented (RAG) assistant that answers maintenance questions from a plant\'s own protocols. Every answer cites the source protocol, and answers without a grounded source are explicitly labelled. Role-filtered answers server-side, cross-language retrieval (a German question can cite an English protocol), and EU-only processing via the IONOS AI Model Hub in Berlin. Java 21 / Spring Boot backend with pgvector in PostgreSQL, Angular 22 frontend, Keycloak IAM, rendered end-to-end tests with Playwright.',
+      'A retrieval-augmented (RAG) assistant that answers maintenance questions from a plant\'s own protocols. Every answer cites the source protocol, and answers without a grounded source are explicitly labelled. Role-filtered answers server-side, cross-language retrieval (a German question can cite an English protocol), and EU-only processing via the IONOS AI Model Hub in Berlin. Java 21 / Spring Boot backend with pgvector in PostgreSQL and Flyway, Angular 22 frontend, Keycloak IAM; around 800 automated tests with Testcontainers and Playwright, container scanning with Trivy, deployed on Hetzner.',
     summaryDe:
       'Ein Retrieval-Augmented-Generation-(RAG)-Assistent, der Wartungsfragen aus den Protokollen der eigenen Anlage beantwortet. Jede Antwort nennt das Quellprotokoll, und Antworten ohne belegte Quelle werden ausdrücklich gekennzeichnet. Serverseitig rollengefilterte Antworten, sprachübergreifende Suche (eine deutsche Frage kann ein englisches Protokoll zitieren) und ausschließlich EU-Verarbeitung über den IONOS AI Model Hub in Berlin. Java-21-/Spring-Boot-Backend mit pgvector in PostgreSQL und Flyway, Angular-22-Frontend, Keycloak-IAM; rund 800 automatisierte Tests mit Testcontainers und Playwright, Container-Scan mit Trivy, Deployment auf Hetzner.',
     tech: [
@@ -76,9 +78,10 @@ const projects = [
   },
   {
     slug: 'stockease',
-    displayName: 'StockEase',
+    displayNameEn: 'StockEase',
+    displayNameDe: 'StockEase',
     summaryEn:
-      'Full merchandise-cycle inventory management for small businesses (repository: StockEase): products, suppliers and customers, purchase and sales invoices, an append-only stock-movement ledger, audit trail and reporting with CSV export. A modular monolith (Spring Modulith) whose module boundaries are verified on every build; stock is booked event-driven inside the invoice-closing transaction, so an overselling close rolls back entirely. Angular 22 frontend, bilingual EN/DE at runtime; 619 backend tests against real PostgreSQL via Testcontainers, 916 frontend tests at 99% statement coverage.',
+      'Full merchandise-cycle inventory management for small businesses (repository: StockEase): products, suppliers and customers, purchase and sales invoices, an append-only stock-movement ledger, audit trail and reporting with CSV export. A modular monolith (Spring Modulith) whose module boundaries are verified on every build; stock is booked event-driven inside the invoice-closing transaction, so an overselling close rolls back entirely. Angular 22 frontend, bilingual EN/DE at runtime; around 650 backend tests against real PostgreSQL via Testcontainers and around 1,000 frontend tests; backend on Koyeb with Neon, frontend on Vercel.',
     summaryDe:
       'Bestandsverwaltung über den vollständigen Warenzyklus für kleine Unternehmen (Repository: StockEase): Produkte, Lieferanten und Kunden, Ein- und Verkaufsrechnungen, ein Append-only-Lagerbewegungsjournal, Änderungshistorie und Berichte mit CSV-Export. Ein modularer Monolith (Spring Modulith), dessen Modulgrenzen bei jedem Build geprüft werden; Lagerbewegungen werden ereignisgesteuert innerhalb der Rechnungsabschluss-Transaktion gebucht — ein Abschluss über Bestand rollt vollständig zurück. Angular-22-Frontend, zweisprachig DE/EN zur Laufzeit; rund 650 Backend-Tests gegen echtes PostgreSQL via Testcontainers und rund 1.000 Frontend-Tests; Backend auf Koyeb mit Neon, Frontend auf Vercel.',
     tech: [
@@ -114,9 +117,10 @@ const projects = [
   },
   {
     slug: 'smartsupplypro',
-    displayName: 'SmartSupplyPro',
+    displayNameEn: 'SmartSupplyPro',
+    displayNameDe: 'SmartSupplyPro',
     summaryEn:
-      'A production full-stack system for supplier and inventory management. A 36-endpoint Spring Boot API with role-based access control (OAuth2 / Google authentication), weighted-average-cost inventory valuation, and automatic low-stock alerts, behind a bilingual (DE/EN) React interface. Full OpenAPI/Redoc documentation, 85%+ test coverage (JaCoCo), CI/CD, deployed on Fly.io with Oracle Autonomous DB.',
+      'A production full-stack system for supplier and inventory management. A 36-endpoint Spring Boot API with role-based access control (OAuth2 / Google authentication), weighted-average-cost inventory valuation, and automatic low-stock alerts, behind a bilingual (DE/EN) React interface. Full OpenAPI/Redoc documentation, around 600 backend and around 1,600 frontend tests (97–99% test coverage), container scanning with Trivy, backend on Hetzner and frontend on Koyeb, with Oracle Autonomous DB.',
     summaryDe:
       'Ein produktives Full-Stack-System für Lieferanten- und Bestandsmanagement. Eine 36-Endpunkt-Spring-Boot-API mit rollenbasierter Zugriffssteuerung (OAuth2 / Google-Authentifizierung), Bestandsbewertung nach gewichteten Durchschnittskosten (WAC) und automatischen Benachrichtigungen bei Mindestbestand-Unterschreitung, hinter einer zweisprachigen (DE/EN) React-Oberfläche. Vollständige OpenAPI/Redoc-Dokumentation, rund 600 Backend- und rund 1.600 Frontend-Tests (Testabdeckung 97–99 %), Container-Scan mit Trivy, Deployment auf Hetzner (Backend) und Koyeb (Frontend) mit Oracle Autonomous DB.',
     tech: [

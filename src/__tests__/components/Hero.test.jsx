@@ -24,7 +24,7 @@ describe('Hero', () => {
     expect(screen.getByText('hero.eyebrow')).toBeInTheDocument();
     expect(screen.getByText('hero.headlineHighlight')).toBeInTheDocument();
     expect(screen.getByText('hero.lead')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'hero.ctaCv' })).toHaveAttribute('href', '/Carlos_Keglevich_CV_EN.pdf');
+    expect(screen.getByRole('link', { name: 'hero.ctaCv' })).toHaveAttribute('href', '/Carlos_Keglevich_Java_Developer.pdf');
   });
 
   it('should serve the German CV when the locale is a de variant (incl. de-DE)', () => {
