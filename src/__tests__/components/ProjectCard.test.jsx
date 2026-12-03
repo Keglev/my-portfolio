@@ -39,7 +39,7 @@ describe('ProjectCard', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('should render the title, English summary, and tech tags when the language is English', () => {
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 
     render(<ProjectCard project={baseProject} index={0} />);
 
@@ -50,7 +50,7 @@ describe('ProjectCard', () => {
   });
 
   it('should render the German summary when the language is de', () => {
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'de' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de' } });
 
     render(<ProjectCard project={baseProject} index={0} />);
 
@@ -59,7 +59,7 @@ describe('ProjectCard', () => {
   });
 
   it('should render the German project name as the title when the language is de', () => {
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'de' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de' } });
 
     render(<ProjectCard project={baseProject} index={0} />);
 
@@ -68,7 +68,7 @@ describe('ProjectCard', () => {
   });
 
   it('should select the dark English preview image when the language is English', () => {
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 
     render(<ProjectCard project={baseProject} index={0} />);
 
@@ -76,7 +76,7 @@ describe('ProjectCard', () => {
   });
 
   it('should select the dark German preview image when the locale is a de variant (incl. de-DE)', () => {
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'de-DE' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de-DE' } });
 
     render(<ProjectCard project={baseProject} index={0} />);
 
@@ -84,7 +84,7 @@ describe('ProjectCard', () => {
   });
 
   it('should render only the repo link when no optional links are present', () => {
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 
     render(<ProjectCard project={baseProject} index={0} />);
     const links = screen.getAllByRole('link');
@@ -94,7 +94,7 @@ describe('ProjectCard', () => {
   });
 
   it('should render live, docs, repo, secondary-repo, and API links in the locked order when all optional links are present', () => {
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
     const project = {
       ...baseProject,
       repoUrlSecondary: 'https://github.com/Keglev/demo-frontend',
@@ -114,8 +114,8 @@ describe('ProjectCard', () => {
       'https://github.com/Keglev/demo-frontend',
       'https://keglev.github.io/demo/api/index.html',
     ]);
-    expect(links[1]).toHaveTextContent('Documentation hub');
-    expect(links[4]).toHaveTextContent('API reference');
+    expect(links[1]).toHaveTextContent('viewDocs');
+    expect(links[4]).toHaveTextContent('apiRefLabel');
   });
 
   it('should render doc-links-row titles in English or German depending on the active language', () => {
@@ -126,7 +126,7 @@ describe('ProjectCard', () => {
         { titleEn: 'Test coverage', titleDe: 'Testabdeckung', url: 'https://keglev.github.io/demo/coverage.html' },
       ],
     };
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 
     const { rerender } = render(<ProjectCard project={project} index={0} />);
 
@@ -134,7 +134,7 @@ describe('ProjectCard', () => {
     expect(screen.getByText('Architecture overview')).toBeInTheDocument();
     expect(screen.getByText('Test coverage')).toBeInTheDocument();
 
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'de' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de' } });
     rerender(<ProjectCard project={project} index={0} />);
 
     expect(screen.getByText('Architektur-Überblick')).toBeInTheDocument();
@@ -142,7 +142,7 @@ describe('ProjectCard', () => {
   });
 
   it('should fall back to an inline SVG placeholder once when the image errors, and not loop on a second error', () => {
-    useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
     const setLoadedImages = vi.fn();
     render(<ProjectCard project={baseProject} index={2} setLoadedImages={setLoadedImages} />);
     const img = screen.getByAltText('Demo Project preview');
@@ -175,7 +175,7 @@ describe('ProjectCard', () => {
     });
 
     it('should show the German screenshot when the site language is German', () => {
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'de' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de' } });
 
       render(<ProjectCard project={baseProject} index={0} />);
 
@@ -183,7 +183,7 @@ describe('ProjectCard', () => {
     });
 
     it('should show the light-theme screenshot when the visitor has chosen the light theme', () => {
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
       window.localStorage.setItem('portfolio-theme', 'light');
 
       render(
@@ -198,7 +198,7 @@ describe('ProjectCard', () => {
     it('should fall back to the English screenshot when the German one is missing', () => {
       // A German visitor still sees the project, just captioned in English,
       // rather than an empty image frame.
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'de' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de' } });
       const project = {
         ...baseProject,
         images: { dark: { en: '/projects/demo-dark-en.png' } },
@@ -212,7 +212,7 @@ describe('ProjectCard', () => {
     it('should fall back to the dark screenshot when the light theme has no image at all', () => {
       // Light-theme screenshots are added per project over time; until one
       // exists, the dark capture is shown rather than nothing.
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
       window.localStorage.setItem('portfolio-theme', 'light');
       const project = {
         ...baseProject,
@@ -231,7 +231,7 @@ describe('ProjectCard', () => {
     it('should still render the card when the project has no screenshots configured at all', () => {
       // A newly added project with no imagery must not break the grid; the
       // empty src triggers the placeholder path on error.
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
       const project = { ...baseProject, images: undefined };
 
       render(<ProjectCard project={project} index={0} />);
@@ -241,7 +241,7 @@ describe('ProjectCard', () => {
     });
 
     it('should treat a regional German locale as German when choosing the screenshot', () => {
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'de-DE' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de-DE' } });
 
       render(<ProjectCard project={baseProject} index={0} />);
 
@@ -250,7 +250,7 @@ describe('ProjectCard', () => {
 
     it('should show the English screenshot when the language has not been resolved yet', () => {
       // i18n.language is undefined for the first frame after mount.
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: undefined } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: undefined } });
 
       render(<ProjectCard project={baseProject} index={0} />);
 
@@ -261,7 +261,7 @@ describe('ProjectCard', () => {
       // The grid keeps one shared loaded-map for every card and uses it to add
       // the .visible/.loaded classes. Each card must record itself under its
       // OWN index without disturbing its siblings' entries.
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
       let tracked = { 0: true };
       const setLoadedImages = vi.fn((updater) => { tracked = updater(tracked); });
       render(<ProjectCard project={baseProject} index={3} setLoadedImages={setLoadedImages} />);
@@ -274,7 +274,7 @@ describe('ProjectCard', () => {
     it('should still mark its slot as loaded when the screenshot fails and the placeholder is shown', () => {
       // Otherwise a card whose image 404s stays permanently transparent,
       // because the grid never learns it finished.
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
       let tracked = {};
       const setLoadedImages = vi.fn((updater) => { tracked = updater(tracked); });
       render(<ProjectCard project={baseProject} index={1} setLoadedImages={setLoadedImages} />);
@@ -288,7 +288,7 @@ describe('ProjectCard', () => {
       // project and index are the only required props; the load-tracking pair
       // defaults to a no-op so the card can be rendered outside the Projects
       // grid without wiring up state it does not own.
-      useTranslation.mockReturnValue({ t: (k, def) => def || k, i18n: { language: 'en' } });
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
       render(<ProjectCard project={baseProject} index={0} />);
       const img = screen.getByAltText('Demo Project preview');
 

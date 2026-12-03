@@ -23,7 +23,7 @@ vi.mock('../i18n', () => ({ __esModule: true, default: {} }));
 // Include i18n object so SidebarMenu's i18n.language check doesn't throw
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key, fallback) => fallback || key,
+    t: (key) => key,
     i18n: { language: 'de', changeLanguage: vi.fn() },
   }),
   initReactI18next: { type: '3rdParty', init: vi.fn() },

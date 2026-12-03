@@ -78,7 +78,7 @@ const SidebarMenu = () => {
         <button
           onClick={toggleTheme}
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          title={theme === 'dark' ? t('theme.light', 'Light theme') : t('theme.dark', 'Dark theme')}
+          title={theme === 'dark' ? t('theme.light') : t('theme.dark')}
         >
           {theme === 'dark' ? '☀' : '☾'}
         </button>

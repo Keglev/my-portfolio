@@ -81,7 +81,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
           )}
           {project.docsUrl && (
             <a href={project.docsUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-              {t('viewDocs', 'Documentation hub')}
+              {t('viewDocs')}
             </a>
           )}
           <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="project-link">
@@ -89,12 +89,12 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
           </a>
           {project.repoUrlSecondary && (
             <a href={project.repoUrlSecondary} target="_blank" rel="noopener noreferrer" className="project-link">
-              {t('viewOnGithubFrontend', 'Frontend on GitHub')}
+              {t('viewOnGithubFrontend')}
             </a>
           )}
           {project.apiUrl && (
             <a href={project.apiUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-              {t('apiRefLabel', 'API reference')}
+              {t('apiRefLabel')}
             </a>
           )}
         </div>
