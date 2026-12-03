@@ -20,7 +20,8 @@ if (toggle) {
   toggle.addEventListener("click", function () {
     var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
+    // Storage can be blocked (private mode); the toggle still works for this page.
+    try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch { /* not persisted */ }
   });
 }
 
