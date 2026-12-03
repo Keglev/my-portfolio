@@ -14,15 +14,24 @@ function Bomb() {
   throw new Error('boom');
 }
 
+// React 18 in development re-dispatches a render error as a window "error"
+// event; jsdom prints unhandled ones to stderr with a full stack trace. Marking
+// the event handled keeps the intended error out of the test output.
+const swallowWindowError = (event) => event.preventDefault();
+
 describe('ErrorBoundary', () => {
   let consoleErrorSpy;
 
   beforeEach(() => {
     // Suppress React's uncaught error output; this test intentionally triggers render errors
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    window.addEventListener('error', swallowWindowError);
   });
 
-  afterEach(() => consoleErrorSpy.mockRestore());
+  afterEach(() => {
+    consoleErrorSpy.mockRestore();
+    window.removeEventListener('error', swallowWindowError);
+  });
 
   it('should render children when nothing throws', () => {
     render(
