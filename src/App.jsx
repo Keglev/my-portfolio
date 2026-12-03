@@ -4,9 +4,10 @@
  * @summary Root application component; composes the fixed sidebar with the
  * scrollable main content column.
  * @enterprise Single-page portfolio: no router, no pages/ layer -- each
- * section (Hero/About/Skills/Projects/Contact/Legal) renders exactly once,
+ * section (Hero/About/Projects/Skills/Contact/Legal) renders exactly once,
  * in the order the sidebar nav expects (SidebarMenu's NAV_ITEMS ids match
- * these section ids for react-scroll). Wraps everything in ThemeProvider so
+ * these section ids for react-scroll). Projects comes before Skills so
+ * recruiters see the live systems first. Wraps everything in ThemeProvider so
  * every descendant can read the active theme. "./i18n" is imported for its
  * side effect only (i18next init) and must run before any translated
  * component renders.
@@ -41,8 +42,8 @@ function App() {
         <div className="main-content" id="scroll-container">
           <div className="section" id="Hero"><Hero /></div>
           <div className="section" id="About"><About /></div>
-          <div className="section" id="Skills"><Skills /></div>
           <div className="section" id="Projects"><Projects /></div>
+          <div className="section" id="Skills"><Skills /></div>
           <div className="section" id="Contact"><Contact /></div>
           <div className="section" id="Legal"><Legal /></div>
         </div>
