@@ -46,6 +46,15 @@ describe('Projects', () => {
     expect(cards[1].getAttribute('data-slug')).toBe('proj-b');
   });
 
+  it('should leave the Projects id to the section wrapper in App', () => {
+    // App wraps this component in <div id="Projects">; a second element with
+    // the same id would make the document invalid and the scroll target ambiguous.
+    const { container } = render(<Projects />);
+
+    expect(container.querySelector('section.project-container')).toBeInTheDocument();
+    expect(container.querySelector('#Projects')).toBeNull();
+  });
+
   it('should still render a project that has no slug yet', () => {
     // slug is optional in the config shape and doubles as React's key. A
     // missing one must fall back to the array index, not drop the card.

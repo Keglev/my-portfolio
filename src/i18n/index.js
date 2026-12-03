@@ -14,6 +14,13 @@ import { initReactI18next } from 'react-i18next';
 import enTranslation from './locales/en.json';
 import deTranslation from './locales/de.json';
 
+// <html lang> tells screen readers which pronunciation to use and tells
+// search engines the page language. Registered before init() so the initial
+// language is applied as well as every later switch.
+i18n.on('languageChanged', (lng) => {
+  document.documentElement.setAttribute('lang', lng);
+});
+
 i18n
   .use(initReactI18next)
   .init({

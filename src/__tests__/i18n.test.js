@@ -4,8 +4,9 @@
  * @testing i18n/index.js
  * @description Contract tests for the i18next configuration: it
  * initializes on import, defaults to German with English as fallback,
- * ships both resource bundles, disables React-redundant escaping, and
- * resolves a known translation key to a real string.
+ * ships both resource bundles, disables React-redundant escaping, keeps
+ * <html lang> in step with the active language, and resolves a known
+ * translation key to a real string.
  */
 import i18n from '../i18n';
 // Prevent react-i18next from running browser-specific plugin setup
@@ -39,6 +40,18 @@ describe('i18n', () => {
 
   it('should keep interpolation escaping disabled when React already escapes values', () => {
     expect(i18n.options.interpolation.escapeValue).toBe(false);
+  });
+
+  it('should set the document language to German when the module is imported', () => {
+    expect(document.documentElement.getAttribute('lang')).toBe('de');
+  });
+
+  it('should update the document language when the user switches language', async () => {
+    await i18n.changeLanguage('en');
+    expect(document.documentElement.getAttribute('lang')).toBe('en');
+
+    await i18n.changeLanguage('de');
+    expect(document.documentElement.getAttribute('lang')).toBe('de');
   });
 
   it('should return a non-empty translation string when a known key is requested', () => {

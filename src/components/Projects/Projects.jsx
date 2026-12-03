@@ -28,8 +28,8 @@ const Projects = () => {
   const [loadedImages, setLoadedImages] = useState({});
 
   return (
-    <section className="project-container" id="Projects">
-      <h2>{t('projects', 'Projects')}</h2>
+    <section className="project-container">
+      <h2>{t('projects')}</h2>
       <div className="project-grid project-grid--two-plus-one">
         {projects.map((project, idx) => (
           <ProjectCard

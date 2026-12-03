@@ -101,4 +101,12 @@ describe('App', () => {
 
     expect(ids).toEqual(['Hero', 'About', 'Skills', 'Projects', 'Contact', 'Legal']);
   });
+
+  it('should keep every id unique when App mounts', () => {
+    setup();
+    const ids = Array.from(document.querySelectorAll('[id]')).map((el) => el.id);
+
+    expect(ids).toContain('About');
+    expect(new Set(ids).size).toBe(ids.length);
+  });
 });
