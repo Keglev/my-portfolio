@@ -2,27 +2,29 @@
 /**
  * @file build_docs.js
  * @module scripts/docs/build_docs
- * @summary Converts docs/**\/*.md to docs/**\/*.html and assembles the
- * docs/index.html hub landing page.
+ * @summary Converts docs/**\/*.md to docs/**\/*.html, assembles the
+ * docs/index.html hub landing page, and vendors the theme's fonts and Mermaid.
  * @enterprise Thin orchestrator: reads the template parts, wires them into
  * lib/renderPages.js's processDir walk, then assembles the CSS bundle and
  * hub page itself (both single-shot, not recursive, so they stayed here
  * rather than moving to a lib module). The actual markdown-to-HTML
  * machinery -- marked bootstrap/config, HTML post-processing, TOC
- * building, and the recursive directory walk -- lives in scripts/docs/lib/
- * (markedConfig, htmlPostprocess, tocBuilder, renderPages), split out
- * because each was a genuinely separate concern with its own change
- * reasons, not merely to reduce this file's line count.
+ * building, the recursive directory walk, and copying the vendored fonts
+ * and Mermaid -- lives in scripts/docs/lib/ (markedConfig, htmlPostprocess,
+ * tocBuilder, renderPages, vendorAssets), split out because each is a
+ * separate concern with its own change reasons, not merely to reduce this
+ * file's line count.
  *
  * Usage (from repo root):
  *   node scripts/docs/build_docs.js
  *
- * Dependencies (install once at repo root):
- *   npm install --save-dev marked
+ * Dependencies: npm ci at the repo root (marked, mermaid and the
+ * @fontsource packages are all listed in package.json).
  */
 const fs   = require('fs');
 const path = require('path');
 const { processDir } = require('./lib/renderPages');
+const { vendorFonts, vendorMermaid } = require('./lib/vendorAssets');
 
 const REPO_ROOT   = path.resolve(__dirname, '..', '..');
 const DOCS_DIR    = path.join(REPO_ROOT, 'docs');
@@ -107,9 +109,16 @@ function run({ docsDir = DOCS_DIR, tmplDir = TMPL_DIR, cssDir = CSS_DIR } = {}) 
   const pageTemplate = headerTmpl + '\n' + pageBodyTmpl + '\n' + footerTmpl;
   processDir(docsDir, 0, pageTemplate, docsDir);
 
+  // Self-hosted fonts and Mermaid; the @font-face rules lead the bundle and
+  // reach the font files relative to styles.css (_theme/css -> _theme/fonts)
+  const themeDir = path.dirname(cssDir);
+  const fontCss = vendorFonts({ fontsDir: path.join(themeDir, 'fonts'), fontsUrl: '../fonts' });
+  const mermaidFiles = vendorMermaid({ mermaidDir: path.join(themeDir, 'vendor', 'mermaid') });
+  console.log(`[build_docs]  fonts -> docs/_theme/fonts, Mermaid (${mermaidFiles} files) -> docs/_theme/vendor/mermaid`);
+
   // Concatenate split CSS source files into a single output stylesheet
   if (!fs.existsSync(cssDir)) fs.mkdirSync(cssDir, { recursive: true });
-  fs.writeFileSync(stylesOut, concatCss(cssParts), 'utf8');
+  fs.writeFileSync(stylesOut, fontCss + '\n' + concatCss(cssParts), 'utf8');
   console.log('[build_docs]  _theme/css/{tokens,base,layout,components,content,landing}.css → docs/_theme/css/styles.css');
 
   // Assemble the bilingual landing pages and write them directly to docs/

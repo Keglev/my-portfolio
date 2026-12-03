@@ -128,6 +128,16 @@ describe('renderPages', () => {
       expect(out).toContain('href="../index.html"');
     });
 
+    it('should prefix the Mermaid import so nested pages load the vendored copy', () => {
+      // A dynamic import resolves against the page URL, so './_theme/...'
+      // from docs/architecture/ would look in docs/architecture/_theme/.
+      const tmpl = "await import('./_theme/vendor/mermaid/mermaid.esm.min.mjs')";
+
+      const out = adjustTemplate(tmpl, 2);
+
+      expect(out).toBe("await import('../../_theme/vendor/mermaid/mermaid.esm.min.mjs')");
+    });
+
     it('should prefix every landing href, not just the first, in both languages', () => {
       // header.html carries index.html twice (breadcrumb + the EN half of the
       // language switch) and index-de.html once. Rewriting only the first

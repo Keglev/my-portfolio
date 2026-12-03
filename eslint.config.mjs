@@ -23,8 +23,9 @@ export default [
   {
     // Generated and vendored output. Flat config has no .eslintignore, so
     // ignores live here. docs/jsdoc and docs/coverage are generated HTML with
-    // bundled scripts; dist/ and coverage/ are build artifacts.
-    ignores: ['dist/**', 'build/**', 'coverage/**', 'docs/jsdoc/**', 'docs/coverage/**', 'node_modules/**'],
+    // bundled scripts; docs/_theme/vendor is the Mermaid copy build_docs.js
+    // takes from node_modules; dist/ and coverage/ are build artifacts.
+    ignores: ['dist/**', 'build/**', 'coverage/**', 'docs/jsdoc/**', 'docs/coverage/**', 'docs/_theme/vendor/**', 'node_modules/**'],
   },
 
   // Baseline correctness rules. react-app was itself built on top of

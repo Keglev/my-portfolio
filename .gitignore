@@ -35,6 +35,8 @@ yarn-error.log*
 /docs/architecture/**/*.html
 /docs/templates/*.html
 /docs/_theme/css/styles.css
+/docs/_theme/fonts/
+/docs/_theme/vendor/
 /docs/coverage/
 
 # local generated artifacts

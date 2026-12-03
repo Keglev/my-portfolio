@@ -24,14 +24,15 @@
 
   </div>
 
-  <!-- Mermaid: every diagram is rendered here, in the browser.
+  <!-- Mermaid: every diagram is rendered here, in the browser, from the
+       self-hosted copy in _theme/vendor (build_docs.js copies it from npm).
+       It is imported only on pages that draw a diagram; the path is
+       adjusted at build time for nested pages (renderPages.js).
        themeVariables are derived from the theme tokens at render time.
        Mermaid bakes colours into the SVG when it renders, so a stylesheet
        cannot restyle a finished diagram: following the theme means
        re-rendering. -->
   <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
     const SOURCE_ATTR = 'data-diagram-source';
 
     /** Reads a theme token off :root, resolved for whichever theme is active. */
@@ -132,8 +133,12 @@
       if (!el.hasAttribute(SOURCE_ATTR)) el.setAttribute(SOURCE_ATTR, el.textContent);
     });
 
+    let mermaidModule;
+
     async function render() {
       if (!diagrams.length) return;
+      mermaidModule ??= import('./_theme/vendor/mermaid/mermaid.esm.min.mjs');
+      const { default: mermaid } = await mermaidModule;
 
       diagrams.forEach((el) => {
         const source = el.getAttribute(SOURCE_ATTR);
@@ -149,12 +154,17 @@
       mermaid.initialize({
         startOnLoad: false,
         theme: 'base',
+        // Mermaid 12 defaults to the ELK layout, a new look and a uniform
+        // minimum node width; these three settings keep the dagre layout,
+        // classic styling and content-sized nodes the diagrams were drawn for.
+        layout: 'dagre',
+        look: 'classic',
         // Render at natural size instead of stretching to the container.
         // With useMaxWidth on, mermaid emits width="100%" and a wide diagram
         // is squeezed into the column until its labels are unreadable. Off,
         // it keeps its real width and .mermaid-wrapper scrolls -- which is
         // what the wrapper's overflow-x has always been there for.
-        flowchart: { useMaxWidth: false },
+        flowchart: { useMaxWidth: false, minNodeWidth: 1, wrappingWidth: 200 },
         sequence: { useMaxWidth: false },
         themeVariables: themeVariables(),
       });

@@ -25,7 +25,7 @@ Scripts in `scripts/docs/` are called by the `architecture-docs.yml` GitHub Acti
 
 | Script | Purpose |
 |--------|---------|
-| `scripts/docs/build_docs.js` | Reads the page-shell templates from `docs/_theme/templates/`; converts every `docs/*.md` to `docs/*.html`, skipping `docs/coverage/` and `docs/_theme/`; generates a sidebar TOC from h2/h3 headings; wraps Mermaid code blocks in `.mermaid-wrapper` divs; concatenates the split CSS sources under `docs/_theme/css/` into `docs/_theme/css/styles.css`; assembles the bilingual landing (`landing-en.html`/`landing-de.html`) into `docs/index.html` and `docs/index-de.html` |
+| `scripts/docs/build_docs.js` | Reads the page-shell templates from `docs/_theme/templates/`; converts every `docs/*.md` to `docs/*.html`, skipping `docs/coverage/` and `docs/_theme/`; generates a sidebar TOC from h2/h3 headings; wraps Mermaid code blocks in `.mermaid-wrapper` divs; copies the Inter and JetBrains Mono font files (`@fontsource` packages) and Mermaid's ESM build (pinned `mermaid` devDependency) from `node_modules` into `docs/_theme/fonts/` and `docs/_theme/vendor/`, so the published site loads nothing from third-party hosts; concatenates the font faces and the split CSS sources under `docs/_theme/css/` into `docs/_theme/css/styles.css`; assembles the bilingual landing (`landing-en.html`/`landing-de.html`) into `docs/index.html` and `docs/index-de.html` |
 
 ## References
 

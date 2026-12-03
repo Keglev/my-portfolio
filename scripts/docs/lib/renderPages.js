@@ -44,9 +44,9 @@ function convertMd(mdPath, template) {
 }
 
 /**
- * For pages one or more levels below docs/, rewrite the root-relative hrefs
- * in header.html so the stylesheet, the runtime script, and the links back to
- * the two landings resolve correctly. Depth 0 = docs/ root; depth 1 =
+ * For pages one or more levels below docs/, rewrite the root-relative paths
+ * in the templates so the stylesheet, the runtime script, page.html's Mermaid
+ * import, and the links back to the two landings resolve correctly. Depth 0 = docs/ root; depth 1 =
  * docs/architecture/, etc.
  *
  * The landing hrefs are rewritten with replaceAll, not replace: header.html
@@ -66,6 +66,7 @@ function adjustTemplate(template, depth) {
   return template
     .replace('href="_theme/css/styles.css"', `href="${prefix}_theme/css/styles.css"`)
     .replace('src="_theme/js/docs.js"',      `src="${prefix}_theme/js/docs.js"`)
+    .replace("import('./_theme/vendor/",     `import('${prefix}_theme/vendor/`)
     .replaceAll('href="index.html"',         `href="${prefix}index.html"`)
     .replaceAll('href="index-de.html"',      `href="${prefix}index-de.html"`);
 }
