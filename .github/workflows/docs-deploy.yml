@@ -1,18 +1,20 @@
 # =============================================================================
-# docs-deploy.yml - publish the coverage report and the architecture site
+# docs-deploy.yml - publish the coverage report, the SBOM and the architecture
+# site
 #
 # Usage: starts by itself when frontend-ci.yml succeeds on a push to main
-#        (workflow_run: coverage), on pushes to main that touch the docs family
+#        (workflow_run: reports), on pushes to main that touch the docs family
 #        (push: architecture site), or by hand (workflow_dispatch: both).
-# Produces: gh-pages/coverage/ and the architecture site at the gh-pages root,
-#        served at keglev.github.io/my-portfolio/.
+# Produces: gh-pages/coverage/, gh-pages/sbom/sbom.cdx.json and the
+#        architecture site at the gh-pages root, served at
+#        keglev.github.io/my-portfolio/.
 #
-# The coverage job publishes the report of the CI run that triggered it,
-# downloaded by run id, so the report always matches the commit that was
-# tested and deployed. Both jobs share the job-level gh-pages concurrency group
-# so their pushes to gh-pages never race. The coverage publish is confined to
-# coverage/; the architecture publish keeps other files (keep_files), so
-# neither deletes the other's output.
+# The reports job publishes the artifacts of the CI run that triggered it,
+# downloaded by run id, so both always match the commit that was tested and
+# deployed. Both jobs share the job-level gh-pages concurrency group so their
+# pushes to gh-pages never race. The report publishes are confined to their
+# directories; the architecture publish keeps other files (keep_files), so
+# none deletes another's output.
 #
 # FAILURE MODE: a missing artifact, a docs build error or a rejected push to
 # gh-pages fails the job; the previously published pages stay online.
@@ -35,7 +37,7 @@ permissions:
   contents: read
 
 jobs:
-  publish-coverage:
+  publish-reports:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'workflow_run' &&
@@ -52,7 +54,9 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # A manual run has no triggering CI run: it takes the newest successful
       # push run on main instead.
@@ -69,7 +73,7 @@ jobs:
           echo "run-id=$RUN_ID" >> "$GITHUB_OUTPUT"
 
       - name: Download the coverage report
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: coverage-report
           path: site/coverage
@@ -82,13 +86,30 @@ jobs:
         run: node scripts/ci/injectBackLink.js site/coverage/index.html
 
       - name: Publish coverage to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ github.token }}
           publish_dir: ./site/coverage
           destination_dir: coverage
           publish_branch: gh-pages
           commit_message: "docs: publish coverage report"
+
+      - name: Download the SBOM
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom
+          path: site/sbom
+          run-id: ${{ steps.source.outputs.run-id }}
+          github-token: ${{ github.token }}
+
+      - name: Publish the SBOM to gh-pages
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ github.token }}
+          publish_dir: ./site/sbom
+          destination_dir: sbom
+          publish_branch: gh-pages
+          commit_message: "docs: publish SBOM"
 
   publish-architecture:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
@@ -101,7 +122,9 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js and install dependencies
         uses: ./.github/actions/node-setup
@@ -109,10 +132,18 @@ jobs:
       - name: Build the architecture site
         run: npm run docs:build
 
+      # The Vercel project is connected to this repository, so every push to
+      # gh-pages would start a Vercel build of the docs branch, which fails.
+      # Vercel reads vercel.json from the commit it builds; this one, at the
+      # gh-pages root, turns Git deployments off for that branch.
+      - name: Disable Vercel builds of gh-pages
+        run: |
+          echo '{ "git": { "deploymentEnabled": false } }' > docs/vercel.json
+
       # keep_files below means this publish never deletes coverage/, and a page
       # removed from docs/ stays on gh-pages until removed there by hand.
       - name: Publish the architecture site to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ github.token }}
           publish_dir: ./docs

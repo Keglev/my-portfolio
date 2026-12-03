@@ -1,7 +1,4 @@
 {
-  "github": {
-    "productionBranch": "main"
-  },
   "git": {
     "deploymentEnabled": { "main": false }
   },
@@ -10,6 +7,5 @@
   "redirects": [
     { "source": "/Carlos_Keglevich_Lebenslauf_DE.pdf", "destination": "/Carlos_Keglevich_Java_Entwickler.pdf", "permanent": true },
     { "source": "/Carlos_Keglevich_CV_EN.pdf", "destination": "/Carlos_Keglevich_Java_Developer.pdf", "permanent": true }
-  ],
-  "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" = \"gh-pages\" ] && exit 0; git diff --quiet HEAD^ HEAD -- . ':(exclude)docs' ':(exclude)*.md' && exit 0 || exit 1"
+  ]
 }

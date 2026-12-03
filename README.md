@@ -60,6 +60,7 @@ The documentation site is the source of truth; this README links into it rather 
 - [Architecture (arc42)](https://keglev.github.io/my-portfolio/architecture/index.html) — twelve chapters, from goals and constraints through building blocks, runtime, deployment, and glossary
 - [Architecture decision records](https://keglev.github.io/my-portfolio/architecture/09-decisions/index.html) — nine ADRs, including the migration off Create React App and the test-runner consolidation
 - [Test coverage report](https://keglev.github.io/my-portfolio/coverage/index.html) — regenerated on every CI run and republished automatically
+- [Software Bill of Materials](https://keglev.github.io/my-portfolio/sbom/sbom.cdx.json) — CycloneDX list of the runtime dependencies the site ships, regenerated with every build published from `main`
 
 ---
 
@@ -112,6 +113,8 @@ One runner: Vitest, in a jsdom environment, with the istanbul coverage provider.
 Two CI workflows report the required checks: `frontend-ci.yml` (lint, dependency audit, tests with coverage, build) and `docs-pr-check.yml` (architecture-site build). Both run on every pull request and skip their work when the diff does not touch their area, so both checks always report. A successful CI run on `main` starts `frontend-deploy.yml` and `docs-deploy.yml`, which build and publish the commit that run tested and its coverage report. The reasoning is recorded in [ADR-011](docs/architecture/09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md).
 
 Vercel builds a preview deployment for every pull request; production is deployed only from GitHub Actions with a pinned Vercel CLI. The result is smoke-tested against the live domain rather than the generated `*.vercel.app` URL, because a healthy build behind broken DNS should fail the deploy, not pass it.
+
+Supply chain: every action is pinned to a commit and kept current by Dependabot, which proposes a release only once it is seven days old. No checkout leaves the job token on disk, deploy secrets reach only the steps that use them, and a pull request must prove the Vercel token works before it can merge. The SBOM covers the runtime dependencies, the part of the tree that reaches a visitor.
 
 ---
 
