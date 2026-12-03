@@ -21,8 +21,10 @@
 #                 that also touches paths outside docs/ is published by the
 #                 workflow_run run alone, never by both runs.
 # The publish job stages both into site/ and writes them in one commit
-# (publish-gh-pages.sh). It runs in the gh-pages-deploy concurrency group with
-# queue: max: one publish at a time, every other one waits its turn.
+# (publish-gh-pages.sh), then waits for that commit's Pages build to finish.
+# It runs in the gh-pages-deploy concurrency group with queue: max: one
+# publish at a time, every other one waits its turn, so no commit overtakes
+# a running Pages build.
 #
 # FAILURE MODE: a missing artifact, a docs build error or a rejected push to
 # gh-pages fails the publish job; the previously published pages stay online.

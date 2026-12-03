@@ -13,13 +13,20 @@
 # from docs/ stay until removed by hand). .nojekyll is always kept: without
 # it Jekyll drops _theme/ and the site loses its CSS and JS.
 #
-# The token reaches git through GIT_CONFIG_* environment variables, never a
-# command line or the clone URL.
+# After the push the script waits until GitHub's "pages build and deployment"
+# run for that commit has finished. The caller holds the gh-pages-deploy
+# concurrency group meanwhile, so the next publish, even of a merge seconds
+# later, cannot overtake a running Pages build and cancel it.
 #
-# Produces: one commit on gh-pages, or the line "nothing to publish" when the
-# staged tree matches the branch.
+# The token reaches git through GIT_CONFIG_* environment variables, never a
+# command line or the clone URL; gh reads it from GH_TOKEN.
+#
+# Produces: one commit on gh-pages and its finished Pages build, or the line
+# "nothing to publish" when the staged tree matches the branch.
 # FAILURE MODE: a missing staging directory or token exits 2; a failed clone
-# or a rejected push fails the job, and gh-pages keeps its previous commit.
+# or a rejected push fails the job, and gh-pages keeps its previous commit. A
+# Pages build that fails, is cancelled or has not finished within five minutes
+# fails the job, so a site that did not go live never looks published.
 # =============================================================================
 set -euo pipefail
 
@@ -52,4 +59,19 @@ git -c user.name="github-actions[bot]" \
     -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
     commit --quiet -m "$message"
 git push --quiet origin gh-pages
-echo "[publish-gh-pages] published $(git rev-parse --short HEAD): $message"
+sha="$(git rev-parse HEAD)"
+echo "[publish-gh-pages] pushed ${sha:0:7}: $message"
+
+# GitHub starts the Pages run a few seconds after the push; poll for it, then
+# for its result. 60 polls of 5 s bound the wait at five minutes.
+for _ in $(seq 60); do
+  sleep 5
+  run="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?event=dynamic&head_sha=${sha}" \
+    --jq '.workflow_runs[0] | select(.) | "\(.status) \(.conclusion)"')"
+  case "$run" in
+    "completed success") echo "[publish-gh-pages] Pages build for ${sha:0:7} succeeded"; exit 0 ;;
+    completed*) echo "::error::Pages build for ${sha:0:7} ended: ${run#completed }"; exit 1 ;;
+  esac
+done
+echo "::error::Pages build for ${sha:0:7} did not finish within five minutes"
+exit 1
