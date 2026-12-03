@@ -4,14 +4,14 @@
  * @testing components/About/About.js, components/About/CareerStrip.js
  * @description Contract tests for the About section: the four
  * storytelling blocks, the career/education strip lists, and the profile
- * image's public-path src with bundled-asset fallback on load error.
+ * image's bundled src and intrinsic width/height.
  *
  * Out of scope: CareerStrip's own i18n list-resource guard against a
  * missing/malformed translation resource (not exercised here; this mock
  * always returns well-formed arrays).
  */
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import About from '../../components/About/About';
 
 vi.mock('react-i18next', () => ({
@@ -60,29 +60,12 @@ describe('About', () => {
     expect(screen.getByText('Education line A')).toBeInTheDocument();
   });
 
-  it('should fall back to the bundled asset once when the profile image fails to load', () => {
+  it('should render the bundled profile photo with its intrinsic size', () => {
     render(<About />);
     const img = screen.getByAltText('Carlos Keglevich portrait');
 
-    expect(img).toHaveAttribute('src', '/profile.jpg');
-
-    fireEvent.error(img);
-
-    expect(img.getAttribute('src')).not.toBe('/profile.jpg');
-    expect(img.getAttribute('data-fallback')).toBe('1');
-  });
-
-  it('should keep showing the fallback portrait when that image also fails to load', () => {
-    // Without the data-fallback guard the error handler would reassign the
-    // same failing source on every error event, looping indefinitely and
-    // pinning the browser tab.
-    render(<About />);
-    const img = screen.getByAltText('Carlos Keglevich portrait');
-
-    fireEvent.error(img);
-    const fallbackSrc = img.getAttribute('src');
-    fireEvent.error(img);
-
-    expect(img.getAttribute('src')).toBe(fallbackSrc);
+    expect(img.getAttribute('src')).toMatch(/profile-pic/);
+    expect(img).toHaveAttribute('width', '638');
+    expect(img).toHaveAttribute('height', '640');
   });
 });

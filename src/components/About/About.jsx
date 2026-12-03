@@ -5,19 +5,22 @@
  * condensed career/education strip.
  * @enterprise Storytelling blocks are the career-changer pitch, in a fixed
  * order (BLOCKS) matching aboutSection.<key> in the locale files. The photo
- * prefers /profile.jpg (a curated public/ file, swappable without a
- * rebuild) and falls back to the bundled src/assets asset on load error, so
- * a missing public file never breaks the layout. Renders CareerStrip as its
- * final section.
+ * is a single bundled asset (src/assets), so Vite fingerprints it and a
+ * missing file fails the build instead of the page. Renders CareerStrip as
+ * its final section.
  */
 import React from 'react';
 import './About.css';
-import ProfilePicFallback from '../../assets/profile-pic.jpg';
+import profilePic from '../../assets/profile-pic.jpg';
 import { useTranslation } from 'react-i18next';
 import CareerStrip from './CareerStrip';
 
 // Render order of the four storytelling blocks; keys map to aboutSection.<key> in the locales
 const BLOCKS = ['block1', 'block2', 'block3', 'block4'];
+
+// Intrinsic size of profile-pic.jpg; lets the browser reserve space before it loads
+const PROFILE_WIDTH = 638;
+const PROFILE_HEIGHT = 640;
 
 /**
  * @returns {JSX.Element}
@@ -25,21 +28,14 @@ const BLOCKS = ['block1', 'block2', 'block3', 'block4'];
 const About = () => {
   const { t } = useTranslation();
 
-  const handleImgError = (e) => {
-    const img = e.currentTarget;
-    if (img.getAttribute('data-fallback') !== '1') {
-      img.setAttribute('data-fallback', '1');
-      img.src = ProfilePicFallback;
-    }
-  };
-
   return (
     <div className="about-container">
       <div className="about-header">
         <img
-          src="/profile.jpg"
+          src={profilePic}
           alt="Carlos Keglevich portrait"
-          onError={handleImgError}
+          width={PROFILE_WIDTH}
+          height={PROFILE_HEIGHT}
         />
         <h2>{t('aboutSection.heading')}</h2>
       </div>

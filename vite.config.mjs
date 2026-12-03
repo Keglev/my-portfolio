@@ -28,9 +28,9 @@ export default defineConfig({
   // is now purely static passthrough -- see publicDir below.
   root: '.',
 
-  // Static passthrough: the CV PDFs, project screenshots, and profile images
+  // Static passthrough: the CV PDFs and project screenshots
   // are referenced from src/ by root-absolute path ('/Carlos_..._CV_EN.pdf',
-  // '/projects/*.png'). Vite copies publicDir contents to the build root
+  // '/projects/*.webp'). Vite copies publicDir contents to the build root
   // verbatim without hashing, which preserves exactly those paths. This is
   // Vite's default value, stated explicitly because those absolute paths
   // silently 404 if it is ever changed.
