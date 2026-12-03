@@ -85,6 +85,15 @@ newlines.
   project's production environment; the deploy checks that it is present.
 - `scripts/docs/` changes run both claimants.
 
+## Amendment (2026-12-03)
+
+The Web3Forms key is not taken from the Vercel project. Vercel stores it as a
+Sensitive variable and never hands its value to the CLI (`vercel pull` writes
+the placeholder `[SENSITIVE]`). `frontend-deploy.yml` therefore builds with the
+GitHub secret `VITE_WEB3FORMS_KEY`, checks that it is not empty, and checks
+that the built bundle contains it. Vercel keeps its own copy for preview
+builds, so a changed key is updated in both places.
+
 ## References
 
 - `.github/workflows/frontend-ci.yml`, `docs-pr-check.yml`,

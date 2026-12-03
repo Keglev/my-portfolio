@@ -10,11 +10,13 @@
 # git.deploymentEnabled). The commit deployed is workflow_run.head_sha, the one
 # CI tested, never "whatever main is now" (ADR-011). `vercel build` reads
 # vercel.json, so redirects are declared once, and the build uses the
-# production environment variables stored in the Vercel project.
+# production environment variables stored in the Vercel project, except the
+# Web3Forms key: Vercel stores it as Sensitive and never hands its value to the
+# CLI, so the build takes it from the GitHub secret VITE_WEB3FORMS_KEY.
 #
-# FAILURE MODE: a missing Web3Forms key in the production environment, a build
-# error, a failed upload or a custom domain that does not answer 200 fails the
-# job; the previous production deployment stays live.
+# FAILURE MODE: an empty VITE_WEB3FORMS_KEY secret, a bundle without the key, a
+# build error, a failed upload or a custom domain that does not answer 200
+# fails the job; the previous production deployment stays live.
 # =============================================================================
 name: Frontend Deploy - Vercel
 
@@ -72,12 +74,17 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: npx --yes "$VERCEL_CLI" pull --yes --environment=production
 
-      # Without the key the build succeeds and the contact form fails silently in
-      # production. Presence is checked; the value is never printed.
-      - name: Verify the Web3Forms key is set for production
+      # Vercel writes the placeholder "[SENSITIVE]" for the key it will not hand
+      # out; the line is removed so it cannot shadow the GitHub secret in the
+      # build. Without the key the build succeeds and the contact form fails
+      # silently in production, so an empty secret stops here.
+      - name: Take the Web3Forms key from the GitHub secret
+        env:
+          VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
         run: |
-          if ! grep -qE '^VITE_WEB3FORMS_KEY="?[^"[:space:]]' .vercel/.env.production.local; then
-            echo "::error::VITE_WEB3FORMS_KEY is missing or empty in the Vercel production environment."
+          sed -i '/^VITE_WEB3FORMS_KEY=/d' .vercel/.env.production.local
+          if [ -z "$VITE_WEB3FORMS_KEY" ]; then
+            echo "::error::The GitHub secret VITE_WEB3FORMS_KEY is empty or not available."
             exit 1
           fi
           echo "VITE_WEB3FORMS_KEY is set (value not printed)."
@@ -85,7 +92,20 @@ jobs:
       - name: Build with Vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
         run: npx --yes "$VERCEL_CLI" build --prod
+
+      # Proves the key reached the bundle Vite produced; prints a file count only.
+      - name: Verify the key is in the built bundle
+        env:
+          VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
+        run: |
+          files=$(grep -rlF -- "$VITE_WEB3FORMS_KEY" .vercel/output/static | wc -l)
+          echo "Files in the bundle that contain the key: $files"
+          if [ "$files" -eq 0 ]; then
+            echo "::error::The built bundle does not contain the Web3Forms key; the contact form would fail."
+            exit 1
+          fi
 
       - name: Deploy to production
         env:
