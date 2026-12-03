@@ -10,6 +10,7 @@
 - [Consequences](#consequences)
 - [Amendment (2026-12-03)](#amendment-2026-12-03)
 - [Amendment: publish gates (2026-12-03)](#amendment-publish-gates-2026-12-03)
+- [Amendment: one gh-pages commit per publish (2026-12-03)](#amendment-one-gh-pages-commit-per-publish-2026-12-03)
 - [References](#references)
 
 ## Status
@@ -113,13 +114,31 @@ workflow or a script is tested and then stops at the gate. Changes to the
 deploy workflows are skipped as well; they are proven with a manual run, which
 always deploys and publishes.
 
+## Amendment: one gh-pages commit per publish (2026-12-03)
+
+GitHub Pages builds every commit on `gh-pages` and cancels a build that a newer
+commit overtakes. The reports publish wrote the coverage report and the SBOM as
+two commits a few seconds apart, so each merge left one cancelled "pages build
+and deployment" run; a merge touching `docs/` and code could add a third commit
+from the architecture publish.
+
+`docs-deploy.yml` now has one gate job and one publish job. The gate decides
+whether this run publishes the reports (`publish-gate.sh reports`) and the
+architecture site (`.github/scripts/architecture-gate.sh`). A merge that touches
+`docs/` and paths outside it starts two runs; only the `workflow_run` run
+publishes then, the push run only for a merge entirely under `docs/`. The
+publish job stages everything in one tree and writes it to `gh-pages` as a
+single commit (`.github/scripts/publish-gh-pages.sh`), which replaces the
+third-party publishing action.
+
 ## References
 
 - `.github/workflows/frontend-ci.yml`, `docs-pr-check.yml`,
   `claimant-gate.yml`, `yaml-lint.yml`, `frontend-deploy.yml`,
   `docs-deploy.yml`
 - `.github/scripts/claimant-gate.sh`, `.github/scripts/check-yaml.sh`,
-  `.github/scripts/publish-gate.sh`
+  `.github/scripts/publish-gate.sh`, `.github/scripts/architecture-gate.sh`,
+  `.github/scripts/publish-gh-pages.sh`
 - `vercel.json`
 - [GitHub Docs: Events that trigger workflows, `workflow_run`](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#workflow_run)
 - [Vercel Docs: Deploying from CI with `vercel build`](https://vercel.com/docs/cli/build)

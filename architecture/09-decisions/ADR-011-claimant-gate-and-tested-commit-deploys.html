@@ -90,6 +90,7 @@
   <li><a href="#consequences">Consequences</a></li>
   <li><a href="#amendment-2026-12-03">Amendment (2026-12-03)</a></li>
   <li><a href="#amendment-publish-gates-2026-12-03">Amendment: publish gates (2026-12-03)</a></li>
+  <li><a href="#amendment-one-gh-pages-commit-per-publish-2026-12-03">Amendment: one gh-pages commit per publish (2026-12-03)</a></li>
   <li><a href="#references">References</a></li>
 </ul>
     </aside>
@@ -107,6 +108,7 @@
 <li><a href="#consequences">Consequences</a></li>
 <li><a href="#amendment-2026-12-03">Amendment (2026-12-03)</a></li>
 <li><a href="#amendment-publish-gates-2026-12-03">Amendment: publish gates (2026-12-03)</a></li>
+<li><a href="#amendment-one-gh-pages-commit-per-publish-2026-12-03">Amendment: one gh-pages commit per publish (2026-12-03)</a></li>
 <li><a href="#references">References</a></li>
 </ul>
 <h2 id="status">Status</h2>
@@ -194,13 +196,28 @@ CI itself still runs in full on every change outside <code>docs/</code>, so a ch
 workflow or a script is tested and then stops at the gate. Changes to the
 deploy workflows are skipped as well; they are proven with a manual run, which
 always deploys and publishes.</p>
+<h2 id="amendment-one-gh-pages-commit-per-publish-2026-12-03">Amendment: one gh-pages commit per publish (2026-12-03)</h2>
+<p>GitHub Pages builds every commit on <code>gh-pages</code> and cancels a build that a newer
+commit overtakes. The reports publish wrote the coverage report and the SBOM as
+two commits a few seconds apart, so each merge left one cancelled &quot;pages build
+and deployment&quot; run; a merge touching <code>docs/</code> and code could add a third commit
+from the architecture publish.</p>
+<p><code>docs-deploy.yml</code> now has one gate job and one publish job. The gate decides
+whether this run publishes the reports (<code>publish-gate.sh reports</code>) and the
+architecture site (<code>.github/scripts/architecture-gate.sh</code>). A merge that touches
+<code>docs/</code> and paths outside it starts two runs; only the <code>workflow_run</code> run
+publishes then, the push run only for a merge entirely under <code>docs/</code>. The
+publish job stages everything in one tree and writes it to <code>gh-pages</code> as a
+single commit (<code>.github/scripts/publish-gh-pages.sh</code>), which replaces the
+third-party publishing action.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><code>.github/workflows/frontend-ci.yml</code>, <code>docs-pr-check.yml</code>,
 <code>claimant-gate.yml</code>, <code>yaml-lint.yml</code>, <code>frontend-deploy.yml</code>,
 <code>docs-deploy.yml</code></li>
 <li><code>.github/scripts/claimant-gate.sh</code>, <code>.github/scripts/check-yaml.sh</code>,
-<code>.github/scripts/publish-gate.sh</code></li>
+<code>.github/scripts/publish-gate.sh</code>, <code>.github/scripts/architecture-gate.sh</code>,
+<code>.github/scripts/publish-gh-pages.sh</code></li>
 <li><code>vercel.json</code></li>
 <li><a href="https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#workflow_run">GitHub Docs: Events that trigger workflows, <code>workflow_run</code></a></li>
 <li><a href="https://vercel.com/docs/cli/build">Vercel Docs: Deploying from CI with <code>vercel build</code></a></li>
