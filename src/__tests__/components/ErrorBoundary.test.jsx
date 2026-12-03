@@ -8,7 +8,7 @@
  * console.error, no error detail exposed to the visitor).
  */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import ErrorBoundary from '../../components/ErrorBoundary/ErrorBoundary';
 
 function Bomb() {
@@ -64,5 +64,22 @@ describe('ErrorBoundary', () => {
 
     // Error is still logged for debugging
     expect(consoleErrorSpy).toHaveBeenCalled();
+  });
+
+  it('should call window.location.reload when the reload button is clicked', () => {
+    const reloadMock = vi.fn();
+    Object.defineProperty(window, 'location', {
+      value: { reload: reloadMock },
+      writable: true,
+    });
+
+    render(
+      <ErrorBoundary>
+        <Bomb />
+      </ErrorBoundary>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /reload/i }));
+    expect(reloadMock).toHaveBeenCalledOnce();
   });
 });
