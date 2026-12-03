@@ -38,7 +38,7 @@ Vitest removes the reason for the split entirely, because it transforms test
 files with the same Vite pipeline that builds the app. The transform under
 test is therefore provably the transform that ships.
 
-All configuration lives in the `test` block of `vite.config.js`, alongside
+All configuration lives in the `test` block of `vite.config.mjs`, alongside
 the build config, so the two cannot drift apart. See
 [ADR-007](09-decisions/ADR-007-vite-migration.md) for the build-tooling
 decision that made this possible.

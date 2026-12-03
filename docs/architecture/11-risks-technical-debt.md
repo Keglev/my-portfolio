@@ -10,7 +10,7 @@ purged from both the marker and this list.
 
 ### CB-P10-01 — partition-completeness meta-test for coverage globs
 
-**Site:** `vite.config.js`, the `test.coverage.thresholds` block.
+**Site:** `vite.config.mjs`, the `test.coverage.thresholds` block.
 
 **Context:** coverage thresholds are enforced per file through ten glob
 groups rather than a project-wide setting, because Vitest applies a

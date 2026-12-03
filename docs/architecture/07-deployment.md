@@ -67,7 +67,7 @@ flowchart TD
 
 | File | Trigger | Responsibility |
 |------|---------|---------------|
-| `.github/workflows/ci.yml` | Push to `main` (`src/**`, `scripts/**`, `config/**`, `package.json`, `package-lock.json`, `vite.config.js`, `index.html`, `.github/workflows/**`), PRs to `main` | Lint, run full test suite, upload coverage artifact; on push, resolve scope and dispatch `deploy.yml` (when the `deploy` flag is true) and `coverage.yml` (when the `coverage` flag is true) in parallel |
+| `.github/workflows/ci.yml` | Push to `main` (`src/**`, `scripts/**`, `config/**`, `package.json`, `package-lock.json`, `vite.config.mjs`, `index.html`, `.github/workflows/**`), PRs to `main` | Lint, run full test suite, upload coverage artifact; on push, resolve scope and dispatch `deploy.yml` (when the `deploy` flag is true) and `coverage.yml` (when the `coverage` flag is true) in parallel |
 | `.github/workflows/deploy.yml` | Dispatched by `ci.yml`; manual `workflow_dispatch` | Build React app, deploy prebuilt output to Vercel. Does not dispatch anything else. |
 | `.github/workflows/coverage.yml` | Dispatched by `ci.yml` when the `coverage` scope flag is true; manual `workflow_dispatch` | Download the coverage artifact from the latest CI run, inject the back-to-docs link into it, and publish it to `gh-pages` under `destination_dir: coverage`. Takes no inputs — dispatching it is the instruction |
 | `.github/workflows/architecture-docs.yml` | Push to `docs/**` or `scripts/docs/**`; manual `workflow_dispatch` | Apply HTML templates to Markdown, pre-render Mermaid diagrams, publish a staged copy of `docs/` (excluding `coverage/`) to `gh-pages` |
@@ -81,7 +81,7 @@ Job `lint-and-test`:
 1. Checkout the repository
 2. Run the `node-setup` composite action
 3. Run `npm run lint` — fails fast before any test runs
-4. Run `npm run test:coverage` — all runner configuration lives in `vite.config.js`, so the workflow step carries no flags of its own and cannot drift from a local run
+4. Run `npm run test:coverage` — all runner configuration lives in `vite.config.mjs`, so the workflow step carries no flags of its own and cannot drift from a local run
 5. Upload `coverage/` as the `coverage-report` artifact (7-day retention)
 
 Job `start-deploy-stage` (push to `main` only; skipped on pull requests):
@@ -149,7 +149,7 @@ docs site, which the README deliberately does not do.
 | File | Why it is at the root |
 |---|---|
 | `package.json`, `package-lock.json` | npm resolves the project manifest and lockfile from the directory it runs in; `npm ci` reads both. |
-| `vite.config.js` | Vite's default config lookup. Moving it needs `--config` on every invocation, including the ones inside CI. |
+| `vite.config.mjs` | Vite's default config lookup. Moving it needs `--config` on every invocation, including the ones inside CI. |
 | `index.html` | Vite's build entry, not a static asset — it is the module graph's root, and `root: '.'` in the config points at this directory (it lived in `public/` under Create React App). |
 | `vercel.json` | Vercel reads project configuration from the repository root only. |
 | `eslint.config.mjs` | ESLint 9 flat config searches upward from the working directory; the root is where the search ends. |
