@@ -21,8 +21,8 @@ import { isGerman } from '../../i18n/language';
 
 const NAV_ITEMS = [
   { id: 'About',    key: 'about' },
-  { id: 'Skills',   key: 'skills' },
   { id: 'Projects', key: 'projects' },
+  { id: 'Skills',   key: 'skills' },
   { id: 'Contact',  key: 'contact' },
 ];
 

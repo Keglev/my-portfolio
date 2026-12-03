@@ -4,7 +4,7 @@
  * @testing App.js
  * @description Contract tests for the root App component: the top-level
  * render produces the container/scroll wrapper and all six section
- * wrappers (Hero, About, Skills, Projects, Contact, Legal) in the order
+ * wrappers (Hero, About, Projects, Skills, Contact, Legal) in the order
  * the sidebar nav expects.
  *
  * Out of scope: each section's own internal rendering (covered by that
@@ -71,16 +71,16 @@ describe('App', () => {
     expect(document.getElementById('About')).toBeInTheDocument();
   });
 
-  it('should render the Skills section when App mounts', () => {
-    setup();
-
-    expect(document.getElementById('Skills')).toBeInTheDocument();
-  });
-
   it('should render the Projects section when App mounts', () => {
     setup();
 
     expect(document.getElementById('Projects')).toBeInTheDocument();
+  });
+
+  it('should render the Skills section when App mounts', () => {
+    setup();
+
+    expect(document.getElementById('Skills')).toBeInTheDocument();
   });
 
   it('should render the Contact section when App mounts', () => {
@@ -99,7 +99,7 @@ describe('App', () => {
     setup();
     const ids = Array.from(document.querySelectorAll('.section')).map((el) => el.id);
 
-    expect(ids).toEqual(['Hero', 'About', 'Skills', 'Projects', 'Contact', 'Legal']);
+    expect(ids).toEqual(['Hero', 'About', 'Projects', 'Skills', 'Contact', 'Legal']);
   });
 
   it('should keep every id unique when App mounts', () => {
