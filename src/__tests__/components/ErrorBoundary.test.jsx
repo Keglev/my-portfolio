@@ -4,7 +4,8 @@
  * @testing components/ErrorBoundary/ErrorBoundary.js
  * @description Contract tests for the error boundary: normal child
  * rendering passes through unchanged, and a render error is caught and
- * replaced with the fallback UI (error message + logged console.error).
+ * replaced with the bilingual fallback UI (reload button + logged
+ * console.error, no error detail exposed to the visitor).
  */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
@@ -43,15 +44,25 @@ describe('ErrorBoundary', () => {
     expect(screen.getByText('safe child')).toBeInTheDocument();
   });
 
-  it('should render a fallback when a child throws', () => {
+  it('should render the bilingual fallback with a reload button when a child throws', () => {
     render(
       <ErrorBoundary>
         <Bomb />
       </ErrorBoundary>
     );
 
-    expect(screen.getByText('Something went wrong while rendering the app.')).toBeInTheDocument();
-    expect(screen.getByText(/Error: boom/)).toBeInTheDocument();
+    // Bilingual heading and body text
+    expect(screen.getByText(/Something went wrong/)).toBeInTheDocument();
+    expect(screen.getByText(/Etwas ist schiefgelaufen/)).toBeInTheDocument();
+    expect(screen.getByText(/Bitte laden Sie die Seite neu/)).toBeInTheDocument();
+
+    // Reload button present
+    expect(screen.getByRole('button', { name: /reload/i })).toBeInTheDocument();
+
+    // Error detail must NOT be exposed to the visitor
+    expect(screen.queryByText(/boom/)).toBeNull();
+
+    // Error is still logged for debugging
     expect(consoleErrorSpy).toHaveBeenCalled();
   });
 });
