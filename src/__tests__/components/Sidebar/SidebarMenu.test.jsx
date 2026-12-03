@@ -66,7 +66,7 @@ describe('SidebarMenu', () => {
     // the opposite of what the button does.
     beforeEach(() => {
       useTranslation.mockReturnValue({
-        t: (k, def) => def || k,
+        t: (k) => k,
         i18n: { language: 'en', changeLanguage: vi.fn() },
       });
       window.localStorage.clear();
@@ -82,7 +82,7 @@ describe('SidebarMenu', () => {
 
       const button = screen.getByRole('button', { name: 'Switch to light theme' });
 
-      expect(button).toHaveAttribute('title', 'Light theme');
+      expect(button).toHaveAttribute('title', 'theme.light');
       expect(button).toHaveTextContent('☀');
     });
 
@@ -97,7 +97,7 @@ describe('SidebarMenu', () => {
 
       const button = screen.getByRole('button', { name: 'Switch to dark theme' });
 
-      expect(button).toHaveAttribute('title', 'Dark theme');
+      expect(button).toHaveAttribute('title', 'theme.dark');
       expect(button).toHaveTextContent('☾');
     });
 

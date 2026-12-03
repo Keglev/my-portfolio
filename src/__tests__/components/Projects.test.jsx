@@ -14,7 +14,7 @@ import React from 'react';
 import Projects from '../../components/Projects/Projects';
 import { render, screen } from '@testing-library/react';
 
-vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k, def) => def || k }) }));
+vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k) => k }) }));
 
 // Deterministic, minimal config so the test does not depend on real copy.
 // The third entry deliberately has no slug: slug is optional in the config
