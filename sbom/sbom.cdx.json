@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:a17e25de-1ccc-4618-a4ac-ef523e3b117e",
+  "serialNumber": "urn:uuid:fc999351-519c-488e-bfcd-80a1f50dbad4",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-03T11:20:29.873Z",
+    "timestamp": "2026-12-03T11:30:40.332Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -94,6 +94,43 @@
       ]
     },
     {
+      "bom-ref": "@types/stylis@4.2.7",
+      "type": "library",
+      "name": "@types/stylis",
+      "version": "4.2.7",
+      "scope": "required",
+      "description": "TypeScript definitions for stylis",
+      "purl": "pkg:npm/%40types/stylis@4.2.7",
+      "properties": [],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/stylis/-/stylis-4.2.7.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/stylis"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "5600cda24a41a0a17ec2b76f84001f4b9e4e310a4be904609704f0342de422006bcd9c40e16b058fed9e2df100fee3140f305c1216268d26f041a927fe2dda8c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "@vercel/analytics@2.0.1",
       "type": "library",
       "name": "@vercel/analytics",
@@ -127,18 +164,18 @@
       ]
     },
     {
-      "bom-ref": "@vercel/speed-insights@2.0.0",
+      "bom-ref": "@vercel/speed-insights@2.1.0",
       "type": "library",
       "name": "@vercel/speed-insights",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "scope": "required",
       "description": "Speed Insights is a tool for measuring web performance and providing suggestions for improvement.",
-      "purl": "pkg:npm/%40vercel/speed-insights@2.0.0",
+      "purl": "pkg:npm/%40vercel/speed-insights@2.1.0",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@vercel/speed-insights/-/speed-insights-2.0.0.tgz"
+          "url": "https://registry.npmjs.org/@vercel/speed-insights/-/speed-insights-2.1.0.tgz"
         },
         {
           "type": "vcs",
@@ -148,7 +185,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "8f090d72b4de69f5b18e65aae001c16a9b52a9988991853969d2c2f50052a9e8a6d0672a0cc80de487af87c386d6b27a5b7038975a223fbaabf425b11aeceedf"
+          "content": "b640e22048e39a5c0fa5316738ad7884186c44b328e72a0278ad84af70075a52fb593cc78054b222da6cdd3396d07ba412b5256256947878952c2c9f884e1600"
         }
       ],
       "licenses": [
@@ -300,19 +337,19 @@
       ]
     },
     {
-      "bom-ref": "html-parse-stringify@3.0.1",
+      "bom-ref": "html-parse-stringify@3.1.0",
       "type": "library",
       "name": "html-parse-stringify",
-      "version": "3.0.1",
+      "version": "3.1.0",
       "scope": "required",
       "author": "Henrik Joreteg <henrik@joreteg.com>",
       "description": "Parses well-formed HTML (meaning all tags closed) into an AST and back. quickly.",
-      "purl": "pkg:npm/html-parse-stringify@3.0.1",
+      "purl": "pkg:npm/html-parse-stringify@3.1.0",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/html-parse-stringify/-/html-parse-stringify-3.0.1.tgz"
+          "url": "https://registry.npmjs.org/html-parse-stringify/-/html-parse-stringify-3.1.0.tgz"
         },
         {
           "type": "vcs",
@@ -330,7 +367,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "2a49c9e7491322727ba8849c1778de68546932913cfe57e24ddcdffedc17c8f04b006acb4539a4cf701d4e729e878d17f24f4bd9f758c04a7fe365865c844672"
+          "content": "134a005dc10b3adb177be066a49d8467279d6e574fa6b895e6f202cc4ba8eb18c2fc3d650ee90e23b2aba5f40617641ce30584cb49e4ddb14e452d8ae5902115"
         }
       ],
       "licenses": [
@@ -342,19 +379,19 @@
       ]
     },
     {
-      "bom-ref": "i18next@25.5.3",
+      "bom-ref": "i18next@25.10.10",
       "type": "library",
       "name": "i18next",
-      "version": "25.5.3",
+      "version": "25.10.10",
       "scope": "required",
       "author": "Jan Mühlemann <jan.muehlemann@gmail.com> (https://github.com/jamuhl)",
       "description": "i18next internationalization framework",
-      "purl": "pkg:npm/i18next@25.5.3",
+      "purl": "pkg:npm/i18next@25.10.10",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/i18next/-/i18next-25.5.3.tgz"
+          "url": "https://registry.npmjs.org/i18next/-/i18next-25.10.10.tgz"
         },
         {
           "type": "vcs",
@@ -368,7 +405,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "8e816aa2b0de43a6292179e2f78e2ea709ee1c17f92283ccbaa01c84655e40b7560b624e8f180cf55f1418b84d2081ff43c425791c488b40524507a14ab0cb72"
+          "content": "72a516d99dc4911c7b36a4b2cb08e48022caeca2c22fa20554570e346ee7558209dde919d7f3798d4b2284757a06adfb35f860b5ccf125cc5db842ed8d3c24b9"
         }
       ],
       "licenses": [
@@ -456,19 +493,19 @@
       ]
     },
     {
-      "bom-ref": "react-i18next@14.0.0",
+      "bom-ref": "react-i18next@14.1.3",
       "type": "library",
       "name": "react-i18next",
-      "version": "14.0.0",
+      "version": "14.1.3",
       "scope": "required",
       "author": "Jan Mühlemann <jan.muehlemann@gmail.com> (https://github.com/jamuhl)",
       "description": "Internationalization for react done right. Using the i18next i18n ecosystem.",
-      "purl": "pkg:npm/react-i18next@14.0.0",
+      "purl": "pkg:npm/react-i18next@14.1.3",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/react-i18next/-/react-i18next-14.0.0.tgz"
+          "url": "https://registry.npmjs.org/react-i18next/-/react-i18next-14.1.3.tgz"
         },
         {
           "type": "vcs",
@@ -482,7 +519,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "382ad2f2b1cd0269ebf20806443c636a4ce286b316ec709bb2995db939b712eb90e9fcaf5864f8d64b19a6a6ddb98a2a26eac1984b04559d6920b4945a41d99e"
+          "content": "c199e97ee9d4e94200889f9bc703a24e604e01a075e216bdecc8ce1272c669cd9127e87f99a2185d9b931e59b2a90557d54547994d580d3439bf12e6c1f5d38f"
         }
       ],
       "licenses": [
@@ -494,19 +531,19 @@
       ]
     },
     {
-      "bom-ref": "react-icons@5.5.0",
+      "bom-ref": "react-icons@5.7.0",
       "type": "library",
       "name": "react-icons",
-      "version": "5.5.0",
+      "version": "5.7.0",
       "scope": "required",
       "author": "Goran Gajic",
       "description": "SVG React icons of popular icon packs using ES6 imports",
-      "purl": "pkg:npm/react-icons@5.5.0",
+      "purl": "pkg:npm/react-icons@5.7.0",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.5.0.tgz"
+          "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz"
         },
         {
           "type": "vcs",
@@ -524,7 +561,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "30415c5dd90fddd2e8f2eba6188e7137794314db11b6b8db3842832c3ef2bfbeafe30a6712ad8bb76a9e1da40eaf7e08ff03cddecdfe374f16910f825b7ed78b"
+          "content": "2c12f2df8d11ceacbafbfc95859293dc1fd0a4fd4165a7ac1aa6ac7f4f473ce07345aadc0c8147d16c1795741f13babb8a9c4ae0c4a20b90c80565110a7cba7f"
         }
       ],
       "licenses": [
@@ -577,19 +614,19 @@
       ]
     },
     {
-      "bom-ref": "styled-components@6.4.2",
+      "bom-ref": "styled-components@6.7.0",
       "type": "library",
       "name": "styled-components",
-      "version": "6.4.2",
+      "version": "6.7.0",
       "scope": "required",
       "author": "Glen Maddern",
       "description": "Fast, expressive styling for React.",
-      "purl": "pkg:npm/styled-components@6.4.2",
+      "purl": "pkg:npm/styled-components@6.7.0",
       "properties": [],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/styled-components/-/styled-components-6.4.2.tgz"
+          "url": "https://registry.npmjs.org/styled-components/-/styled-components-6.7.0.tgz"
         },
         {
           "type": "vcs",
@@ -607,7 +644,7 @@
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "c59061049b0cb46a9bf9a29cc0a81a4fe06db85ba6b3d5729d7d8946f5c9193c7951f673375dab939af89d57615d8bd1c3e844ef2898c55acea8965a2b6f93c6"
+          "content": "6d740f1c75954b236d2df09df06338ca0e22e42abecbba43ba3e60b3f866e7edef4371b842278043d4326ca978a754c7477aaa1220daff0e24a950e367fb0ee5"
         }
       ],
       "licenses": [
@@ -696,12 +733,12 @@
       "ref": "my-portfolio@0.1.0",
       "dependsOn": [
         "@vercel/analytics@2.0.1",
-        "@vercel/speed-insights@2.0.0",
-        "i18next@25.5.3",
-        "react-i18next@14.0.0",
-        "react-icons@5.5.0",
+        "@vercel/speed-insights@2.1.0",
+        "i18next@25.10.10",
+        "react-i18next@14.1.3",
+        "react-icons@5.7.0",
         "react-scroll@1.9.3",
-        "styled-components@6.4.2"
+        "styled-components@6.7.0"
       ]
     },
     {
@@ -715,11 +752,15 @@
       "dependsOn": []
     },
     {
+      "ref": "@types/stylis@4.2.7",
+      "dependsOn": []
+    },
+    {
       "ref": "@vercel/analytics@2.0.1",
       "dependsOn": []
     },
     {
-      "ref": "@vercel/speed-insights@2.0.0",
+      "ref": "@vercel/speed-insights@2.1.0",
       "dependsOn": []
     },
     {
@@ -743,13 +784,13 @@
       "dependsOn": []
     },
     {
-      "ref": "html-parse-stringify@3.0.1",
+      "ref": "html-parse-stringify@3.1.0",
       "dependsOn": [
         "void-elements@3.1.0"
       ]
     },
     {
-      "ref": "i18next@25.5.3",
+      "ref": "i18next@25.10.10",
       "dependsOn": []
     },
     {
@@ -761,14 +802,14 @@
       "dependsOn": []
     },
     {
-      "ref": "react-i18next@14.0.0",
+      "ref": "react-i18next@14.1.3",
       "dependsOn": [
-        "i18next@25.5.3",
-        "html-parse-stringify@3.0.1"
+        "i18next@25.10.10",
+        "html-parse-stringify@3.1.0"
       ]
     },
     {
-      "ref": "react-icons@5.5.0",
+      "ref": "react-icons@5.7.0",
       "dependsOn": []
     },
     {
@@ -778,9 +819,10 @@
       ]
     },
     {
-      "ref": "styled-components@6.4.2",
+      "ref": "styled-components@6.7.0",
       "dependsOn": [
         "@emotion/is-prop-valid@1.4.0",
+        "@types/stylis@4.2.7",
         "css-to-react-native@3.2.0",
         "csstype@3.2.3",
         "stylis@4.3.6"
