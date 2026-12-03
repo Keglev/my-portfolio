@@ -1,0 +1,60 @@
+# =============================================================================
+# dependabot.yml - version updates for the pinned actions and the npm tree
+#
+# Usage: read by GitHub; no workflow calls it.
+# Produces: at most one grouped pull request per ecosystem and month.
+#
+# Every action is pinned to a commit with its version as a trailing comment;
+# Dependabot rewrites both, so a pin does not go stale. npm takes minor and
+# patch releases only: a major version (React 19, a new Vite) is a migration
+# planned by hand. The restriction sits in `allow`, which applies to version
+# updates only, so a security update that needs a major version still arrives.
+# Security updates are a repository setting and skip this schedule.
+#
+# A release must be seven days old before it is proposed: time for a
+# compromised version to be caught and pulled before it reaches a job that
+# holds the deploy token.
+#
+# FAILURE MODE: an update that breaks the build fails that pull request's
+# required checks; nothing is merged without review.
+# =============================================================================
+version: 2
+
+updates:
+  # "/" is the repository root, where Dependabot finds .github/workflows; the
+  # composite action pins its own action, so its directory is listed too.
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: ci
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: build
+      include: scope
+    cooldown:
+      default-days: 7
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+    groups:
+      npm:
+        patterns:
+          - "*"

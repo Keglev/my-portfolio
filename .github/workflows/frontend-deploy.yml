@@ -42,6 +42,8 @@ env:
   # needs a user or team read first); upgrade through a reviewed pull request.
   # frontend-ci.yml checks the token with the same version, change both.
   VERCEL_CLI: vercel@68.2.0
+  # No usage telemetry from the CLI to Vercel; the deploy needs none.
+  VERCEL_TELEMETRY_DISABLED: '1'
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
@@ -59,10 +61,13 @@ jobs:
       name: production
       url: https://carloskeglevich.de
     steps:
+      # persist-credentials: false keeps the job token out of .git/config, out
+      # of reach of the install scripts and the CLI below.
       - name: Checkout the tested commit
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
 
       - name: Set up Node.js and install dependencies
         uses: ./.github/actions/node-setup

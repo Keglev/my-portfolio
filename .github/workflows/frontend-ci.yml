@@ -3,19 +3,22 @@
 #
 # Usage: runs on every pull request to main, on pushes to main that touch the
 #        frontend family, and by hand (workflow_dispatch).
-# Produces: the required check build-and-test-frontend and, on every run, the
-#        coverage-report artifact. A successful run on a push to main starts
-#        frontend-deploy.yml and docs-deploy.yml (workflow_run), which build
-#        and publish exactly the commit tested here (ADR-011).
+# Produces: the required check build-and-test-frontend and, on main, the
+#        coverage-report and sbom artifacts. A successful run on a push to main
+#        starts frontend-deploy.yml and docs-deploy.yml (workflow_run), which
+#        build and publish exactly the commit tested here (ADR-011).
 #
 # Every pull request runs this workflow, docs-only ones included, so the
 # required check always reports; the `changes` job decides whether the real
 # work runs (claimant-gate.sh). The push filter repeats that script's frontend
 # family: everything outside docs/.
 #
+# Every checkout sets persist-credentials: false, so the job token is not left
+# in .git/config for later steps (npm install scripts included) to read.
+#
 # FAILURE MODE: a lint error, a high or critical advisory outside the
-# allowlist in scripts/audit-check.js, a failing test, a coverage threshold or
-# a build error fails the frontend job; a Vercel token that the API or the
+# allowlist in scripts/audit-check.js, a failing test, a coverage threshold, a
+# build error or an invalid SBOM fails the frontend job; a Vercel token that the API or the
 # pinned CLI rejects fails vercel-token-check. Either fails
 # build-and-test-frontend, so a broken deploy credential stops a pull request
 # instead of a production deploy.
@@ -53,7 +56,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js and install dependencies
         uses: ./.github/actions/node-setup
@@ -77,17 +82,37 @@ jobs:
       - name: Build
         run: npm run build
 
+      # CycloneDX, the format the EU Cyber Resilience Act guidance names. Runtime
+      # dependencies only (--omit dev): they are what the bundle ships; build
+      # and test tools never reach a visitor. Built on every run so a broken
+      # step fails the pull request, not main.
+      - name: Create the SBOM
+        run: |
+          npm sbom --sbom-format cyclonedx --sbom-type application --omit dev > sbom.cdx.json
+          jq -e '.bomFormat == "CycloneDX" and (.components | length) > 0' sbom.cdx.json > /dev/null
+          echo "SBOM: $(jq '.components | length' sbom.cdx.json) runtime components."
+
+      # Only runs on main publish these (docs-deploy.yml); a pull request has no
+      # consumer for them.
       - name: Upload coverage report
-        uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: coverage-report
           path: coverage/
           retention-days: 7
 
-  # Proves the deploy credential works before anything reaches main. Prints HTTP
-  # status codes and the account name only; the token stays in the step
-  # environment. Skipped where GitHub withholds secrets: fork and Dependabot
-  # pull requests.
+      - name: Upload SBOM
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: sbom.cdx.json
+          retention-days: 7
+
+  # Proves the deploy credential works before anything reaches main. Prints one
+  # line on success and a diagnosis without values on failure. Skipped where
+  # GitHub withholds secrets: fork and Dependabot pull requests.
   vercel-token-check:
     needs: changes
     if: >-
@@ -103,19 +128,25 @@ jobs:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       # Same version as frontend-deploy.yml; change both together.
       VERCEL_CLI: vercel@68.2.0
+      VERCEL_TELEMETRY_DISABLED: '1'
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      # Reports length, prefix, whitespace and a one-way fingerprint per secret,
-      # then the HTTP answers for the token alone, its teams and the project.
-      - name: Diagnose the Vercel credentials
+      # The CLI runs on the same Node as the deploy; no install is needed.
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Check the Vercel credentials
         run: bash .github/scripts/check-vercel-token.sh
 
       # The deploy's first CLI step, against preview settings so no production
-      # values reach a pull-request job. Runs even when the diagnosis fails.
+      # values reach a pull-request job.
       - name: Check the token with the pinned Vercel CLI
-        if: always()
         run: npx --yes "$VERCEL_CLI" pull --yes --environment=preview
 
   yaml-lint:
