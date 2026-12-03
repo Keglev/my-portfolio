@@ -4,7 +4,9 @@
  * @summary Curated skills for the Skills section, grouped for recruiter scanning.
  * @enterprise Backend-first ordering is deliberate -- it's the target role,
  * so it needs to be seen first, with the KI/AI group placed second to
- * surface the RAG work early, then frontend, DevOps, and databases.
+ * surface the RAG work early, then cloud (AWS DVA-C03 preparation plus AI integration
+ * via Amazon Bedrock and Kiro),
+ * frontend, DevOps, and databases.
  * Labels are technology names (not translated); group titles and
  * descriptions resolve through i18n keys so the same data drives both
  * locales. Consumed exclusively by src/components/Skills/Skills.js.
@@ -29,6 +31,12 @@ const skillGroups = [
     titleKey: 'skillsSection.ai',
     descKey: 'skillsSection.aiDesc',
     items: ['RAG (Retrieval-Augmented Generation)', 'Vector search (pgvector)', 'Embeddings', 'LLM APIs (IONOS AI, OpenAI-compatible)'],
+  },
+  {
+    id: 'cloud',
+    titleKey: 'skillsSection.cloud',
+    descKey: 'skillsSection.cloudDesc',
+    items: ['Lambda', 'API Gateway', 'DynamoDB', 'S3', 'IAM', 'CloudFormation / SAM', 'CloudWatch', 'Amazon Bedrock', 'AI-assisted development', 'Kiro'],
   },
   {
     id: 'frontend',

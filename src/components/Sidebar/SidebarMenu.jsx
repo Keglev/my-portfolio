@@ -21,8 +21,8 @@ import { getCvFile } from '../../data/cvAssets.config';
 
 const NAV_ITEMS = [
   { id: 'About',    key: 'about' },
-  { id: 'Skills',   key: 'skills' },
   { id: 'Projects', key: 'projects' },
+  { id: 'Skills',   key: 'skills' },
   { id: 'Contact',  key: 'contact' },
 ];
 
