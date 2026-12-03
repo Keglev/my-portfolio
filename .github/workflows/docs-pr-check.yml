@@ -9,7 +9,8 @@
 # the `changes` job decides whether the docs build runs (claimant-gate.sh). A
 # broken template or Markdown file is caught here instead of on main.
 #
-# FAILURE MODE: a docs build error (missing template, unreadable page) fails
+# FAILURE MODE: a lint error in the docs theme script or the docs build
+# scripts, or a docs build error (missing template, unreadable page), fails
 # the docs job, and build-and-test-docs with it.
 # =============================================================================
 name: Docs PR Check
@@ -45,6 +46,11 @@ jobs:
 
       - name: Set up Node.js and install dependencies
         uses: ./.github/actions/node-setup
+
+      # The frontend claimant lints the whole tree, but it skips docs-only
+      # pull requests; this step covers the docs theme and build scripts there.
+      - name: Lint the docs theme script and docs build scripts
+        run: npx eslint docs/_theme/js scripts/docs
 
       - name: Build the architecture site
         run: npm run docs:build
