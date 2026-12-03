@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>18/18</span>
+                <span class='fraction'>19/19</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">94.11% </span>
+                <span class="strong">94.44% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>32/34</span>
+                <span class='fraction'>34/36</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>16/16</span>
+                <span class='fraction'>17/17</span>
             </div>
         
             
@@ -181,7 +181,8 @@
 <a name='L116'></a><a href='#L116'>116</a>
 <a name='L117'></a><a href='#L117'>117</a>
 <a name='L118'></a><a href='#L118'>118</a>
-<a name='L119'></a><a href='#L119'>119</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -211,22 +212,23 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">19x</span>
-<span class="cline-any cline-yes">19x</span>
-<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">19x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">3x</span>
@@ -235,7 +237,7 @@
 <span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">19x</span>
+<span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -252,7 +254,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">38x</span>
+<span class="cline-any cline-yes">40x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -336,6 +338,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
   // then to the dark English image so a missing light asset never breaks a card.
   const { theme } = useTheme();
   const lang = (i18n.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+  const title = lang === 'de' ? project.displayNameDe : project.displayNameEn;
   const themeSet = (project.images &amp;&amp; project.images[theme]) || {};
   const imageSrc =
     themeSet[lang] ||
@@ -348,7 +351,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
     const img = e.currentTarget;
     if (img.getAttribute('data-fallback') !== '1') {
       img.setAttribute('data-fallback', '1');
-      img.src = generatePlaceholderSVGDataUrl(project.displayName);
+      img.src = generatePlaceholderSVGDataUrl(title);
     }
     setLoadedImages(prev =&gt; ({ ...prev, [index]: true }));
   };
@@ -358,7 +361,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
       &lt;div className="image-wrap"&gt;
         &lt;img
           src={imageSrc}
-          alt={project.displayName + ' preview'}
+          alt={title + ' preview'}
           className={'project-image ' + (loadedImages[index] ? <span class="branch-0 cbranch-no" title="branch not covered" >'loaded' : '</span>')}
           loading="lazy"
           onLoad={() =&gt; setLoadedImages(prev =&gt; ({ ...prev, [index]: true }))}
@@ -366,7 +369,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
         /&gt;
       &lt;/div&gt;
       &lt;div className="project-content"&gt;
-        &lt;h3&gt;{project.displayName}&lt;/h3&gt;
+        &lt;h3&gt;{title}&lt;/h3&gt;
         &lt;ProjectSummary project={project} language={i18n.language} /&gt;
         &lt;div className="technologies"&gt;
           {project.tech.map((word, idx) =&gt; (
@@ -424,7 +427,7 @@ export default ProjectCard;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-03T10:24:32.966Z
+                at 2026-12-03T10:31:28.120Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
