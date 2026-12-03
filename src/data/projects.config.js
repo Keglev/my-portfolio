@@ -61,8 +61,8 @@ const projects = [
       'GitHub Actions',
     ],
     images: {
-      dark: { en: '/projects/maintenance-assistant-dark-en.png', de: '/projects/maintenance-assistant-dark-de.png' },
-      light: { en: '/projects/maintenance-assistant-light-en.png', de: '/projects/maintenance-assistant-light-de.png' },
+      dark: { en: '/projects/maintenance-assistant-dark-en.webp', de: '/projects/maintenance-assistant-dark-de.webp' },
+      light: { en: '/projects/maintenance-assistant-light-en.webp', de: '/projects/maintenance-assistant-light-de.webp' },
     },
     repoUrl: 'https://github.com/Keglev/maintenance-assistant',
     repoUrlSecondary: null,
@@ -100,8 +100,8 @@ const projects = [
       'GitHub Actions',
     ],
     images: {
-      dark: { en: '/projects/stockease-dark-en.png', de: '/projects/stockease-dark-de.png' },
-      light: { en: '/projects/stockease-light-en.png', de: '/projects/stockease-light-de.png' },
+      dark: { en: '/projects/stockease-dark-en.webp', de: '/projects/stockease-dark-de.webp' },
+      light: { en: '/projects/stockease-light-en.webp', de: '/projects/stockease-light-de.webp' },
     },
     repoUrl: 'https://github.com/Keglev/stockease',
     repoUrlSecondary: null,
@@ -141,8 +141,8 @@ const projects = [
       'GitHub Actions',
     ],
     images: {
-      dark: { en: '/projects/smartsupplypro-dark-en.png', de: '/projects/smartsupplypro-dark-de.png' },
-      light: { en: '/projects/smartsupplypro-light-en.png', de: '/projects/smartsupplypro-light-de.png' },
+      dark: { en: '/projects/smartsupplypro-dark-en.webp', de: '/projects/smartsupplypro-dark-de.webp' },
+      light: { en: '/projects/smartsupplypro-light-en.webp', de: '/projects/smartsupplypro-light-de.webp' },
     },
     repoUrl: 'https://github.com/Keglev/inventory-service',
     repoUrlSecondary: null,
