@@ -7,18 +7,16 @@
  * optional secondary row of deep documentation links.
  * @enterprise Image load failures fall back to an inline SVG placeholder
  * (projectsUtils.generatePlaceholderSVGDataUrl) -- the card never shows a
- * broken-image icon. The local `lang` variable (line ~27) independently
- * re-derives "is this German" via a startsWith check; ProjectSummary
- * receives the raw i18n.language instead and re-derives its own version
- * via strict equality. Both resolve to the same result for this app's
- * only two real language codes ('de'/'en') but are duplicated logic, not
- * unified here -- flagging rather than expanding this pass's scope.
+ * broken-image icon. Language detection is handled by the shared
+ * i18n/language helper (getLocale), so every locale-conditional path in
+ * the project-card tree uses the same logic.
  */
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePlaceholderSVGDataUrl } from './projectsUtils';
 import ProjectSummary from './ProjectSummary';
 import { useTheme } from '../../context/useTheme';
+import { getLocale } from '../../i18n/language';
 
 /**
  * @param {Object} project - Curated project data (ProjectConfig shape from src/data/projects.config)
@@ -34,7 +32,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
   // the screenshot set; language picks the variant, falling back to English,
   // then to the dark English image so a missing light asset never breaks a card.
   const { theme } = useTheme();
-  const lang = (i18n.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
+  const lang = getLocale(i18n.language);
   const title = lang === 'de' ? project.displayNameDe : project.displayNameEn;
   const themeSet = (project.images && project.images[theme]) || {};
   const imageSrc =
@@ -58,7 +56,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
       <div className="image-wrap">
         <img
           src={imageSrc}
-          alt={title + ' preview'}
+          alt={t('projectCard.preview', { title })}
           className={'project-image ' + (loadedImages[index] ? 'loaded' : '')}
           loading="lazy"
           onLoad={() => setLoadedImages(prev => ({ ...prev, [index]: true }))}
@@ -67,7 +65,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
       </div>
       <div className="project-content">
         <h3>{title}</h3>
-        <ProjectSummary project={project} language={i18n.language} />
+        <ProjectSummary project={project} lang={lang} />
         <div className="technologies">
           {project.tech.map((word, idx) => (
             <span className="tech-box" key={idx}>{word}</span>

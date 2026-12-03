@@ -63,11 +63,18 @@
     "ctaCv": "Download CV",
     "ctaExperience": "Experience"
   },
-  "theme": { "light": "Light theme", "dark": "Dark theme" },
+  "theme": {
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
   "skills": "Technologies",
   "contact": "Contact",
   "skillsSection": {
-    "backend": "Backend", "ai": "KI / AI", "frontend": "Frontend", "devops": "DevOps & Testing", "databases": "Databases",
+    "backend": "Backend",
+    "ai": "KI / AI",
+    "frontend": "Frontend",
+    "devops": "DevOps & Testing",
+    "databases": "Databases",
     "backendDesc": "Three production Spring Boot systems with secured REST APIs — my core stack, the newest on Spring Boot 4 with Spring Modulith and Keycloak.",
     "aiDesc": "A RAG assistant in production: pgvector retrieval, embeddings, and EU-hosted LLM inference via IONOS — answers grounded in cited sources.",
     "frontendDesc": "Two Angular 22 apps shipped, plus React for this portfolio and SmartSupplyPro — bilingual interfaces with runtime language switching.",
@@ -77,14 +84,31 @@
   "contactSection": {
     "heading": "Contact",
     "lead": "Questions about a project, feedback, or an idea you'd like to discuss? The fastest way to reach me is this form or LinkedIn.",
-    "name": "Name", "email": "Email", "message": "Message",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
     "consent": "I have read the privacy policy and consent to the processing of my data to answer my request.",
-    "send": "Send message", "sending": "Sending…", "clear": "Clear fields",
+    "send": "Send message",
+    "sending": "Sending…",
+    "clear": "Clear fields",
     "success": "Thanks — your message has been sent. I will get back to you shortly.",
     "error": "Something went wrong. Please try again or reach me via LinkedIn or email."
   },
   "portfolioMeta": {
     "text": "This website itself is built to the same standard:",
-    "source": "Source code", "docs": "Documentation", "coverage": "Test coverage"
+    "source": "Source code",
+    "docs": "Documentation",
+    "coverage": "Test coverage"
+  },
+  "sidebar": {
+    "languageSwitch": "Language switch",
+    "switchToDe": "Switch to German",
+    "switchToEn": "Switch to English",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "cvDownload": "Download Resume"
+  },
+  "projectCard": {
+    "preview": "{{title}} preview"
   }
 }
