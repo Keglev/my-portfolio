@@ -27,10 +27,9 @@ const NAV_ITEMS = [
 ];
 
 /**
- * @param {string} activeSection - Id of the section currently in view
  * @returns {JSX.Element}
  */
-const SidebarMenu = ({ activeSection }) => {
+const SidebarMenu = () => {
   const { t, i18n } = useTranslation();
   const { theme, toggleTheme } = useTheme();
 
@@ -47,7 +46,9 @@ const SidebarMenu = ({ activeSection }) => {
             smooth={true}
             duration={500}
             spy={true}
-            activeClass={activeSection === id ? 'active' : ''}
+            // spy marks the link of the section in view inside #scroll-container;
+            // 'active' is the class SidebarStyles' StyledLink styles.
+            activeClass="active"
             containerId="scroll-container"
             // The sidebar is static on mobile (no fixed top bar), so we stop
             // slightly BEFORE the heading instead of scrolling past it

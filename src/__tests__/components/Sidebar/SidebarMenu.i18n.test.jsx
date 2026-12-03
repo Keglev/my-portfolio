@@ -34,7 +34,7 @@ describe('SidebarMenu (real i18n)', () => {
 
     render(
       <I18nextProvider i18n={i18n}>
-        <SidebarMenu activeSection="Projects" />
+        <SidebarMenu />
       </I18nextProvider>
     );
 
