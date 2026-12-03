@@ -45,9 +45,8 @@ flowchart TD
 
     subgraph AR["architecture-docs.yml"]
         Templates["Apply doc templates"]
-        Mermaid["Pre-render Mermaid diagrams"]
         GHPagesArch["Publish staged docs/\nto gh-pages"]
-        Templates --> Mermaid --> GHPagesArch
+        Templates --> GHPagesArch
     end
 
     DocsPush["Push to docs/** or scripts/docs/**"]
@@ -60,7 +59,7 @@ flowchart TD
     class Push,DocsPush l1
     class Lint,Test,Artifact,Scope l2
     class BuildReact,VercelDeploy l3
-    class Coverage,BackLink,GHPagesAPI,Templates,Mermaid,GHPagesArch l4
+    class Coverage,BackLink,GHPagesAPI,Templates,GHPagesArch l4
 ```
 
 ## Workflow Files
@@ -70,7 +69,7 @@ flowchart TD
 | `.github/workflows/ci.yml` | Push to `main` (`src/**`, `scripts/**`, `config/**`, `package.json`, `package-lock.json`, `vite.config.mjs`, `index.html`, `.github/workflows/**`), PRs to `main` | Lint, run full test suite, upload coverage artifact; on push, resolve scope and dispatch `deploy.yml` (when the `deploy` flag is true) and `coverage.yml` (when the `coverage` flag is true) in parallel |
 | `.github/workflows/deploy.yml` | Dispatched by `ci.yml`; manual `workflow_dispatch` | Build React app, deploy prebuilt output to Vercel. Does not dispatch anything else. |
 | `.github/workflows/coverage.yml` | Dispatched by `ci.yml` when the `coverage` scope flag is true; manual `workflow_dispatch` | Download the coverage artifact from the latest CI run, inject the back-to-docs link into it, and publish it to `gh-pages` under `destination_dir: coverage`. Takes no inputs — dispatching it is the instruction |
-| `.github/workflows/architecture-docs.yml` | Push to `docs/**` or `scripts/docs/**`; manual `workflow_dispatch` | Apply HTML templates to Markdown, pre-render Mermaid diagrams, publish a staged copy of `docs/` (excluding `coverage/`) to `gh-pages` |
+| `.github/workflows/architecture-docs.yml` | Push to `docs/**` or `scripts/docs/**`; manual `workflow_dispatch` | Apply HTML templates to Markdown, publish a staged copy of `docs/` (excluding `coverage/`) to `gh-pages` |
 | `.github/actions/node-setup/` | Composite action used by all four workflows | Sets up Node.js 24, restores the npm cache, and runs `npm ci`; called after `actions/checkout@v7` in each workflow |
 
 ## Step Details
@@ -112,10 +111,9 @@ Job `start-deploy-stage` (push to `main` only; skipped on pull requests):
 
 1. Checkout and `node-setup`
 2. Apply doc templates via `scripts/docs/build_docs.js`
-3. Pre-render Mermaid diagrams via `scripts/docs/build_mermaid.js`; falls back to CDN client-side rendering when `mmdc` is not installed
-4. Stage `docs/` into a temp directory excluding `coverage/` (coverage.yml's territory). A `jsdoc/` exclusion stood beside it until the code reference was retired (ADR-009); nothing generates that directory now
-5. Deploy the staged copy to the `gh-pages` branch via `peaceiris/actions-gh-pages@v4` with `keep_files: true`
-6. Smoke-test `https://keglev.github.io/my-portfolio` (warning-only)
+3. Stage `docs/` into a temp directory excluding `coverage/` (coverage.yml's territory). A `jsdoc/` exclusion stood beside it until the code reference was retired (ADR-009); nothing generates that directory now
+4. Deploy the staged copy to the `gh-pages` branch via `peaceiris/actions-gh-pages@v4` with `keep_files: true`
+5. Smoke-test `https://keglev.github.io/my-portfolio` (warning-only)
 
 ## Concurrency Strategy
 

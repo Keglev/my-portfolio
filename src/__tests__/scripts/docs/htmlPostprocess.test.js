@@ -3,12 +3,12 @@
  * @module src/__tests__/scripts/docs/htmlPostprocess
  * @testing scripts/docs/lib/htmlPostprocess.js
  * @description Contract tests for the two post-parse HTML transforms:
- * wrapMermaid (fenced mermaid blocks -> the wrapper structure both the
- * Mermaid CDN and build_mermaid.js look for) and rewriteLinks (.md
- * cross-links -> .html after the pipeline converts every page).
+ * wrapMermaid (fenced mermaid blocks -> the wrapper structure page.html's
+ * Mermaid renderer looks for) and rewriteLinks (.md cross-links -> .html
+ * after the pipeline converts every page).
  *
  * Out of scope: whether the resulting wrapper actually renders a diagram,
- * which is Mermaid's concern, and the pre-render pass in build_mermaid.js.
+ * which is Mermaid's concern.
  */
 import { wrapMermaid, rewriteLinks } from '../../../../scripts/docs/lib/htmlPostprocess.js';
 

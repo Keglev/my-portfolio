@@ -209,16 +209,6 @@ export default defineConfig({
         // would cost.
         // ---------------------------------------------------------------
 
-        // Uncovered: renderDiagram() and run()'s main rendering loop. Both
-        // require a real mmdc binary to execute. Covering them means either
-        // adding @mermaid-js/mermaid-cli -- which drags in Chromium -- as a
-        // devDependency, or asserting against a mock of the very subprocess
-        // call under test, which proves nothing. The path that CI actually
-        // takes every run (mmdc absent -> clean no-op exit) IS covered.
-        '**/scripts/docs/build_mermaid.js': {
-          statements: 65, branches: 45, functions: 90, lines: 65,
-        },
-
         // Uncovered: the two load-time process.exit fail-fast paths (marked
         // not installed / no resolvable parse function) and the
         // library-version resolution ternaries. All execute at import, before

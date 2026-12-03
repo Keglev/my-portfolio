@@ -24,16 +24,11 @@
 
   </div>
 
-  <!-- Mermaid: client-side diagram rendering when the mmdc pre-render was
-       skipped, which is what happens in CI today -- @mermaid-js/mermaid-cli
-       is not installed, so build_mermaid.js exits as a no-op and every
-       diagram on the published site is rendered here, in the browser.
-
-       themeVariables are still explicit rather than the reference theme's
-       mermaid.css approach, but they are now DERIVED FROM the theme tokens
-       at render time instead of being hardcoded dark hex values. Mermaid
-       bakes colours into the SVG when it renders, so a stylesheet cannot
-       restyle a finished diagram: following the theme means re-rendering. -->
+  <!-- Mermaid: every diagram is rendered here, in the browser.
+       themeVariables are derived from the theme tokens at render time.
+       Mermaid bakes colours into the SVG when it renders, so a stylesheet
+       cannot restyle a finished diagram: following the theme means
+       re-rendering. -->
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
 
