@@ -170,7 +170,7 @@
 </thead>
 <tbody><tr>
 <td><code>.github/workflows/ci.yml</code></td>
-<td>Push to <code>main</code> (<code>src/**</code>, <code>scripts/**</code>, <code>config/**</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>vite.config.js</code>, <code>index.html</code>, <code>.github/workflows/**</code>), PRs to <code>main</code></td>
+<td>Push to <code>main</code> (<code>src/**</code>, <code>scripts/**</code>, <code>config/**</code>, <code>package.json</code>, <code>package-lock.json</code>, <code>vite.config.mjs</code>, <code>index.html</code>, <code>.github/workflows/**</code>), PRs to <code>main</code></td>
 <td>Lint, run full test suite, upload coverage artifact; on push, resolve scope and dispatch <code>deploy.yml</code> (when the <code>deploy</code> flag is true) and <code>coverage.yml</code> (when the <code>coverage</code> flag is true) in parallel</td>
 </tr>
 <tr>
@@ -201,7 +201,7 @@
 <li>Checkout the repository</li>
 <li>Run the <code>node-setup</code> composite action</li>
 <li>Run <code>npm run lint</code> — fails fast before any test runs</li>
-<li>Run <code>npm run test:coverage</code> — all runner configuration lives in <code>vite.config.js</code>, so the workflow step carries no flags of its own and cannot drift from a local run</li>
+<li>Run <code>npm run test:coverage</code> — all runner configuration lives in <code>vite.config.mjs</code>, so the workflow step carries no flags of its own and cannot drift from a local run</li>
 <li>Upload <code>coverage/</code> as the <code>coverage-report</code> artifact (7-day retention)</li>
 </ol>
 <p>Job <code>start-deploy-stage</code> (push to <code>main</code> only; skipped on pull requests):</p>
@@ -293,7 +293,7 @@ docs site, which the README deliberately does not do.</p>
 <td>npm resolves the project manifest and lockfile from the directory it runs in; <code>npm ci</code> reads both.</td>
 </tr>
 <tr>
-<td><code>vite.config.js</code></td>
+<td><code>vite.config.mjs</code></td>
 <td>Vite&#39;s default config lookup. Moving it needs <code>--config</code> on every invocation, including the ones inside CI.</td>
 </tr>
 <tr>

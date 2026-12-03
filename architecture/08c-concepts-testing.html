@@ -148,7 +148,7 @@ executing the <em>identical</em> set of files: one suite run twice, not two suit
 Vitest removes the reason for the split entirely, because it transforms test
 files with the same Vite pipeline that builds the app. The transform under
 test is therefore provably the transform that ships.</p>
-<p>All configuration lives in the <code>test</code> block of <code>vite.config.js</code>, alongside
+<p>All configuration lives in the <code>test</code> block of <code>vite.config.mjs</code>, alongside
 the build config, so the two cannot drift apart. See
 <a href="09-decisions/ADR-007-vite-migration.html">ADR-007</a> for the build-tooling
 decision that made this possible.</p>
