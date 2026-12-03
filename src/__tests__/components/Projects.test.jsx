@@ -51,8 +51,8 @@ describe('Projects', () => {
     // the same id would make the document invalid and the scroll target ambiguous.
     const { container } = render(<Projects />);
 
-    expect(container.querySelector('section.project-container')).toBeInTheDocument();
-    expect(container.querySelector('#Projects')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'projects' })).toBeInTheDocument();
+    expect(container.innerHTML).not.toContain('id="Projects"');
   });
 
   it('should still render a project that has no slug yet', () => {
