@@ -1,7 +1,8 @@
 /**
  * @file GlobalStyles.js
  * @module styles/GlobalStyles
- * @summary CSS reset and base typography applied globally via styled-components.
+ * @summary CSS reset and base typography (Inter) applied globally via
+ * styled-components.
  * @enterprise Injected once at the root (see App.js) so every component
  * inherits consistent defaults without re-declaring its own box-sizing and
  * margin resets. Color values reference CSS custom properties (--color-bg,
@@ -19,7 +20,7 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   body {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Inter', sans-serif;
     background-color: var(--color-bg);
     color: var(--color-text);
     scroll-behavior: smooth;
