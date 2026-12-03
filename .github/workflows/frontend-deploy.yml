@@ -31,11 +31,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Deploys queue instead of cancelling each other, so every tested commit on
-# main reaches production in order.
+# One deploy at a time; the others wait, none is cancelled. Without queue: max
+# GitHub keeps one pending run per group and cancels it when a newer one
+# arrives, which would leave that commit undeployed.
 concurrency:
   group: frontend-deploy
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: read
