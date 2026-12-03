@@ -110,7 +110,7 @@ One runner: Vitest, in a jsdom environment, with the istanbul coverage provider.
 
 ## CI/CD & Deployment
 
-Two CI workflows report the required checks: `frontend-ci.yml` (lint, dependency audit, tests with coverage, build) and `docs-pr-check.yml` (architecture-site build). Both run on every pull request and skip their work when the diff does not touch their area, so both checks always report. A successful CI run on `main` starts `frontend-deploy.yml` and `docs-deploy.yml`, which build and publish the commit that run tested and its coverage report. The reasoning is recorded in [ADR-011](docs/architecture/09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md).
+Two CI workflows report the required checks: `frontend-ci.yml` (lint, dependency audit, tests with coverage, build) and `docs-pr-check.yml` (architecture-site build). Both run on every pull request and skip their work when the diff does not touch their area, so both checks always report. A successful CI run on `main` starts `frontend-deploy.yml` and `docs-deploy.yml`, which build and publish the commit that run tested, its coverage report and its SBOM. A gate in each skips the deploy or the republish when the merge changed only tests, CI files or docs. The reasoning is recorded in [ADR-011](docs/architecture/09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md).
 
 Vercel builds a preview deployment for every pull request; production is deployed only from GitHub Actions with a pinned Vercel CLI. The result is smoke-tested against the live domain rather than the generated `*.vercel.app` URL, because a healthy build behind broken DNS should fail the deploy, not pass it.
 

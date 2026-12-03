@@ -8,6 +8,8 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
+- [Amendment (2026-12-03)](#amendment-2026-12-03)
+- [Amendment: publish gates (2026-12-03)](#amendment-publish-gates-2026-12-03)
 - [References](#references)
 
 ## Status
@@ -94,12 +96,30 @@ GitHub secret `VITE_WEB3FORMS_KEY`, checks that it is not empty, and checks
 that the built bundle contains it. Vercel keeps its own copy for preview
 builds, so a changed key is updated in both places.
 
+## Amendment: publish gates (2026-12-03)
+
+A successful CI run on `main` no longer deploys and republishes in every case.
+`frontend-deploy.yml` and `docs-deploy.yml` start with a gate job that diffs
+the tested merge against its parent (`.github/scripts/publish-gate.sh`):
+
+- The site deploys unless every changed path is a test, a mock, a tool under
+  `scripts/`, a CI file, a docs file or lint and editor config.
+- The coverage report and the SBOM are republished unless every changed path
+  is a CI file, a docs file, a static asset or site-only configuration.
+
+Both are deny-lists: a path that is not listed, a new one included, publishes.
+CI itself still runs in full on every change outside `docs/`, so a change to a
+workflow or a script is tested and then stops at the gate. Changes to the
+deploy workflows are skipped as well; they are proven with a manual run, which
+always deploys and publishes.
+
 ## References
 
 - `.github/workflows/frontend-ci.yml`, `docs-pr-check.yml`,
   `claimant-gate.yml`, `yaml-lint.yml`, `frontend-deploy.yml`,
   `docs-deploy.yml`
-- `.github/scripts/claimant-gate.sh`, `.github/scripts/check-yaml.sh`
+- `.github/scripts/claimant-gate.sh`, `.github/scripts/check-yaml.sh`,
+  `.github/scripts/publish-gate.sh`
 - `vercel.json`
 - [GitHub Docs: Events that trigger workflows, `workflow_run`](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#workflow_run)
 - [Vercel Docs: Deploying from CI with `vercel build`](https://vercel.com/docs/cli/build)

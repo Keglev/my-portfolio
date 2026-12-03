@@ -11,7 +11,8 @@
 #
 # The reports job publishes the artifacts of the CI run that triggered it,
 # downloaded by run id, so both always match the commit that was tested and
-# deployed. Both jobs share the job-level gh-pages concurrency group so their
+# deployed. Its gate skips it when the merge cannot have changed the coverage
+# or the dependencies (publish-gate.sh reports); a manual run always publishes. Both jobs share the job-level gh-pages concurrency group so their
 # pushes to gh-pages never race. The report publishes are confined to their
 # directories; the architecture publish keeps other files (keep_files), so
 # none deletes another's output.
@@ -37,13 +38,33 @@ permissions:
   contents: read
 
 jobs:
-  publish-reports:
+  reports-gate:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'workflow_run' &&
        github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      # The merge with its parent, so the gate can diff them.
+      - name: Checkout the tested commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Decide whether the merge changes the reports
+        id: decide
+        run: git diff --name-only HEAD^ HEAD | bash .github/scripts/publish-gate.sh reports
+
+  publish-reports:
+    needs: reports-gate
+    if: needs.reports-gate.outputs.run == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
