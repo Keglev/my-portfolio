@@ -101,5 +101,16 @@
     "source": "Source code",
     "docs": "Documentation",
     "coverage": "Test coverage"
+  },
+  "sidebar": {
+    "languageSwitch": "Language switch",
+    "switchToDe": "Switch to German",
+    "switchToEn": "Switch to English",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "cvDownload": "Download Resume"
+  },
+  "projectCard": {
+    "preview": "{{title}} preview"
   }
 }

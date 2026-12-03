@@ -5,9 +5,11 @@
  * @enterprise Single source of truth for the locale-conditional CV
  * download: Hero and SidebarMenu both resolve the file here, so a regional
  * code such as 'de-DE' gets the same file from both buttons; getCvFile()
- * uses a prefix check for that reason. Superseded file names redirect to
- * these paths through the redirects in vercel.json.
+ * delegates to the shared i18n/language helper for that reason. Superseded
+ * file names redirect to these paths through the redirects in vercel.json.
  */
+
+import { isGerman } from '../i18n/language';
 
 const CV_ASSETS = {
   de: '/Carlos_Keglevich_Java_Entwickler.pdf',
@@ -19,6 +21,6 @@ const CV_ASSETS = {
  * @returns {string} Public path to the matching CV PDF
  */
 export const getCvFile = (language) =>
-  (language || '').toLowerCase().startsWith('de') ? CV_ASSETS.de : CV_ASSETS.en;
+  isGerman(language) ? CV_ASSETS.de : CV_ASSETS.en;
 
 export default CV_ASSETS;

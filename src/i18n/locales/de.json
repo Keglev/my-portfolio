@@ -101,5 +101,16 @@
     "source": "Quellcode",
     "docs": "Dokumentation",
     "coverage": "Testabdeckung"
+  },
+  "sidebar": {
+    "languageSwitch": "Sprachumschaltung",
+    "switchToDe": "Auf Deutsch umschalten",
+    "switchToEn": "Auf Englisch umschalten",
+    "switchToLight": "Zum hellen Design wechseln",
+    "switchToDark": "Zum dunklen Design wechseln",
+    "cvDownload": "Lebenslauf herunterladen"
+  },
+  "projectCard": {
+    "preview": "{{title}} Vorschau"
   }
 }

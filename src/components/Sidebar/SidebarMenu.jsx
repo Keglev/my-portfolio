@@ -7,17 +7,17 @@
  * delegates to data/cvAssets.config, the single source of truth shared
  * with Hero's own CV link. The DE|EN language labels are deliberately
  * hardcoded literals, not i18n keys -- they name the language itself, so
- * translating "DE" through i18n would be circular. cvLabel, by contrast,
- * is real UI copy hardcoded per-language rather than routed through i18n;
- * unlike the language labels this is inconsistent with the rest of the
- * codebase, but left as-is here since fixing it is outside the CV-asset
- * dedup this file just received.
+ * translating "DE" through i18n would be circular. All other UI text
+ * (CV label, aria-labels, theme-switch labels) routes through i18n keys
+ * in the sidebar namespace. Language detection uses the shared
+ * i18n/language helper. Styling comes from the class names in Sidebar.css.
  */
 import React from 'react';
 import { Link } from 'react-scroll';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../context/useTheme';
 import { getCvFile } from '../../data/cvAssets.config';
+import { isGerman } from '../../i18n/language';
 
 const NAV_ITEMS = [
   { id: 'About',    key: 'about' },
@@ -34,7 +34,7 @@ const SidebarMenu = () => {
   const { theme, toggleTheme } = useTheme();
 
   const cvFile = getCvFile(i18n.language);
-  const cvLabel = i18n.language === 'de' ? 'Lebenslauf herunterladen' : 'Download Resume';
+  const cvLabel = t('sidebar.cvDownload');
 
   return (
     <>
@@ -60,25 +60,25 @@ const SidebarMenu = () => {
         ))}
       </div>
 
-      <div className="sidebar-lang-group" role="group" aria-label="Language switch">
+      <div className="sidebar-lang-group" role="group" aria-label={t('sidebar.languageSwitch')}>
         {/* Compact DE | EN text switch (flags are ambiguous for languages); active one is accented */}
         <button
           onClick={() => i18n.changeLanguage('de')}
-          aria-label="Auf Deutsch umschalten"
-          aria-pressed={i18n.language.startsWith('de')}
+          aria-label={t('sidebar.switchToDe')}
+          aria-pressed={isGerman(i18n.language)}
         >
           DE
         </button>
         <button
           onClick={() => i18n.changeLanguage('en')}
-          aria-label="Switch to English"
-          aria-pressed={!i18n.language.startsWith('de')}
+          aria-label={t('sidebar.switchToEn')}
+          aria-pressed={!isGerman(i18n.language)}
         >
           EN
         </button>
         <button
           onClick={toggleTheme}
-          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          aria-label={theme === 'dark' ? t('sidebar.switchToLight') : t('sidebar.switchToDark')}
           title={theme === 'dark' ? t('theme.light') : t('theme.dark')}
         >
           {theme === 'dark' ? '☀' : '☾'}

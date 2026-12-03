@@ -72,7 +72,7 @@ describe('ProjectCard', () => {
 
     render(<ProjectCard project={baseProject} index={0} />);
 
-    expect(screen.getByAltText('Demo Project preview')).toHaveAttribute('src', '/projects/demo-dark-en.png');
+    expect(screen.getByAltText('projectCard.preview')).toHaveAttribute('src', '/projects/demo-dark-en.png');
   });
 
   it('should select the dark German preview image when the locale is a de variant (incl. de-DE)', () => {
@@ -80,7 +80,7 @@ describe('ProjectCard', () => {
 
     render(<ProjectCard project={baseProject} index={0} />);
 
-    expect(screen.getByAltText('Demo-Projekt preview')).toHaveAttribute('src', '/projects/demo-dark-de.png');
+    expect(screen.getByAltText('projectCard.preview')).toHaveAttribute('src', '/projects/demo-dark-de.png');
   });
 
   it('should render only the repo link when no optional links are present', () => {
@@ -145,7 +145,7 @@ describe('ProjectCard', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
     const setLoadedImages = vi.fn();
     render(<ProjectCard project={baseProject} index={2} setLoadedImages={setLoadedImages} />);
-    const img = screen.getByAltText('Demo Project preview');
+    const img = screen.getByAltText('projectCard.preview');
 
     fireEvent.load(img);
 
@@ -266,7 +266,7 @@ describe('ProjectCard', () => {
       const setLoadedImages = vi.fn((updater) => { tracked = updater(tracked); });
       render(<ProjectCard project={baseProject} index={3} setLoadedImages={setLoadedImages} />);
 
-      fireEvent.load(screen.getByAltText('Demo Project preview'));
+      fireEvent.load(screen.getByAltText('projectCard.preview'));
 
       expect(tracked).toEqual({ 0: true, 3: true });
     });
@@ -279,7 +279,7 @@ describe('ProjectCard', () => {
       const setLoadedImages = vi.fn((updater) => { tracked = updater(tracked); });
       render(<ProjectCard project={baseProject} index={1} setLoadedImages={setLoadedImages} />);
 
-      fireEvent.error(screen.getByAltText('Demo Project preview'));
+      fireEvent.error(screen.getByAltText('projectCard.preview'));
 
       expect(tracked).toEqual({ 1: true });
     });
@@ -290,7 +290,7 @@ describe('ProjectCard', () => {
       // grid without wiring up state it does not own.
       useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
       render(<ProjectCard project={baseProject} index={0} />);
-      const img = screen.getByAltText('Demo Project preview');
+      const img = screen.getByAltText('projectCard.preview');
 
       expect(() => fireEvent.load(img)).not.toThrow();
       expect(() => fireEvent.error(img)).not.toThrow();
