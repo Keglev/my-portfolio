@@ -1,15 +1,17 @@
 /**
  * @file ThemeContext.test.js
  * @module src/__tests__/context/ThemeContext
- * @testing context/ThemeContext.js
+ * @testing context/ThemeContext.jsx, context/useTheme.js
  * @description Contract tests for the theme provider: it defaults to
  * dark and syncs the <html data-theme> attribute, toggles to light and
  * persists the choice to localStorage, restores a persisted theme on
- * mount, and falls back to dark when rendered without a provider.
+ * mount, and falls back to dark (with a no-op toggle) when rendered without
+ * a provider.
  */
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { ThemeProvider, useTheme } from '../../context/ThemeContext';
+import { ThemeProvider } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 
 const Probe = () => {
   const { theme, toggleTheme } = useTheme();
@@ -54,6 +56,16 @@ describe('ThemeContext', () => {
 
   it('should fall back to dark when there is no provider', () => {
     render(<Probe />);
+
+    expect(screen.getByTestId('theme')).toHaveTextContent('dark');
+  });
+
+  it('should stay dark and not throw when the toggle is used without a provider', () => {
+    // Components rendered in isolation get the context's default value; its
+    // toggle must be a safe no-op rather than a crash.
+    render(<Probe />);
+
+    fireEvent.click(screen.getByText('toggle'));
 
     expect(screen.getByTestId('theme')).toHaveTextContent('dark');
   });

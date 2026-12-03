@@ -9,12 +9,11 @@
  * Persists the choice in localStorage; getInitialTheme() falls back to dark
  * (the site's default identity) if storage throws, which keeps SSR,
  * private-mode, and test environments working without a special case.
- * useTheme() works without a provider so isolated component tests don't
- * need to wrap in ThemeProvider.
+ * The context object and useTheme() live in useTheme.js, so this module
+ * exports the provider component only (a Fast Refresh requirement).
  */
-import React, { createContext, useContext, useEffect, useState } from 'react';
-
-const ThemeContext = createContext({ theme: 'dark', toggleTheme: () => {} });
+import React, { useEffect, useState } from 'react';
+import { ThemeContext } from './useTheme';
 
 const STORAGE_KEY = 'portfolio-theme';
 
@@ -50,13 +49,3 @@ export const ThemeProvider = ({ children }) => {
     </ThemeContext.Provider>
   );
 };
-
-/**
- * Access the active theme. Safe without a provider (defaults to dark),
- * which keeps isolated component tests simple.
- *
- * @returns {{theme: string, toggleTheme: Function}}
- */
-export const useTheme = () => useContext(ThemeContext);
-
-export default ThemeContext;
