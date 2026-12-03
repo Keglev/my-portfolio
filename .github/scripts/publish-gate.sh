@@ -19,7 +19,7 @@
 #   site     also skips tests and their mocks and the scripts/ tools; none
 #            of them reaches the bundle.
 #   reports  also skips static assets and site-only config; neither the
-#            coverage (vite.config.js measures src/, scripts/ and config/)
+#            coverage (vite.config.mjs measures src/, scripts/ and config/)
 #            nor the runtime dependencies can change with them.
 # The merge is a squash commit (the ruleset allows nothing else on main), so
 # HEAD^..HEAD is the whole pull request.

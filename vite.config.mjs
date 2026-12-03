@@ -1,5 +1,5 @@
 /**
- * @file vite.config.js
+ * @file vite.config.mjs
  * @module vite.config
  * @summary Vite build AND Vitest test configuration for the portfolio SPA.
  * @enterprise Replaces react-scripts (CRA), which was deprecated in
