@@ -132,10 +132,6 @@
     </div>
 
     <!-- --- Generated reports --- -->
-    <!-- One card, not two: the generated code reference was retired. For an
-         application rather than a library, it mirrored what a reader gets
-         better from the source itself. The JSDoc comments in src/ stay -- it
-         is the published mirror that is gone. -->
     <p class="hub__section-label">Generated reports</p>
     <div class="hub__grid">
 
@@ -143,6 +139,12 @@
       <a class="card" href="https://keglev.github.io/my-portfolio/coverage/index.html">
         <span class="card__title">Test Coverage</span>
         <span class="card__desc">Istanbul / Vitest HTML coverage report — statements, branches, functions, lines</span>
+      </a>
+
+      <!-- SBOM lives under the GitHub Pages domain, not a relative path -->
+      <a class="card" href="https://keglev.github.io/my-portfolio/sbom/sbom.cdx.json">
+        <span class="card__title">Software Bill of Materials</span>
+        <span class="card__desc">CycloneDX SBOM of the runtime dependencies the site ships, regenerated with every build published from main</span>
       </a>
 
     </div>
