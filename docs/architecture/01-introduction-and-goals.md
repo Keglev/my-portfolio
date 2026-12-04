@@ -16,7 +16,7 @@ The table below maps each architectural layer to the chosen technology and the r
 
 | Layer | Technology | Why |
 |-------|-----------|-----|
-| UI framework | React 18 | Mature ecosystem; the largest pool of documentation and answers for a solo maintainer |
+| UI framework | React 19 | Mature ecosystem; the largest pool of documentation and answers for a solo maintainer |
 | Build tooling | Vite 8 | Fast dev server and build; replaced Create React App, deprecated in February 2025 — see [ADR-007](09-decisions/ADR-007-vite-migration.md) |
 | Styling | Plain CSS (CSS variables) | Co-located `.css` files per component, design tokens in `index.css` |
 | Scroll navigation | react-scroll | Smooth-scroll to in-page sections; no server or router required |
