@@ -24,7 +24,6 @@ describe('Sidebar', () => {
   let originalScrollIntoView;
 
   beforeEach(() => {
-    vi.clearAllMocks();
     useTranslation.mockReturnValue({ t: (k) => k });
     originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
     HTMLElement.prototype.scrollIntoView = vi.fn();

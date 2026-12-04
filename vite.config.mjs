@@ -77,6 +77,11 @@ export default defineConfig({
     // React component tests need DOM APIs; the Node default has none.
     environment: 'jsdom',
 
+    // clearMocks is NOT set here: since Vitest 5 it defaults to true, so
+    // every mock's call history is cleared before each test without a
+    // per-file vi.clearAllMocks(). Implementations set with mockReturnValue
+    // are kept; restoreMocks and mockReset stay at their false defaults.
+
     // jest-dom matchers (toBeInTheDocument, toHaveTextContent...). The
     // /vitest entry point registers them against Vitest's expect rather than
     // Jest's. This is the whole setup file -- see config/vitest/setup.js for

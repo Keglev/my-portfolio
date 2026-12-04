@@ -36,8 +36,6 @@ const baseProject = {
 };
 
 describe('ProjectCard', () => {
-  beforeEach(() => vi.clearAllMocks());
-
   it('should render the title, English summary, and tech tags when the language is English', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 

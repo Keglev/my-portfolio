@@ -14,8 +14,6 @@ vi.mock('react-i18next', () => ({ useTranslation: vi.fn() }));
 import { useTranslation } from 'react-i18next';
 
 describe('Hero', () => {
-  beforeEach(() => vi.clearAllMocks());
-
   it('should render eyebrow, headline with highlight, lead, and three CTAs when the language is English', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 
