@@ -25,7 +25,7 @@ Die folgende Tabelle ordnet jede Architekturebene der gewählten Technologie und
 | Icons | react-icons 5 | Social-/Kontakt-Icon-Set (GitHub, LinkedIn, Xing, E-Mail) |
 | Analytics | Vercel Speed Insights | Zero-Config Core Web Vitals-Monitoring; ohne Cookies |
 | Testing | Vitest + React Testing Library | Ein Runner, der sich die Build-Toolchain teilt; Tests werden exakt so transformiert wie die App |
-| Linting | ESLint 9 (Flat Config) | Fehler vor CI abfangen; das Regelwerk ist explizit statt von einem Preset geerbt |
+| Linting | ESLint 10 (Flat Config) | Fehler vor CI abfangen; das Regelwerk ist explizit statt von einem Preset geerbt |
 | CI/CD | GitHub Actions (4 Workflows) | Kostenlos für öffentliche Repos, native GitHub-Integration |
 | App-Hosting | Vercel | Automatisches HTTPS, Edge-CDN, Prebuilt-Artifact-Deployment |
 | Docs-Hosting | GitHub Pages (gh-pages-Branch) | Kostenloses statisches Hosting, zusammen mit dem Repository |

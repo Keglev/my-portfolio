@@ -74,7 +74,7 @@ The documentation site is the source of truth; this README links into it rather 
 
 **Tooling**
 - Vitest with the istanbul coverage provider — one runner, with a Jest-compatible API
-- ESLint 9 (flat config)
+- ESLint 10 (flat config)
 - GitHub Actions; Vercel for the application, GitHub Pages for documentation and coverage
 
 ---

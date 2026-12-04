@@ -8,6 +8,7 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
+- [Amendment (2026-12-04)](#amendment-2026-12-04)
 - [References](#references)
 
 ## Status
@@ -163,6 +164,13 @@ exists in the tree.
   or `react-scripts` remain across 20 files under `docs/` and `README.md`.
   They are now factually wrong and are corrected in a dedicated follow-up
   branch, not here.
+
+## Amendment (2026-12-04)
+
+Linting moved from ESLint 9 to ESLint 10. `eslint-plugin-react` and
+`eslint-plugin-jsx-a11y` were replaced because neither supports ESLint 10;
+see [ADR-012](ADR-012-eslint-10-plugin-replacement.md). The flat config
+introduced by this ADR is unchanged.
 
 ## References
 
