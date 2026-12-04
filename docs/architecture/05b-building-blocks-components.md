@@ -55,7 +55,7 @@ All six section components accept no external props; they source their content v
 | `Skills` | `SkillsSection` | `skills`, `skillsSection` | `data/skills.config` (group structure) + i18n locale JSON (labels) |
 | `Projects` | `Projects` | `projects`, `portfolioMeta` | `data/projects.config` (static, no fetch) |
 | `Contact` | `ContactSection` | `contactSection` | Web3Forms API (`VITE_WEB3FORMS_KEY` env var) |
-| `Legal` | `Impressum`, `Datenschutz` | `legal` | i18n locale JSON (HTML strings via `dangerouslySetInnerHTML`) |
+| `Legal` | `Impressum`, `Datenschutz` | `legal` | i18n locale JSON (tagged copy rendered by `Trans` with a fixed tag map) |
 
 ## Sub-components
 
