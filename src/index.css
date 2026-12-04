@@ -13,8 +13,8 @@
   --color-border: #1d3557;
   --shadow-accent: rgba(108, 182, 255, 0.45);
   --shadow-accent-hover: rgba(108, 182, 255, 0.6);
-  /* Card-scoped colors: cards intentionally invert in light mode (dark cards
-     on a light page), so text inside cards must not use the page-level vars */
+  /* Card-scoped colors: text inside a card uses these, never the page-level
+     vars, so a card can have its own surface color in each theme */
   --color-card-text: #e2e9fb;
   --color-card-text-muted: #a7b3d6;
   --color-card-accent: #7fc0ff;
@@ -30,8 +30,8 @@
    Same token names, so every component that uses the variables adapts for free. */
 [data-theme='light'] {
   --color-bg: #dce7f5;
-  --color-bg-card: #10233f;
-  --color-bg-card-hover: #17335f;
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: #eef5fd;
   --color-bg-tag: #e4edf7;
   --color-bg-subtle: #eef4fb;
   --color-accent: #0b66c3;
@@ -39,15 +39,13 @@
   --color-text: #0f2440;
   --color-text-muted: #51648a;
   --color-border: #d6e2f0;
-  --shadow-accent: rgba(11, 102, 195, 0.25);
-  --shadow-accent-hover: rgba(11, 102, 195, 0.35);
-  /* Card-scoped colors: cards intentionally invert in light mode (dark cards
-     on a light page), so text inside cards must not use the page-level vars */
-  --color-card-text: #e6eefc;
-  --color-card-text-muted: #b8c6e2;
-  --color-card-accent: #7fc0ff;
-  --color-card-border: #2a4a7a;
-  --color-card-tag-bg: #1b3a63;
+  --shadow-accent: rgba(11, 102, 195, 0.28);
+  --shadow-accent-hover: rgba(11, 102, 195, 0.4);
+  --color-card-text: #10233f;
+  --color-card-text-muted: #3b4f73;
+  --color-card-accent: #0b5cad;
+  --color-card-border: #b9cde6;
+  --color-card-tag-bg: #e8f0fa;
 }
 
 /* ─── Base Reset ─────────────────────────────────── */
