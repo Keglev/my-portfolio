@@ -214,13 +214,12 @@ export default defineConfig({
         // would cost.
         // ---------------------------------------------------------------
 
-        // Uncovered: the two load-time process.exit fail-fast paths (marked
-        // not installed / no resolvable parse function) and the
-        // library-version resolution ternaries. All execute at import, before
-        // any export exists, and resolve through a CommonJS require that
-        // vi.mock cannot intercept.
+        // Uncovered: the load-time process.exit fail-fast path for marked not
+        // being installed. It executes at import, before any export exists,
+        // and resolves through a CommonJS require that vi.mock cannot
+        // intercept. Every other line and branch is covered.
         '**/scripts/docs/lib/markedConfig.js': {
-          statements: 80, branches: 45, functions: 90, lines: 80,
+          statements: 84, branches: 100, functions: 100, lines: 84,
         },
 
         // Branch gap only (statements/functions/lines are all >= 97). The
