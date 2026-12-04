@@ -14,8 +14,6 @@ vi.mock('react-i18next', () => ({ useTranslation: vi.fn() }));
 import { useTranslation } from 'react-i18next';
 
 describe('Legal', () => {
-  afterEach(() => vi.clearAllMocks());
-
   it('should render the Impressum and Datenschutz headings with their injected HTML content when Legal mounts', () => {
     useTranslation.mockReturnValue({
       t: (k) => {

@@ -20,8 +20,6 @@ vi.mock('react-i18next', () => ({ useTranslation: vi.fn() }));
 import { useTranslation } from 'react-i18next';
 
 describe('SidebarMenu', () => {
-  beforeEach(() => vi.clearAllMocks());
-
   it('should call i18n.changeLanguage with the correct locale when a language button is clicked', () => {
     const changeLanguage = vi.fn();
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en', changeLanguage } });
