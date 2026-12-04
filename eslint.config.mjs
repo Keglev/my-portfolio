@@ -1,11 +1,15 @@
 /**
  * @file eslint.config.js
  * @module eslint.config
- * @summary ESLint 9 flat configuration, replacing the CRA `react-app` preset.
+ * @summary ESLint 10 flat configuration, replacing the CRA `react-app` preset.
  * @enterprise eslint-config-react-app shipped inside react-scripts and died
- * with it. It was also pinned to ESLint 8, so removing CRA is what unblocks
- * ESLint 9 and flat config. Rule parity against the old preset is documented
- * per-block below -- see ADR-007 for the migration record.
+ * with it. It was also pinned to ESLint 8, so removing CRA is what unblocked
+ * flat config. Rule parity against the old preset is documented per-block
+ * below -- see ADR-007 for the migration record.
+ *
+ * React rules come from @eslint-react and accessibility rules from
+ * eslint-plugin-jsx-a11y-x, because eslint-plugin-react and
+ * eslint-plugin-jsx-a11y do not support ESLint 10.
  *
  * Flat config replaces .eslintrc.json AND the package.json "eslintConfig"
  * block, both of which were deleted; having had the same preset declared in
@@ -13,10 +17,10 @@
  */
 import js from '@eslint/js';
 import globals from 'globals';
-import react from 'eslint-plugin-react';
+import eslintReact from '@eslint-react/eslint-plugin';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
-import jsxA11y from 'eslint-plugin-jsx-a11y';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import testingLibrary from 'eslint-plugin-testing-library';
 
 export default [
@@ -47,25 +51,20 @@ export default [
       },
       parserOptions: {
         // Enables JSX parsing without a separate parser. The automatic runtime
-        // means no `import React` is needed, matching vite.config.mjs and the
-        // Jest babel transform.
+        // means no `import React` is needed, matching vite.config.mjs.
         ecmaFeatures: { jsx: true },
       },
     },
     plugins: {
-      react,
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
-      'jsx-a11y': jsxA11y,
+      'jsx-a11y-x': jsxA11y,
     },
     rules: {
       // --- Parity with react-app ---------------------------------------
-      // Not optional despite the automatic JSX runtime: core no-unused-vars
-      // has no concept of JSX, so without these every component imported and
-      // then rendered as <Component /> is reported as an unused variable.
-      // react-app enabled both for exactly this reason.
-      'react/jsx-uses-vars': 'error',
-      'react/jsx-uses-react': 'error',
+      // react-app needed eslint-plugin-react's jsx-uses-vars so that a
+      // component rendered as <Component /> did not count as unused. ESLint
+      // 10 tracks JSX references itself, so no plugin rule is needed.
 
       // ESLint 9 changed the no-unused-vars default for caught errors from
       // 'none' to 'all', which newly flags this codebase's deliberate
@@ -81,18 +80,17 @@ export default [
       ...reactHooks.configs.recommended.rules,
       'react-hooks/exhaustive-deps': 'warn',
 
-      // react-app included a subset of jsx-a11y as warnings. Kept (and kept at
-      // warn) rather than dropped: accessibility regressions should stay
-      // visible in a public-facing portfolio.
-      ...jsxA11y.flatConfigs.recommended.rules,
+      // react-app included a subset of jsx-a11y as warnings. Kept rather than
+      // dropped: accessibility regressions should stay visible in a
+      // public-facing portfolio. The -x fork keeps the same recommended rule
+      // set under its own rule prefix.
+      ...jsxA11y.configs.recommended.rules,
 
       // --- Deliberately NOT carried over -------------------------------
       // react-app also bundled eslint-plugin-import and eslint-plugin-flowtype.
       // flowtype is dead (no Flow here), and import resolution is now Vite's
       // job -- a bad import fails the build loudly rather than needing a lint
-      // rule. eslint-plugin-react is installed but only its two JSX-usage
-      // rules are enabled (above); its remaining rules mostly police the
-      // classic runtime this project does not use.
+      // rule.
 
       // --- New, not present under react-app ----------------------------
       // Vite's Fast Refresh only updates a module cleanly when it exports
@@ -101,6 +99,29 @@ export default [
       // allowConstantExport covers the `export const X = ...` constants that
       // sit alongside components in this codebase.
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+    },
+  },
+
+  {
+    // React-specific correctness rules (missing keys, nested component
+    // definitions, leaked event listeners and timers, removed React APIs).
+    // Same file set as the block above.
+    files: ['src/**/*.{js,jsx}', '__mocks__/**/*.{js,jsx}'],
+    ...eslintReact.configs.recommended,
+    rules: {
+      ...eslintReact.configs.recommended.rules,
+      // These duplicate rules of eslint-plugin-react-hooks, which stays the
+      // source for hook rules because the React team maintains it. Running
+      // both would report every hook violation twice.
+      '@eslint-react/error-boundaries': 'off',
+      '@eslint-react/exhaustive-deps': 'off',
+      '@eslint-react/purity': 'off',
+      '@eslint-react/rules-of-hooks': 'off',
+      '@eslint-react/set-state-in-effect': 'off',
+      '@eslint-react/set-state-in-render': 'off',
+      '@eslint-react/static-components': 'off',
+      '@eslint-react/unsupported-syntax': 'off',
+      '@eslint-react/use-memo': 'off',
     },
   },
 

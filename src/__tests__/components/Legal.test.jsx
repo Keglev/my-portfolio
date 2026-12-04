@@ -7,7 +7,6 @@
  * (developer-authored HTML from the locale files, per Legal.js's header)
  * is injected correctly.
  */
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import Legal from '../../components/Legal/Legal';
 

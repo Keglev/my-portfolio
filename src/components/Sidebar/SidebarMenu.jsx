@@ -12,7 +12,6 @@
  * in the sidebar namespace. Language detection uses the shared
  * i18n/language helper. Styling comes from the class names in Sidebar.css.
  */
-import React from 'react';
 import { Link } from 'react-scroll';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../context/useTheme';

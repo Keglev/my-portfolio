@@ -7,7 +7,6 @@
  * missing-translation fallback. Receives the normalised locale ('de'
  * or 'en') from ProjectCard via the shared i18n/language helper.
  */
-import React from 'react';
 
 /**
  * @param {Object} project - Curated project data (ProjectConfig shape from src/data/projects.config)

@@ -12,7 +12,7 @@
  * side effect only (i18next init) and must run before any translated
  * component renders.
  */
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import './App.css';
 import Projects from './components/Projects/Projects';
 import About from './components/About/About';

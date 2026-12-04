@@ -8,7 +8,6 @@
  * mount, and falls back to dark (with a no-op toggle) when rendered without
  * a provider.
  */
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ThemeProvider } from '../../context/ThemeContext';
 import { useTheme } from '../../context/useTheme';

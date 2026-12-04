@@ -11,7 +11,6 @@
  * i18n/language helper (getLocale), so every locale-conditional path in
  * the project-card tree uses the same logic.
  */
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { generatePlaceholderSVGDataUrl } from './projectsUtils';
 import ProjectSummary from './ProjectSummary';

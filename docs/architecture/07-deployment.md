@@ -150,7 +150,7 @@ docs site, which the README deliberately does not do.
 | `vite.config.mjs` | Vite's default config lookup. Moving it needs `--config` on every invocation, including the ones inside CI. |
 | `index.html` | Vite's build entry, not a static asset — it is the module graph's root, and `root: '.'` in the config points at this directory (it lived in `public/` under Create React App). |
 | `vercel.json` | Vercel reads project configuration from the repository root only. |
-| `eslint.config.mjs` | ESLint 9 flat config searches upward from the working directory; the root is where the search ends. |
+| `eslint.config.mjs` | ESLint 10 looks for the config upward from each linted file's directory; at the root it is found for every file in the repository. |
 | `jsconfig.json` | Editors resolve it from the project root to type-check and offer completions across `src`, `scripts`, and `config`. Never read by the build. |
 | `.gitignore` | Applies repository-wide from the root. |
 | `.env.example` | Documents the `.env` that Vite loads, and Vite loads `.env` from the project root. Keeping the template beside the real file is the point. |
