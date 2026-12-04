@@ -14,7 +14,7 @@ The handful of decisions that shaped everything else, distinct from the [Constra
 ## Technology Decisions
 
 - **React, built with Vite** — mature ecosystem for the UI layer; a maintained, fast build tool underneath it. See [ADR-001](09-decisions/ADR-001-react.md) for React and [ADR-007](09-decisions/ADR-007-vite-migration.md) for the move off Create React App.
-- **styled-components over plain CSS modules** — co-located styles, no class-name collisions. See [ADR-003](09-decisions/ADR-003-styling-approach.md).
+- **Plain CSS files per component** — co-located styles using CSS custom properties (design tokens) from `src/index.css`; no runtime CSS-in-JS overhead. See [ADR-003](09-decisions/ADR-003-styling-approach.md) for the original decision and its supersession.
 - **i18next for internationalisation, default locale German** — industry-standard React i18n, and the portfolio targets a German-speaking job market. See [ADR-002](09-decisions/ADR-002-i18next-internationalization.md).
 - **Vercel prebuilt artifact deployment** — the app is built once in GitHub Actions and deployed as a finished `.vercel/output` artifact, keeping full control over the build environment instead of letting Vercel rebuild from source. See [ADR-005](09-decisions/ADR-005-vercel-hosting.md).
 

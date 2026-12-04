@@ -96,7 +96,7 @@
   <li class="toc-h3"><a href="#css-integration">CSS Integration</a></li>
   <li><a href="#style-layers">Style Layers</a></li>
   <li><a href="#design-tokens">Design Tokens</a></li>
-  <li><a href="#styled-components-layer">styled-components Layer</a></li>
+  <li><a href="#sidebar-css">Sidebar CSS</a></li>
   <li><a href="#css-files-per-component">CSS Files Per Component</a></li>
   <li><a href="#responsive-design">Responsive Design</a></li>
   <li><a href="#conventions">Conventions</a></li>
@@ -123,7 +123,7 @@
 <li><a href="#theme-system">Theme System</a></li>
 <li><a href="#style-layers">Style Layers</a></li>
 <li><a href="#design-tokens">Design Tokens</a></li>
-<li><a href="#styled-components-layer">styled-components Layer</a></li>
+<li><a href="#sidebar-css">Sidebar CSS</a></li>
 <li><a href="#css-files-per-component">CSS Files Per Component</a></li>
 <li><a href="#responsive-design">Responsive Design</a></li>
 <li><a href="#conventions">Conventions</a></li>
@@ -194,11 +194,6 @@
 <td><code>interpolation.escapeValue</code></td>
 <td><code>false</code></td>
 <td>React already escapes interpolated values; disabling prevents double-escaping</td>
-</tr>
-<tr>
-<td><code>compatibilityJSON</code></td>
-<td><code>&#39;v3&#39;</code></td>
-<td>Matches the plural-key format used in the locale JSON files</td>
 </tr>
 <tr>
 <td>Namespace</td>
@@ -343,15 +338,15 @@
 <td>CSS custom properties (design tokens) and the base reset</td>
 </tr>
 <tr>
-<td><code>src/styles/GlobalStyles.js</code></td>
-<td>styled-components global reset: universal box-sizing, Montserrat font, dark background, base line-height</td>
+<td><code>src/components/Sidebar/Sidebar.css</code></td>
+<td>All sidebar layout and control styling; class names map 1-to-1 to the former styled exports</td>
 </tr>
 <tr>
 <td><code>src/App.css</code></td>
 <td>Two-column layout shell (<code>.container</code>, <code>.main-content</code>, <code>.section</code>)</td>
 </tr>
 </tbody></table>
-<p><code>GlobalStyles</code> is injected by the root <code>App</code> component via <code>&lt;GlobalStyles /&gt;</code> and is always present. <code>index.css</code> is imported by <code>src/index.js</code> and makes the CSS custom properties available to every downstream stylesheet.</p>
+<p><code>index.css</code> is imported by <code>src/index.js</code> and provides both the base reset (box-sizing, font family, background, line-height) and the CSS custom properties available to every downstream stylesheet.</p>
 <h2 id="design-tokens">Design Tokens</h2>
 <p>All colour, spacing, shadow, and transition values are defined in <code>src/index.css</code> under <code>:root</code>. Referencing tokens instead of raw values means a colour or spacing change propagates across the entire UI from one edit.</p>
 <table>
@@ -468,58 +463,46 @@
 <td>Uniform card internal padding</td>
 </tr>
 </tbody></table>
-<h2 id="styled-components-layer">styled-components Layer</h2>
-<p><code>src/components/Sidebar/SidebarStyles.js</code> defines all sidebar styled components. <code>styled-components</code> was chosen here because the sidebar has complex responsive behaviour (fixed-to-static collapse at 768px), multiple interactive states (hover transforms, active link slides), and tightly coupled dynamic logic that benefits from co-location with the component file.</p>
+<h2 id="sidebar-css">Sidebar CSS</h2>
+<p><code>src/components/Sidebar/Sidebar.css</code> contains all sidebar layout and control styling in plain CSS. The sidebar has complex responsive behaviour (fixed-to-static collapse at 768px), multiple interactive states (hover transforms, active link slides), and tightly coupled dynamic logic — all expressed through class names that map 1-to-1 to the former styled-component exports, so grep still connects CSS to JSX. The <code>react-scroll</code> <code>Link</code> component receives its <code>className</code> prop directly instead of being wrapped in a <code>styled()</code> call.</p>
 <table>
 <thead>
 <tr>
-<th>Exported component</th>
+<th>Class</th>
 <th>Role</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>SidebarContainer</code></td>
+<td><code>.sidebar</code></td>
 <td>Fixed full-height column on desktop; collapses to a static top block on mobile</td>
 </tr>
 <tr>
-<td><code>NameTitle</code></td>
+<td><code>.sidebar-name</code></td>
 <td>Name and job title block; uses <code>clamp()</code> to keep the name on one line within the fixed sidebar width</td>
 </tr>
 <tr>
-<td><code>StyledLink</code></td>
+<td><code>.sidebar-link</code></td>
 <td><code>react-scroll</code> Link; slides right 10px and switches to accent colour on hover/active</td>
 </tr>
 <tr>
-<td><code>Menu</code></td>
+<td><code>.sidebar-menu</code></td>
 <td>Vertical nav link column; hidden via <code>display: none</code> on mobile</td>
 </tr>
 <tr>
-<td><code>SocialLinksWrapper</code></td>
-<td>Centering wrapper for the social icon row</td>
-</tr>
-<tr>
-<td><code>SocialLinks</code></td>
-<td>Social icon row with scale-and-colour hover effect</td>
-</tr>
-<tr>
-<td><code>FooterMessage</code></td>
-<td>Footer text and legal navigation button area</td>
-</tr>
-<tr>
-<td><code>LanguageWrapper</code></td>
+<td><code>.sidebar-lang-group</code></td>
 <td>Language toggle button group with ghost-button styling and lift-on-hover transition</td>
 </tr>
 <tr>
-<td><code>LegalButton</code></td>
-<td>Invisible-border <code>&lt;button&gt;</code> used for the Impressum and Datenschutz footer links</td>
-</tr>
-<tr>
-<td><code>CVDownloadWrapper</code></td>
-<td>Centering wrapper for the CV download link</td>
-</tr>
-<tr>
-<td><code>CVDownloadLink</code></td>
+<td><code>.sidebar-cv-link</code></td>
 <td>Anchor styled identically to the language buttons so both actions feel like peers</td>
+</tr>
+<tr>
+<td><code>.sidebar-footer</code></td>
+<td>Footer text and legal navigation button area</td>
+</tr>
+<tr>
+<td><code>.sidebar-legal-btn</code></td>
+<td>Invisible-border <code>&lt;button&gt;</code> used for the Impressum and Datenschutz footer links</td>
 </tr>
 </tbody></table>
 <h2 id="css-files-per-component">CSS Files Per Component</h2>
@@ -556,12 +539,12 @@
 <td><code>flex-direction: column</code></td>
 </tr>
 <tr>
-<td><code>SidebarContainer</code></td>
+<td><code>.sidebar</code></td>
 <td><code>position: fixed</code>, <code>width: 350px</code>, <code>height: 100vh</code></td>
 <td><code>position: relative</code>, <code>width: 100%</code>, <code>height: auto</code></td>
 </tr>
 <tr>
-<td><code>Menu</code> (nav links)</td>
+<td><code>.sidebar-menu</code> (nav links)</td>
 <td>visible</td>
 <td><code>display: none</code></td>
 </tr>
@@ -579,7 +562,7 @@
 <h2 id="conventions">Conventions</h2>
 <ul>
 <li>Prefer design tokens over raw hex or pixel values. If a new colour or spacing value is needed, add it to <code>:root</code> in <code>src/index.css</code> first.</li>
-<li>Use <code>styled-components</code> for components with multiple visual states or dynamic props tightly coupled to component logic. Use plain CSS files for simpler section components.</li>
+<li>Use plain CSS files co-located with their components. Class names follow kebab-case with a component prefix (e.g. <code>.sidebar-link</code>, <code>.project-card</code>).</li>
 <li>Group CSS rules by concern with banner comments: <code>/* ─── Layout ─── */</code>, <code>/* ─── Responsive ─── */</code>, <code>/* ─── Skeleton Loader ─── */</code>.</li>
 <li>Write class names in kebab-case: <code>.project-card</code>, <code>.project-content</code>, <code>.tech-box</code>.</li>
 <li>Transition durations follow <code>--transition-card</code> (300ms ease) unless a component requires a distinct rhythm — for example, the sidebar hover uses a shorter 150ms ease.</li>
@@ -589,7 +572,6 @@
 <li><a href="https://www.i18next.com">i18next documentation</a></li>
 <li><a href="https://react.i18next.com">react-i18next documentation</a></li>
 <li><a href="https://www.i18next.com/overview/configuration-options">i18next configuration options</a></li>
-<li><a href="https://styled-components.com/docs">styled-components documentation</a></li>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties">MDN CSS custom properties</a></li>
 <li><a href="05-building-blocks.html">architecture/05-building-blocks.md</a> — which components own which style files</li>
 </ul>

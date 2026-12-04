@@ -60,7 +60,7 @@ graph TD
 
 The `Sidebar` component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and tracks an `activeSection` state derived from scroll position — it listens to `window.scroll` and iterates through sections bottom-to-top, so the deepest section the user has scrolled past is always the active one.
 
-`Sidebar` renders its own name/title block and footer directly (via styled-components from `SidebarStyles.js`, see [08b's styled-components layer](08b-concepts-i18n-theming.md#styled-components-layer)) and delegates the interactive controls to one sub-component:
+`Sidebar` renders its own name/title block and footer directly (via `Sidebar.css`, see [08b's Sidebar CSS section](08b-concepts-i18n-theming.md#sidebar-css)) and delegates the interactive controls to one sub-component:
 
 | Sub-component | Responsibility |
 |--------------|---------------|

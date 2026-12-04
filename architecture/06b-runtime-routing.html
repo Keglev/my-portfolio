@@ -177,7 +177,7 @@
     Sidebar--&gt;&gt;SidebarMenu: updated activeSection prop (&quot;Projects&quot;)
     SidebarMenu--&gt;&gt;User: &quot;Projects&quot; nav link highlighted
 </pre></div>
-<p>The <code>offset={-10}</code> prop on each <code>StyledLink</code> stops the scroll slightly <em>before</em> the section heading, not after it — there is no fixed top bar to compensate for on this layout (sidebar is fixed only on desktop; on mobile it&#39;s a static block, not an overlay), so the offset&#39;s purpose is purely to avoid landing exactly flush with the heading&#39;s top edge.</p>
+<p>The <code>offset={-10}</code> prop on each <code>.sidebar-link</code> element stops the scroll slightly <em>before</em> the section heading, not after it — there is no fixed top bar to compensate for on this layout (sidebar is fixed only on desktop; on mobile it&#39;s a static block, not an overlay), so the offset&#39;s purpose is purely to avoid landing exactly flush with the heading&#39;s top edge.</p>
 <h2 id="active-section-tracking">Active Section Tracking</h2>
 <p><code>Sidebar</code> recalculates the active section on every scroll event by iterating the <code>SECTIONS</code> constant bottom-to-top:</p>
 <pre><code class="language-js">const SECTIONS = [&#39;Legal&#39;, &#39;Contact&#39;, &#39;Projects&#39;, &#39;Skills&#39;];

@@ -17,7 +17,7 @@ Language switching (i18next/react-i18next) and the light/dark theme system are t
 - [Theme System](#theme-system)
 - [Style Layers](#style-layers)
 - [Design Tokens](#design-tokens)
-- [styled-components Layer](#styled-components-layer)
+- [Sidebar CSS](#sidebar-css)
 - [CSS Files Per Component](#css-files-per-component)
 - [Responsive Design](#responsive-design)
 - [Conventions](#conventions)
@@ -86,7 +86,6 @@ The i18next instance is configured in `src/i18n/index.js` and imported by `src/A
 | `lng` | `'de'` | Portfolio targets a German-speaking job market; German is the default experience |
 | `fallbackLng` | `'en'` | Falls back to English if a key is missing from the German locale file |
 | `interpolation.escapeValue` | `false` | React already escapes interpolated values; disabling prevents double-escaping |
-| `compatibilityJSON` | `'v3'` | Matches the plural-key format used in the locale JSON files |
 | Namespace | `translation` (default) | A single namespace is sufficient; splitting would add configuration overhead without benefit |
 
 ## Adding a Translation Key
@@ -169,10 +168,10 @@ Three files provide the foundation on which all component styles build.
 | File | Purpose |
 |------|---------|
 | `src/index.css` | CSS custom properties (design tokens) and the base reset |
-| `src/styles/GlobalStyles.js` | styled-components global reset: universal box-sizing, Montserrat font, dark background, base line-height |
+| `src/components/Sidebar/Sidebar.css` | All sidebar layout and control styling; class names map 1-to-1 to the former styled exports |
 | `src/App.css` | Two-column layout shell (`.container`, `.main-content`, `.section`) |
 
-`GlobalStyles` is injected by the root `App` component via `<GlobalStyles />` and is always present. `index.css` is imported by `src/index.js` and makes the CSS custom properties available to every downstream stylesheet.
+`index.css` is imported by `src/index.js` and provides both the base reset (box-sizing, font family, background, line-height) and the CSS custom properties available to every downstream stylesheet.
 
 ## Design Tokens
 
@@ -202,23 +201,20 @@ All colour, spacing, shadow, and transition values are defined in `src/index.css
 | `--padding-section` | `5rem 2rem` | Uniform section padding |
 | `--padding-card` | `1.5rem` | Uniform card internal padding |
 
-## styled-components Layer
+## Sidebar CSS
 
-`src/components/Sidebar/SidebarStyles.js` defines all sidebar styled components. `styled-components` was chosen here because the sidebar has complex responsive behaviour (fixed-to-static collapse at 768px), multiple interactive states (hover transforms, active link slides), and tightly coupled dynamic logic that benefits from co-location with the component file.
+`src/components/Sidebar/Sidebar.css` contains all sidebar layout and control styling in plain CSS. The sidebar has complex responsive behaviour (fixed-to-static collapse at 768px), multiple interactive states (hover transforms, active link slides), and tightly coupled dynamic logic — all expressed through class names that map 1-to-1 to the former styled-component exports, so grep still connects CSS to JSX. The `react-scroll` `Link` component receives its `className` prop directly instead of being wrapped in a `styled()` call.
 
-| Exported component | Role |
-|-------------------|------|
-| `SidebarContainer` | Fixed full-height column on desktop; collapses to a static top block on mobile |
-| `NameTitle` | Name and job title block; uses `clamp()` to keep the name on one line within the fixed sidebar width |
-| `StyledLink` | `react-scroll` Link; slides right 10px and switches to accent colour on hover/active |
-| `Menu` | Vertical nav link column; hidden via `display: none` on mobile |
-| `SocialLinksWrapper` | Centering wrapper for the social icon row |
-| `SocialLinks` | Social icon row with scale-and-colour hover effect |
-| `FooterMessage` | Footer text and legal navigation button area |
-| `LanguageWrapper` | Language toggle button group with ghost-button styling and lift-on-hover transition |
-| `LegalButton` | Invisible-border `<button>` used for the Impressum and Datenschutz footer links |
-| `CVDownloadWrapper` | Centering wrapper for the CV download link |
-| `CVDownloadLink` | Anchor styled identically to the language buttons so both actions feel like peers |
+| Class | Role |
+|-------|------|
+| `.sidebar` | Fixed full-height column on desktop; collapses to a static top block on mobile |
+| `.sidebar-name` | Name and job title block; uses `clamp()` to keep the name on one line within the fixed sidebar width |
+| `.sidebar-link` | `react-scroll` Link; slides right 10px and switches to accent colour on hover/active |
+| `.sidebar-menu` | Vertical nav link column; hidden via `display: none` on mobile |
+| `.sidebar-lang-group` | Language toggle button group with ghost-button styling and lift-on-hover transition |
+| `.sidebar-cv-link` | Anchor styled identically to the language buttons so both actions feel like peers |
+| `.sidebar-footer` | Footer text and legal navigation button area |
+| `.sidebar-legal-btn` | Invisible-border `<button>` used for the Impressum and Datenschutz footer links |
 
 ## CSS Files Per Component
 
@@ -236,15 +232,15 @@ The single layout breakpoint is `max-width: 768px`. Below it the following chang
 | Element | Desktop | Mobile |
 |---------|---------|--------|
 | `div.container` | `flex-direction: row` | `flex-direction: column` |
-| `SidebarContainer` | `position: fixed`, `width: 350px`, `height: 100vh` | `position: relative`, `width: 100%`, `height: auto` |
-| `Menu` (nav links) | visible | `display: none` |
+| `.sidebar` | `position: fixed`, `width: 350px`, `height: 100vh` | `position: relative`, `width: 100%`, `height: auto` |
+| `.sidebar-menu` (nav links) | visible | `display: none` |
 | `.main-content` | `margin-left: 350px` | `margin-left: 0` |
 | `.section` padding | `2rem 0` with `--padding-section` inside | reduced |
 
 ## Conventions
 
 - Prefer design tokens over raw hex or pixel values. If a new colour or spacing value is needed, add it to `:root` in `src/index.css` first.
-- Use `styled-components` for components with multiple visual states or dynamic props tightly coupled to component logic. Use plain CSS files for simpler section components.
+- Use plain CSS files co-located with their components. Class names follow kebab-case with a component prefix (e.g. `.sidebar-link`, `.project-card`).
 - Group CSS rules by concern with banner comments: `/* ─── Layout ─── */`, `/* ─── Responsive ─── */`, `/* ─── Skeleton Loader ─── */`.
 - Write class names in kebab-case: `.project-card`, `.project-content`, `.tech-box`.
 - Transition durations follow `--transition-card` (300ms ease) unless a component requires a distinct rhythm — for example, the sidebar hover uses a shorter 150ms ease.
@@ -254,6 +250,5 @@ The single layout breakpoint is `max-width: 768px`. Below it the following chang
 - [i18next documentation](https://www.i18next.com)
 - [react-i18next documentation](https://react.i18next.com)
 - [i18next configuration options](https://www.i18next.com/overview/configuration-options)
-- [styled-components documentation](https://styled-components.com/docs)
 - [MDN CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
 - [architecture/05-building-blocks.md](05-building-blocks.md) — which components own which style files
