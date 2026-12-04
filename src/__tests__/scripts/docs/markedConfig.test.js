@@ -7,12 +7,12 @@
  * renderer injects the slugified ids that tocBuilder and every in-page
  * anchor link depend on.
  *
- * Out of scope: marked's own markdown correctness, and the two
- * process.exit(1) load-failure paths (marked missing / no resolvable parse
- * function). Those run at module load before any export exists, so
- * exercising them would mean re-importing the module under a mocked
- * 'marked' -- which asserts that vi.mock works, not that this module does.
- * They are covered by the build failing loudly in CI if marked is absent.
+ * Out of scope: marked's own markdown correctness, and the
+ * process.exit(1) load-failure path (marked missing). It runs at module load
+ * before any export exists, so exercising it would mean re-importing the
+ * module under a mocked 'marked' -- which asserts that vi.mock works, not
+ * that this module does. It is covered by the build failing loudly in CI if
+ * marked is absent.
  */
 import { markedFn, renderHeading, slugify } from '../../../../scripts/docs/lib/markedConfig.js';
 
@@ -80,24 +80,27 @@ describe('markedConfig', () => {
     });
   });
 
+  describe('heading content', () => {
+    it('should keep special characters escaped in the visible heading text', () => {
+      // Regression guard for the marked 14+ token API: the token's raw text
+      // is unescaped markdown, so rendering it directly published a bare "&".
+      const html = markedFn('## Risks & Debt');
+
+      expect(html).toContain('<h2 id="risks-debt">Risks &amp; Debt</h2>');
+    });
+
+    it('should render inline markdown in the heading instead of showing it literally', () => {
+      const html = markedFn('## Using `vi.mock`');
+
+      expect(html).toContain('<h2 id="using-vimock">Using <code>vi.mock</code></h2>');
+    });
+  });
+
   describe('renderHeading', () => {
-    // marked changed this renderer's signature across majors: through v9 --
-    // the pinned range -- it calls heading(text, depth); from v12 it passes a
-    // single token object. Both shapes are exercised here so the branch that
-    // is currently inactive is still verified rather than left as untested
-    // dead weight.
-    it('should render a heading from the (text, depth) form used by the pinned marked version', () => {
+    it('should wrap rendered inline HTML in a heading of the given level with a slug id', () => {
       const html = renderHeading('Section Title', 2);
 
       expect(html).toBe('<h2 id="section-title">Section Title</h2>\n');
-    });
-
-    it('should render a heading from the token-object form used by newer marked versions', () => {
-      // Without this branch a marked bump would stringify the token into
-      // every id, breaking in-page navigation site-wide.
-      const html = renderHeading({ text: 'Section Title', depth: 3 });
-
-      expect(html).toBe('<h3 id="section-title">Section Title</h3>\n');
     });
 
     it('should strip inline markup from the id while keeping it in the visible text', () => {
