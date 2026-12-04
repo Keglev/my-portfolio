@@ -85,6 +85,7 @@
   <li><a href="#context">Context</a></li>
   <li><a href="#decision">Decision</a></li>
   <li><a href="#consequences">Consequences</a></li>
+  <li><a href="#amendment-2026-12-04">Amendment (2026-12-04)</a></li>
   <li><a href="#references">References</a></li>
 </ul>
     </aside>
@@ -100,6 +101,7 @@
 <li><a href="#context">Context</a></li>
 <li><a href="#decision">Decision</a></li>
 <li><a href="#consequences">Consequences</a></li>
+<li><a href="#amendment-2026-12-04">Amendment (2026-12-04)</a></li>
 <li><a href="#references">References</a></li>
 </ul>
 <h2 id="status">Status</h2>
@@ -159,6 +161,14 @@ copy in <code>src/data/projects.config.js</code></li>
 <li>The <code>fallbackLng: &#39;en&#39;</code> setting means a missing German key silently
 displays English rather than an error; locale files must be kept in sync</li>
 </ul>
+<h2 id="amendment-2026-12-04">Amendment (2026-12-04)</h2>
+<p>The project moved from i18next 25 with react-i18next 14 to i18next 27 with
+react-i18next 18. The decision to use i18next is unchanged; only the major
+versions moved. The <code>showSupportNotice: false</code> setting was removed from the
+configuration, because i18next 26 removed both the console notice and the
+option. The new i18next 27 defaults do not change behaviour here: the
+configuration already sets <code>fallbackLng</code>, and neither locale file contains
+an empty translation.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://www.i18next.com">i18next documentation</a></li>
