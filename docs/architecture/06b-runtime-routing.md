@@ -53,7 +53,7 @@ sequenceDiagram
     SidebarMenu-->>User: "Projects" nav link highlighted
 ```
 
-The `offset={-10}` prop on each `StyledLink` stops the scroll slightly *before* the section heading, not after it — there is no fixed top bar to compensate for on this layout (sidebar is fixed only on desktop; on mobile it's a static block, not an overlay), so the offset's purpose is purely to avoid landing exactly flush with the heading's top edge.
+The `offset={-10}` prop on each `.sidebar-link` element stops the scroll slightly *before* the section heading, not after it — there is no fixed top bar to compensate for on this layout (sidebar is fixed only on desktop; on mobile it's a static block, not an overlay), so the offset's purpose is purely to avoid landing exactly flush with the heading's top edge.
 
 ## Active Section Tracking
 
