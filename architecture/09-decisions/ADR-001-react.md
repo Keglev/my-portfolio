@@ -8,6 +8,7 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
+- [Amendment (2026-12-04)](#amendment-2026-12-04)
 - [References](#references)
 
 ## Status
@@ -44,6 +45,14 @@ react-scripts 5). All UI is composed from function components using hooks.
 - Adds JavaScript bundle overhead compared to a static HTML site
 - CRA is in maintenance mode upstream; a future migration to Vite may be needed
 - The `ErrorBoundary` component wraps the entire React tree for graceful error handling
+
+## Amendment (2026-12-04)
+
+The project moved from React 18 to React 19. The decision to use React is
+unchanged; only the major version moved. One behaviour change reached the
+code: React 19 no longer writes an empty `src` attribute, so `ProjectCard`
+now renders the placeholder image directly when a project has no screenshots,
+instead of relying on an empty `src` to fire the image error handler.
 
 ## References
 

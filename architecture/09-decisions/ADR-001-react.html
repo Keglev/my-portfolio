@@ -85,6 +85,7 @@
   <li><a href="#context">Context</a></li>
   <li><a href="#decision">Decision</a></li>
   <li><a href="#consequences">Consequences</a></li>
+  <li><a href="#amendment-2026-12-04">Amendment (2026-12-04)</a></li>
   <li><a href="#references">References</a></li>
 </ul>
     </aside>
@@ -100,6 +101,7 @@
 <li><a href="#context">Context</a></li>
 <li><a href="#decision">Decision</a></li>
 <li><a href="#consequences">Consequences</a></li>
+<li><a href="#amendment-2026-12-04">Amendment (2026-12-04)</a></li>
 <li><a href="#references">References</a></li>
 </ul>
 <h2 id="status">Status</h2>
@@ -130,6 +132,12 @@ react-scripts 5). All UI is composed from function components using hooks.</p>
 <li>CRA is in maintenance mode upstream; a future migration to Vite may be needed</li>
 <li>The <code>ErrorBoundary</code> component wraps the entire React tree for graceful error handling</li>
 </ul>
+<h2 id="amendment-2026-12-04">Amendment (2026-12-04)</h2>
+<p>The project moved from React 18 to React 19. The decision to use React is
+unchanged; only the major version moved. One behaviour change reached the
+code: React 19 no longer writes an empty <code>src</code> attribute, so <code>ProjectCard</code>
+now renders the placeholder image directly when a project has no screenshots,
+instead of relying on an empty <code>src</code> to fire the image error handler.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://react.dev">React documentation</a></li>
