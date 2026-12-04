@@ -29,9 +29,6 @@ i18n
     lng: 'de',                              // default locale is German; portfolio targets a German-speaking market
     fallbackLng: 'en',
     interpolation: { escapeValue: false },  // React already escapes values; this prevents double-escaping
-    // i18next 25 prints an advertisement for its paid service to every
-    // visitor's console unless this is false (showSupportNotice, i18next.js init).
-    showSupportNotice: false,
   });
 
 export default i18n;
