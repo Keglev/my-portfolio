@@ -18,7 +18,7 @@ Die folgende Tabelle ordnet jede Architekturebene der gewählten Technologie und
 |-------|-------------|-----------|
 | UI-Framework | React 18 | Ausgereiftes Ökosystem; die größte Menge an Dokumentation und Antworten für eine einzelne wartende Person |
 | Build-Tooling | Vite 8 | Schneller Dev-Server und Build; ersetzt Create React App, das im Februar 2025 eingestellt wurde — siehe [ADR-007](09-decisions/ADR-007-vite-migration.md) |
-| Styling | styled-components 6 | Komponentenlokale Styles, keine Class-Name-Kollisionen |
+| Styling | Plain CSS (CSS-Variablen) | Komponentenlokale `.css`-Dateien, Design-Tokens in `index.css` |
 | Scroll-Navigation | react-scroll | Sanftes Scrollen zu Seitenabschnitten; kein Server oder Router erforderlich |
 | Internationalisierung | i18next 25 + react-i18next 14 | Industriestandard-i18n, React-Hooks-API, JSON-Namespace-Unterstützung |
 | Kontaktformular | Web3Forms (natives `fetch`) | Static-Site-freundliches Formular-Backend — kein eigener Server nötig |

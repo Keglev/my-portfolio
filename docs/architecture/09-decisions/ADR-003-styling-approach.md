@@ -12,7 +12,7 @@
 
 ## Status
 
-Accepted
+Superseded — styled-components removed (PR #94, 2026-12-03); all styling is plain CSS files co-located with their components. `SidebarStyles.js` and `GlobalStyles.js` are replaced by `Sidebar.css` and rules in `index.css`. The original decision body below is preserved for context.
 
 ## Context
 
