@@ -36,7 +36,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>3/3</span>
+                <span class='fraction'>6/6</span>
             </div>
         
             
@@ -50,14 +50,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>1/1</span>
+                <span class='fraction'>2/2</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>3/3</span>
+                <span class='fraction'>5/5</span>
             </div>
         
             
@@ -123,7 +123,21 @@
 <a name='L47'></a><a href='#L47'>47</a>
 <a name='L48'></a><a href='#L48'>48</a>
 <a name='L49'></a><a href='#L49'>49</a>
-<a name='L50'></a><a href='#L50'>50</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -136,13 +150,27 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -177,14 +205,26 @@
  * @module components/Legal/Legal
  * @summary Renders the German legal pages: Impressum and Datenschutzerklarung.
  * @enterprise Both sections reuse the project-card layout for visual
- * consistency with the rest of the site. dangerouslySetInnerHTML is safe
- * here specifically because legal.impressumContent/datenschutzContent are
- * developer-authored strings in the locale JSON files, not user input --
- * the trust boundary is "whoever can edit en.json/de.json", same as any
- * other hardcoded copy in this repo.
+ * consistency with the rest of the site. The legal texts in the locale files
+ * carry &lt;p&gt;, &lt;h4&gt;, &lt;strong&gt; and &lt;br/&gt; markup. Trans maps exactly those tags
+ * to React elements, so no HTML string is ever injected into the DOM; any
+ * other tag in the copy is rendered as plain text instead of markup.
  */
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import './Legal.css';
+&nbsp;
+/**
+ * Sub-heading inside the legal copy. Trans passes the heading text as
+ * children; a bare &lt;h4 /&gt; in the tag map would read as an empty heading.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.children
+ * @returns {JSX.Element}
+ */
+const LegalSubHeading = ({ children }) =&gt; &lt;h4&gt;{children}&lt;/h4&gt;;
+&nbsp;
+// The only tags the legal copy may use; see the file header.
+const LEGAL_MARKUP = { p: &lt;p /&gt;, h4: &lt;LegalSubHeading /&gt;, strong: &lt;strong /&gt;, br: &lt;br /&gt; };
 &nbsp;
 /**
  * @returns {JSX.Element} Fragment containing Impressum and Datenschutz sections.
@@ -198,8 +238,9 @@ const Legal = () =&gt; {
         &lt;div className="project-grid"&gt;
           &lt;div className="project-card visible"&gt;
             &lt;div className="project-content legal-content"&gt;
-              {/* Legal text contains links and line-break tags authored in the locale files */}
-              &lt;div dangerouslySetInnerHTML={{ __html: t('legal.impressumContent') }} /&gt;
+              &lt;div&gt;
+                &lt;Trans i18nKey="legal.impressumContent" components={LEGAL_MARKUP} /&gt;
+              &lt;/div&gt;
             &lt;/div&gt;
           &lt;/div&gt;
         &lt;/div&gt;
@@ -210,8 +251,9 @@ const Legal = () =&gt; {
         &lt;div className="project-grid"&gt;
           &lt;div className="project-card visible"&gt;
             &lt;div className="project-content legal-content"&gt;
-              {/* Legal text contains links and line-break tags authored in the locale files */}
-              &lt;div dangerouslySetInnerHTML={{ __html: t('legal.datenschutzContent') }} /&gt;
+              &lt;div&gt;
+                &lt;Trans i18nKey="legal.datenschutzContent" components={LEGAL_MARKUP} /&gt;
+              &lt;/div&gt;
             &lt;/div&gt;
           &lt;/div&gt;
         &lt;/div&gt;
@@ -228,7 +270,7 @@ export default Legal;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-04T13:47:26.897Z
+                at 2026-12-04T13:52:27.959Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

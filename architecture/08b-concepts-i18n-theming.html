@@ -220,7 +220,7 @@
 </ol>
 <h2 id="special-cases">Special Cases</h2>
 <h3 id="html-content-in-legal-keys">HTML content in legal keys</h3>
-<p>Legal-section content (Impressum/Datenschutz) is authored as raw HTML strings in the locale files and rendered with <code>dangerouslySetInnerHTML</code>. This is safe only because the strings are authored by the developer in the locale files, not derived from user input. Do not use this pattern for any user-provided content.</p>
+<p>Legal-section content (Impressum/Datenschutz) is authored in the locale files with a small set of tags: <code>&lt;p&gt;</code>, <code>&lt;h4&gt;</code>, <code>&lt;strong&gt;</code> and <code>&lt;br/&gt;</code>. <code>Legal</code> renders it with react-i18next&#39;s <code>Trans</code> component, which maps exactly those tags to React elements. No HTML string is injected into the DOM, and any other tag in the copy is displayed as text. A new tag in the legal copy therefore needs an entry in the tag map in <code>Legal.jsx</code>.</p>
 <h3 id="german-project-summaries">German project summaries</h3>
 <p>Project records in <code>src/data/projects.config.js</code> carry both <code>summaryEn</code> and <code>summaryDe</code> fields, hand-curated alongside the rest of the project entry. <code>ProjectSummary</code> selects the field matching the active locale.</p>
 <h2 id="theme-system">Theme System</h2>

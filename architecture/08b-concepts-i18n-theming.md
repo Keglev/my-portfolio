@@ -112,7 +112,7 @@ Follow these steps in order to introduce a third locale.
 
 ### HTML content in legal keys
 
-Legal-section content (Impressum/Datenschutz) is authored as raw HTML strings in the locale files and rendered with `dangerouslySetInnerHTML`. This is safe only because the strings are authored by the developer in the locale files, not derived from user input. Do not use this pattern for any user-provided content.
+Legal-section content (Impressum/Datenschutz) is authored in the locale files with a small set of tags: `<p>`, `<h4>`, `<strong>` and `<br/>`. `Legal` renders it with react-i18next's `Trans` component, which maps exactly those tags to React elements. No HTML string is injected into the DOM, and any other tag in the copy is displayed as text. A new tag in the legal copy therefore needs an entry in the tag map in `Legal.jsx`.
 
 ### German project summaries
 
