@@ -16,7 +16,7 @@ Die folgende Tabelle ordnet jede Architekturebene der gewählten Technologie und
 
 | Ebene | Technologie | Begründung |
 |-------|-------------|-----------|
-| UI-Framework | React 18 | Ausgereiftes Ökosystem; die größte Menge an Dokumentation und Antworten für eine einzelne wartende Person |
+| UI-Framework | React 19 | Ausgereiftes Ökosystem; die größte Menge an Dokumentation und Antworten für eine einzelne wartende Person |
 | Build-Tooling | Vite 8 | Schneller Dev-Server und Build; ersetzt Create React App, das im Februar 2025 eingestellt wurde — siehe [ADR-007](09-decisions/ADR-007-vite-migration.md) |
 | Styling | Plain CSS (CSS-Variablen) | Komponentenlokale `.css`-Dateien, Design-Tokens in `index.css` |
 | Scroll-Navigation | react-scroll | Sanftes Scrollen zu Seitenabschnitten; kein Server oder Router erforderlich |

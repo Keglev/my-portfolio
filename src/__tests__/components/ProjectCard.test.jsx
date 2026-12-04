@@ -13,6 +13,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import ProjectCard from '../../components/Projects/ProjectCard';
+import { generatePlaceholderSVGDataUrl } from '../../components/Projects/projectsUtils';
 import { ThemeProvider } from '../../context/ThemeContext';
 
 vi.mock('react-i18next', () => ({ useTranslation: vi.fn() }));
@@ -237,14 +238,14 @@ describe('ProjectCard', () => {
     });
 
     it('should still render the card when the project has no screenshots configured at all', () => {
-      // A newly added project with no imagery must not break the grid; the
-      // empty src triggers the placeholder path on error.
+      // A newly added project with no imagery must not break the grid; it
+      // renders the placeholder up front instead of an empty src.
       useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
       const project = { ...baseProject, images: undefined };
 
       render(<ProjectCard project={project} index={0} />);
 
-      expect(imageOf()).toBe('');
+      expect(imageOf()).toBe(generatePlaceholderSVGDataUrl('Demo Project'));
       expect(screen.getByText('Demo Project')).toBeInTheDocument();
     });
 
