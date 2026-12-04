@@ -36,6 +36,8 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
   // Active theme (from ThemeContext; defaults to dark without a provider) picks
   // the screenshot set; language picks the variant, falling back to English,
   // then to the dark English image so a missing light asset never breaks a card.
+  // A project with no screenshots at all gets the placeholder directly: React 19
+  // omits an empty src attribute, so an empty string would never fire onError.
   const { theme } = useTheme();
   const lang = getLocale(i18n.language);
   const title = lang === 'de' ? project.displayNameDe : project.displayNameEn;
@@ -44,7 +46,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
     themeSet[lang] ||
     themeSet.en ||
     (project.images && project.images.dark && project.images.dark.en) ||
-    '';
+    generatePlaceholderSVGDataUrl(title);
 
   // Single, deterministic fallback: config image -> inline SVG placeholder.
   const handleError = (e) => {

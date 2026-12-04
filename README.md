@@ -1,6 +1,6 @@
 # my-portfolio
 
-**Bilingual (DE/EN) personal portfolio — React 18, Vite, styled-components, deployed on Vercel**
+**Bilingual (DE/EN) personal portfolio — React 19, Vite, plain CSS, deployed on Vercel**
 
 ![Frontend CI](https://github.com/Keglev/my-portfolio/actions/workflows/frontend-ci.yml/badge.svg)
 ![Deploy](https://github.com/Keglev/my-portfolio/actions/workflows/frontend-deploy.yml/badge.svg)
@@ -67,8 +67,8 @@ The documentation site is the source of truth; this README links into it rather 
 ## Tech Stack
 
 **Application**
-- React 18, Vite 8
-- styled-components for interactive components; CSS custom properties for the token system
+- React 19, Vite 8
+- Plain CSS files co-located with their components; CSS custom properties for the token system
 - i18next and react-i18next (DE/EN), react-scroll for in-page navigation
 - Web3Forms for the contact form — a static-site form backend, so the project needs no server of its own
 
