@@ -13,4 +13,13 @@
 
 /* --- Legal Content --- */
 
-.legal-content { max-width: 780px; line-height: 1.6; color: var(--color-text); }
+.legal-content { max-width: 780px; line-height: 1.6; color: var(--color-card-text-muted); }
+
+/* Sub-headings match the card titles elsewhere on the page */
+.legal-content h4 {
+  color: var(--color-card-accent);
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.35rem;
+}
+
+.legal-content strong { color: var(--color-card-text); }

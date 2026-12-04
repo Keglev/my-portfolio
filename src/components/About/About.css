@@ -75,6 +75,7 @@
 
 .about-block:hover {
   background-color: var(--color-bg-card-hover);
+  box-shadow: 0px 8px 15px var(--shadow-accent);
 }
 
 .about-block h3 {
