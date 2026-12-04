@@ -260,11 +260,11 @@
 </tr>
 <tr>
 <td><code>--color-bg-card</code></td>
-<td><code>#10233f</code></td>
+<td><code>#ffffff</code></td>
 </tr>
 <tr>
 <td><code>--color-bg-card-hover</code></td>
-<td><code>#17335f</code></td>
+<td><code>#eef5fd</code></td>
 </tr>
 <tr>
 <td><code>--color-bg-tag</code></td>
@@ -296,34 +296,35 @@
 </tr>
 <tr>
 <td><code>--color-card-text</code></td>
-<td><code>#e6eefc</code></td>
+<td><code>#10233f</code></td>
 </tr>
 <tr>
 <td><code>--color-card-text-muted</code></td>
-<td><code>#b8c6e2</code></td>
+<td><code>#3b4f73</code></td>
 </tr>
 <tr>
 <td><code>--color-card-accent</code></td>
-<td><code>#7fc0ff</code> (unchanged)</td>
+<td><code>#0b5cad</code></td>
 </tr>
 <tr>
 <td><code>--color-card-border</code></td>
-<td><code>#2a4a7a</code> (unchanged)</td>
+<td><code>#b9cde6</code></td>
 </tr>
 <tr>
 <td><code>--color-card-tag-bg</code></td>
-<td><code>#1b3a63</code></td>
+<td><code>#e8f0fa</code></td>
 </tr>
 <tr>
 <td><code>--shadow-accent</code></td>
-<td><code>rgba(11,102,195,0.25)</code></td>
+<td><code>rgba(11,102,195,0.28)</code></td>
 </tr>
 <tr>
 <td><code>--shadow-accent-hover</code></td>
-<td><code>rgba(11,102,195,0.35)</code></td>
+<td><code>rgba(11,102,195,0.4)</code></td>
 </tr>
 </tbody></table>
-<p>Card-scoped colors (<code>--color-card-text</code>, <code>--color-card-text-muted</code>, <code>--color-card-accent</code>, <code>--color-card-border</code>, <code>--color-card-tag-bg</code>) intentionally invert in light mode — cards stay dark on a light page — so component code rendering <em>inside</em> a card must reference the <code>--color-card-*</code> tokens, never the page-level <code>--color-text</code>/<code>--color-bg</code> tokens, or it will produce dark-on-dark text the moment light mode is active.</p>
+<p>Cards have their own surface color in each theme: blue cards on the dark page, white cards on the light page. Component code rendering <em>inside</em> a card (card titles, body text, chips, tags, the legal copy, form fields) must therefore reference the card-scoped tokens (<code>--color-card-text</code>, <code>--color-card-text-muted</code>, <code>--color-card-accent</code>, <code>--color-card-border</code>, <code>--color-card-tag-bg</code>), never the page-level <code>--color-text</code>/<code>--color-bg</code> tokens. In the light theme every card text color meets WCAG AA on the white card: body text 15.7:1, secondary text 8.2:1, titles 6.7:1.</p>
+<p>Every card type (projects, technologies, about, legal) uses the same hover: <code>--color-bg-card-hover</code> as background and a <code>0 8px 15px var(--shadow-accent)</code> glow, with <code>--transition-card</code>. On hover, technology chips turn <code>--color-card-accent</code> with <code>--color-bg-card</code> text, and project tags turn <code>--color-accent</code> with <code>--color-bg</code> text.</p>
 <h2 id="style-layers">Style Layers</h2>
 <p>Three files provide the foundation on which all component styles build.</p>
 <table>
@@ -365,7 +366,7 @@
 <tr>
 <td><code>--color-bg-card</code></td>
 <td><code>#17335f</code></td>
-<td>Project and legal card backgrounds</td>
+<td>Card backgrounds (projects, technologies, about, legal, form fields)</td>
 </tr>
 <tr>
 <td><code>--color-bg-card-hover</code></td>
@@ -410,7 +411,7 @@
 <tr>
 <td><code>--color-card-text</code></td>
 <td><code>#e2e9fb</code></td>
-<td>Text inside cards — cards invert relative to the page, so this is intentionally not the same as <code>--color-text</code></td>
+<td>Text inside cards — cards have their own surface color, so this is intentionally not the same as <code>--color-text</code></td>
 </tr>
 <tr>
 <td><code>--color-card-text-muted</code></td>

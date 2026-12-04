@@ -142,8 +142,8 @@ A `useEffect` keyed on `theme` mirrors the value onto `<html data-theme="...">` 
 | Token | Light value |
 |-------|-------------|
 | `--color-bg` | `#dce7f5` |
-| `--color-bg-card` | `#10233f` |
-| `--color-bg-card-hover` | `#17335f` |
+| `--color-bg-card` | `#ffffff` |
+| `--color-bg-card-hover` | `#eef5fd` |
 | `--color-bg-tag` | `#e4edf7` |
 | `--color-bg-subtle` | `#eef4fb` |
 | `--color-accent` | `#0b66c3` |
@@ -151,15 +151,17 @@ A `useEffect` keyed on `theme` mirrors the value onto `<html data-theme="...">` 
 | `--color-text` | `#0f2440` |
 | `--color-text-muted` | `#51648a` |
 | `--color-border` | `#d6e2f0` |
-| `--color-card-text` | `#e6eefc` |
-| `--color-card-text-muted` | `#b8c6e2` |
-| `--color-card-accent` | `#7fc0ff` (unchanged) |
-| `--color-card-border` | `#2a4a7a` (unchanged) |
-| `--color-card-tag-bg` | `#1b3a63` |
-| `--shadow-accent` | `rgba(11,102,195,0.25)` |
-| `--shadow-accent-hover` | `rgba(11,102,195,0.35)` |
+| `--color-card-text` | `#10233f` |
+| `--color-card-text-muted` | `#3b4f73` |
+| `--color-card-accent` | `#0b5cad` |
+| `--color-card-border` | `#b9cde6` |
+| `--color-card-tag-bg` | `#e8f0fa` |
+| `--shadow-accent` | `rgba(11,102,195,0.28)` |
+| `--shadow-accent-hover` | `rgba(11,102,195,0.4)` |
 
-Card-scoped colors (`--color-card-text`, `--color-card-text-muted`, `--color-card-accent`, `--color-card-border`, `--color-card-tag-bg`) intentionally invert in light mode — cards stay dark on a light page — so component code rendering *inside* a card must reference the `--color-card-*` tokens, never the page-level `--color-text`/`--color-bg` tokens, or it will produce dark-on-dark text the moment light mode is active.
+Cards have their own surface color in each theme: blue cards on the dark page, white cards on the light page. Component code rendering *inside* a card (card titles, body text, chips, tags, the legal copy, form fields) must therefore reference the card-scoped tokens (`--color-card-text`, `--color-card-text-muted`, `--color-card-accent`, `--color-card-border`, `--color-card-tag-bg`), never the page-level `--color-text`/`--color-bg` tokens. In the light theme every card text color meets WCAG AA on the white card: body text 15.7:1, secondary text 8.2:1, titles 6.7:1.
+
+Every card type (projects, technologies, about, legal) uses the same hover: `--color-bg-card-hover` as background and a `0 8px 15px var(--shadow-accent)` glow, with `--transition-card`. On hover, technology chips turn `--color-card-accent` with `--color-bg-card` text, and project tags turn `--color-accent` with `--color-bg` text.
 
 ## Style Layers
 
@@ -180,7 +182,7 @@ All colour, spacing, shadow, and transition values are defined in `src/index.css
 | Token | Value | Usage |
 |-------|-------|-------|
 | `--color-bg` | `#0a192f` | Page and section backgrounds |
-| `--color-bg-card` | `#17335f` | Project and legal card backgrounds |
+| `--color-bg-card` | `#17335f` | Card backgrounds (projects, technologies, about, legal, form fields) |
 | `--color-bg-card-hover` | `#234a80` | Card hover state |
 | `--color-bg-tag` | `#2b3a59` | Technology tag pill backgrounds |
 | `--color-bg-subtle` | `#0f2238` | Image placeholder background |
@@ -189,7 +191,7 @@ All colour, spacing, shadow, and transition values are defined in `src/index.css
 | `--color-text` | `#ccd6f6` | Primary body text |
 | `--color-text-muted` | `#8892b0` | Secondary text (job title, captions) |
 | `--color-border` | `#1d3557` | Hairline borders |
-| `--color-card-text` | `#e2e9fb` | Text inside cards — cards invert relative to the page, so this is intentionally not the same as `--color-text` |
+| `--color-card-text` | `#e2e9fb` | Text inside cards — cards have their own surface color, so this is intentionally not the same as `--color-text` |
 | `--color-card-text-muted` | `#a7b3d6` | Secondary text inside cards |
 | `--color-card-accent` | `#7fc0ff` | Accent color inside cards |
 | `--color-card-border` | `#2a4a7a` | Card borders |
