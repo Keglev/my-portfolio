@@ -3,14 +3,14 @@
  * @module scripts/docs/lib/markedConfig
  * @summary Bootstraps the marked markdown parser and configures heading-id
  * injection, exporting a ready-to-use parse function.
- * @enterprise Resolves marked's parse function across its v4-v14 API shapes
- * (named export vs. module-level function vs. .parse), since the exact
- * export shape has changed between major versions and this repo pins a
- * range, not one exact version. Exits the process on load if marked isn't
- * installed or no parse function can be resolved, matching build_docs.js's
- * prior fail-fast behavior -- this module is only ever required by that
- * script's rendering pipeline, never imported where a softer failure mode
- * would be appropriate.
+ * @enterprise Targets marked 18, which ships as ES modules only. This file
+ * stays CommonJS because Node 22.12+ can require() an ES module directly, so
+ * the docs build needs no loader or dynamic import. A private Marked instance
+ * is used instead of the global `marked` object, so the heading renderer
+ * cannot leak into any other code that loads marked. Exits the process on
+ * load if marked isn't installed, matching build_docs.js's fail-fast
+ * behavior -- this module is only ever required by that script's rendering
+ * pipeline, never imported where a softer failure mode would be appropriate.
  */
 let markedModule;
 try {
@@ -22,21 +22,6 @@ try {
   );
   process.exit(1);
 }
-
-// Support marked v4-v14 (named export or module-level function)
-const markedFn =
-  typeof markedModule.marked === 'function'  ? markedModule.marked :
-  typeof markedModule        === 'function'  ? markedModule        :
-  typeof markedModule.parse  === 'function'  ? markedModule.parse  : null;
-
-if (!markedFn) {
-  console.error('[build_docs] Could not resolve a parse function from marked.');
-  process.exit(1);
-}
-
-const RendererCtor =
-  markedModule.Renderer ||
-  (markedModule.marked && markedModule.marked.Renderer);
 
 function slugify(text) {
   return text
@@ -57,36 +42,37 @@ function slugify(text) {
 }
 
 /**
- * Renders a heading with a slugified id.
+ * Renders a heading element with a slugified id.
  *
- * marked has changed this renderer's signature across major versions. Through
- * v9 -- the range this project pins -- it is called as heading(text, depth);
- * from v12 it passes a single token object instead. Verified empirically
- * against marked 9.1.6, which uses the two-argument form.
- *
- * Both shapes are handled deliberately. Without the token branch, a future
- * marked bump would stringify the token object into every heading id and
- * anchor, breaking in-page navigation site-wide. Both are unit tested
- * directly, so neither is dead code sitting on an untested path.
- *
- * @param {string|{text: string, depth: number}} tokenOrText
- * @param {number} [maybeDepth] - Heading level, when called in the v9 form
+ * @param {string} html - Heading content, already rendered to escaped inline HTML
+ * @param {number} depth - Heading level (1-6)
  * @returns {string}
  */
-function renderHeading(tokenOrText, maybeDepth) {
-  const isToken = tokenOrText !== null && typeof tokenOrText === 'object';
-  const text  = isToken ? tokenOrText.text  : tokenOrText;
-  const depth = isToken ? tokenOrText.depth : maybeDepth;
-  const id    = slugify(String(text).replace(/<[^>]+>/g, ''));
-  return `<h${depth} id="${id}">${text}</h${depth}>\n`;
+function renderHeading(html, depth) {
+  const id = slugify(html);
+  return `<h${depth} id="${id}">${html}</h${depth}>\n`;
 }
 
-if (RendererCtor) {
-  const renderer = new RendererCtor();
-  renderer.heading = renderHeading;
+const markedInstance = new markedModule.Marked({
+  renderer: {
+    // Since marked 14 a renderer receives the token object, whose `text` is
+    // the raw markdown. It must be rendered through the inline parser first:
+    // using token.text directly would publish "&" and quotes unescaped and
+    // show inline markdown such as `code` as literal backticks.
+    heading(token) {
+      return renderHeading(this.parser.parseInline(token.tokens), token.depth);
+    },
+  },
+});
 
-  const setOptions = markedFn.setOptions || (markedModule.marked && markedModule.marked.setOptions);
-  if (setOptions) setOptions.call(markedFn, { renderer });
+/**
+ * Parses markdown to HTML with heading ids injected.
+ *
+ * @param {string} src - Markdown source
+ * @returns {string}
+ */
+function markedFn(src) {
+  return markedInstance.parse(src);
 }
 
 module.exports = { markedFn, renderHeading, slugify };
