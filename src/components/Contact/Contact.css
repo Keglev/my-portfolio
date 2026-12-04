@@ -88,6 +88,12 @@
   color: var(--color-card-text-muted);
 }
 
+/* The page border is invisible against the white light-theme card surface */
+[data-theme='light'] .contact-field input,
+[data-theme='light'] .contact-field textarea {
+  border-color: var(--color-card-border);
+}
+
 .contact-field input:focus,
 .contact-field textarea:focus {
   outline: none;
