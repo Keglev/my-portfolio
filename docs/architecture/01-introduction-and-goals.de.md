@@ -20,7 +20,7 @@ Die folgende Tabelle ordnet jede Architekturebene der gewählten Technologie und
 | Build-Tooling | Vite 8 | Schneller Dev-Server und Build; ersetzt Create React App, das im Februar 2025 eingestellt wurde — siehe [ADR-007](09-decisions/ADR-007-vite-migration.md) |
 | Styling | Plain CSS (CSS-Variablen) | Komponentenlokale `.css`-Dateien, Design-Tokens in `index.css` |
 | Scroll-Navigation | react-scroll | Sanftes Scrollen zu Seitenabschnitten; kein Server oder Router erforderlich |
-| Internationalisierung | i18next 25 + react-i18next 14 | Industriestandard-i18n, React-Hooks-API, JSON-Namespace-Unterstützung |
+| Internationalisierung | i18next 27 + react-i18next 18 | Industriestandard-i18n, React-Hooks-API, JSON-Namespace-Unterstützung |
 | Kontaktformular | Web3Forms (natives `fetch`) | Static-Site-freundliches Formular-Backend — kein eigener Server nötig |
 | Icons | react-icons 5 | Social-/Kontakt-Icon-Set (GitHub, LinkedIn, Xing, E-Mail) |
 | Analytics | Vercel Speed Insights | Zero-Config Core Web Vitals-Monitoring; ohne Cookies |
