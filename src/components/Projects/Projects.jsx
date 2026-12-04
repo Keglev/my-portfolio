@@ -33,7 +33,7 @@ const Projects = () => {
       <div className="project-grid project-grid--two-plus-one">
         {projects.map((project, idx) => (
           <ProjectCard
-            key={project.slug || idx}
+            key={project.slug}
             project={project}
             index={idx}
             loadedImages={loadedImages}
