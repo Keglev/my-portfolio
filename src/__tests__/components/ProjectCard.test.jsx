@@ -10,7 +10,6 @@
  * Out of scope: ProjectSummary's own rendering (covered by its own test
  * file); this only verifies ProjectCard passes it the right props.
  */
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import ProjectCard from '../../components/Projects/ProjectCard';
 import { ThemeProvider } from '../../context/ThemeContext';

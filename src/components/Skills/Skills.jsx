@@ -7,7 +7,6 @@
  * data/skills.config; group headings and descriptions are localized via
  * i18n keys, technology labels are shown as-is (not translated).
  */
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import skillGroups from '../../data/skills.config';
 import './Skills.css';

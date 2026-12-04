@@ -9,7 +9,6 @@
  * the trust boundary is "whoever can edit en.json/de.json", same as any
  * other hardcoded copy in this repo.
  */
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import './Legal.css';
 

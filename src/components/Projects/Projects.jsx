@@ -14,7 +14,7 @@
  * three cards lay out as two columns with the last card centered below them;
  * the base `.project-grid` class (shared with Legal) is left unmodified.
  */
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ProjectCard from './ProjectCard';
 import projects from '../../data/projects.config';

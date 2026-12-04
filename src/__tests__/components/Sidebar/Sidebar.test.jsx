@@ -9,7 +9,6 @@
  * Out of scope: SidebarMenu's own rendering (navigation, active-section
  * highlight, language, theme, CV), stubbed here; see SidebarMenu.test.jsx.
  */
-import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import Sidebar from '../../../components/Sidebar/Sidebar';
 

@@ -7,7 +7,6 @@
  * replaced with the bilingual fallback UI (reload button + logged
  * console.error, no error detail exposed to the visitor).
  */
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import ErrorBoundary from '../../components/ErrorBoundary/ErrorBoundary';
 

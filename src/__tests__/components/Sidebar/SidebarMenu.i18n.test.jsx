@@ -17,7 +17,6 @@
  * of bug, so this one case is kept as a real integration test rather than
  * converted to match the sibling mock pattern.
  */
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import SidebarMenu from '../../../components/Sidebar/SidebarMenu';

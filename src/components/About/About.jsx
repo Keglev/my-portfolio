@@ -9,7 +9,6 @@
  * missing file fails the build instead of the page. Renders CareerStrip as
  * its final section.
  */
-import React from 'react';
 import './About.css';
 import profilePic from '../../assets/profile-pic.jpg';
 import { useTranslation } from 'react-i18next';

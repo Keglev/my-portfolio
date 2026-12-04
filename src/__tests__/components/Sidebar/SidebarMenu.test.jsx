@@ -11,7 +11,6 @@
  * separately in SidebarMenu.i18n.test.js, which uses the real i18n
  * instance instead of this file's mock. See that file's header for why.
  */
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import SidebarMenu from '../../../components/Sidebar/SidebarMenu';
 import { ThemeProvider } from '../../../context/ThemeContext';
