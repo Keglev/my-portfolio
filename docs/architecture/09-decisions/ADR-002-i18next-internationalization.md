@@ -8,6 +8,7 @@
 - [Context](#context)
 - [Decision](#decision)
 - [Consequences](#consequences)
+- [Amendment (2026-12-04)](#amendment-2026-12-04)
 - [References](#references)
 
 ## Status
@@ -71,6 +72,16 @@ displaying the English original.
   copy in `src/data/projects.config.js`
 - The `fallbackLng: 'en'` setting means a missing German key silently
   displays English rather than an error; locale files must be kept in sync
+
+## Amendment (2026-12-04)
+
+The project moved from i18next 25 with react-i18next 14 to i18next 27 with
+react-i18next 18. The decision to use i18next is unchanged; only the major
+versions moved. The `showSupportNotice: false` setting was removed from the
+configuration, because i18next 26 removed both the console notice and the
+option. The new i18next 27 defaults do not change behaviour here: the
+configuration already sets `fallbackLng`, and neither locale file contains
+an empty translation.
 
 ## References
 
