@@ -179,8 +179,8 @@ the build.</p>
 </thead>
 <tbody><tr>
 <td><code>scripts/docs/lib/markedConfig.js</code></td>
-<td>80 / 45 / 90 / 80</td>
-<td>Two load-time <code>process.exit</code> fail-fast paths and the library-version resolution ternaries. All run at import, before any export exists, through a CommonJS <code>require</code> that <code>vi.mock</code> cannot intercept.</td>
+<td>84 / 100 / 100 / 84</td>
+<td>The load-time <code>process.exit</code> fail-fast path for a missing <code>marked</code> install. It runs at import, before any export exists, through a CommonJS <code>require</code> that <code>vi.mock</code> cannot intercept.</td>
 </tr>
 <tr>
 <td><code>scripts/docs/build_docs.js</code></td>
