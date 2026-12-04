@@ -20,12 +20,14 @@ import { render } from '@testing-library/react';
 vi.mock('../i18n', () => ({ __esModule: true, default: {} }));
 
 // Provide a simple translation function for all components that use useTranslation
-// Include i18n object so SidebarMenu's i18n.language check doesn't throw
+// Include i18n object so SidebarMenu's i18n.language check doesn't throw.
+// Trans (used by Legal) renders its key, like t() does.
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key) => key,
     i18n: { language: 'de', changeLanguage: vi.fn() },
   }),
+  Trans: ({ i18nKey }) => i18nKey,
   initReactI18next: { type: '3rdParty', init: vi.fn() },
 }));
 

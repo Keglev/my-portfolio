@@ -17,12 +17,12 @@
  *   placeholder on load error.
  *
  * @typedef {Object} ProjectConfig
- * @property {string} slug            Stable id / key (kebab-case).
+ * @property {string} slug            Required, unique stable id (kebab-case); the React key of the card.
  * @property {string} displayNameEn   Product name shown as the card title in English.
  * @property {string} displayNameDe   Product name shown as the card title in German.
  * @property {string} summaryEn       Plain-text English summary.
  * @property {string} summaryDe       Plain-text German summary.
- * @property {string[]} tech          Clean technology labels (already normalized).
+ * @property {string[]} tech          Clean technology labels (already normalized), unique per project.
  * @property {Object} images          Preview images by theme then language, e.g. images.dark.en.
  * @property {string} repoUrl         Primary GitHub repository URL.
  * @property {string|null} repoUrlSecondary  Optional second repo (e.g. separate frontend).
@@ -30,7 +30,7 @@
  * @property {string|null} docsUrl    Documentation hub URL, or null if none.
  * @property {boolean} featured       Featured projects render first / larger.
  * @property {string|null} apiUrl     Direct link to the published API reference, or null.
- * @property {Array<{titleEn: string, titleDe: string, url: string}>} docLinks  Secondary documentation links shown in a compact row.
+ * @property {Array<{titleEn: string, titleDe: string, url: string}>} docLinks  Secondary documentation links shown in a compact row; url is unique per project.
  */
 
 /** @type {ProjectConfig[]} */

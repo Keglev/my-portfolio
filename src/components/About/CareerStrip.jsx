@@ -20,18 +20,21 @@ const CareerStrip = () => {
   const career = asList(t('aboutSection.career', { returnObjects: true }));
   const education = asList(t('aboutSection.educationItems', { returnObjects: true }));
 
+  // Each line is unique within its list, so the text itself is a stable key;
+  // an index key would re-use list items wrongly if the copy is reordered.
+
   return (
     <div className="career-strip" id="Career">
       <div className="about-block career-card">
         <h3>{t('aboutSection.careerHeading')}</h3>
         <ul>
-          {career.map((line, idx) => <li key={idx}>{line}</li>)}
+          {career.map((line) => <li key={line}>{line}</li>)}
         </ul>
       </div>
       <div className="about-block career-card">
         <h3>{t('aboutSection.educationHeading')}</h3>
         <ul>
-          {education.map((line, idx) => <li key={idx}>{line}</li>)}
+          {education.map((line) => <li key={line}>{line}</li>)}
         </ul>
       </div>
     </div>

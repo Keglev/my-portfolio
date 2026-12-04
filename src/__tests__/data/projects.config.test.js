@@ -2,13 +2,15 @@
  * @file projects.config.test.js
  * @module src/__tests__/data/projects.config
  * @testing data/projects.config.js
- * @description Asset contract for the project screenshots: every image path
- * in the config points to a WebP file that exists in public/.
+ * @description Contract for the project config: every image path points to
+ * a WebP file that exists in public/, and every value used as a React key
+ * (slug, tech label, doc link url) is unique where the components need it.
  *
  * ProjectCard swaps a failed image for an SVG placeholder, so a renamed or
  * deleted screenshot never shows an error in the browser -- the live card
  * just quietly loses its preview. This test turns that silent failure into
- * a CI failure.
+ * a CI failure. Duplicate React keys fail just as quietly: React only logs a
+ * console warning and may re-use the wrong element on re-render.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,4 +42,23 @@ describe('projects.config', () => {
       expect(fs.existsSync(path.join(PUBLIC_DIR, imagePath))).toBe(true);
     });
   });
+
+  it('should give every project a unique slug', () => {
+    // Projects.jsx keys each card by slug
+    const slugs = projects.map((project) => project.slug);
+
+    slugs.forEach((slug) => expect(slug).toMatch(/^[a-z0-9-]+$/));
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it.each(projects.map((project) => [project.slug, project]))(
+    'should list each tech label and doc link url only once in %s',
+    (_slug, project) => {
+      // ProjectCard keys tech tags by label and doc links by url
+      const urls = project.docLinks.map((link) => link.url);
+
+      expect(new Set(project.tech).size).toBe(project.tech.length);
+      expect(new Set(urls).size).toBe(urls.length);
+    },
+  );
 });

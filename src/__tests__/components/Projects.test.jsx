@@ -16,14 +16,11 @@ import { render, screen } from '@testing-library/react';
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k) => k }) }));
 
 // Deterministic, minimal config so the test does not depend on real copy.
-// The third entry deliberately has no slug: slug is optional in the config
-// shape, and the grid falls back to the array index for React's key so a
-// project added without one still renders instead of collapsing the list.
 vi.mock('../../data/projects.config', () => ({
   default: [
     { slug: 'proj-a', displayNameEn: 'Proj A' },
     { slug: 'proj-b', displayNameEn: 'Proj B' },
-    { displayNameEn: 'Proj C (no slug yet)' },
+    { slug: 'proj-c', displayNameEn: 'Proj C' },
   ],
 }));
 
@@ -52,16 +49,6 @@ describe('Projects', () => {
 
     expect(screen.getByRole('heading', { name: 'projects' })).toBeInTheDocument();
     expect(container.innerHTML).not.toContain('id="Projects"');
-  });
-
-  it('should still render a project that has no slug yet', () => {
-    // slug is optional in the config shape and doubles as React's key. A
-    // missing one must fall back to the array index, not drop the card.
-    render(<Projects />);
-    const cards = screen.getAllByTestId('project-card');
-
-    expect(cards[2].getAttribute('data-index')).toBe('2');
-    expect(cards[2].getAttribute('data-slug')).toBeNull();
   });
 
   it('should render the portfolio-meta strip with links to source, docs, and coverage when Projects mounts', () => {

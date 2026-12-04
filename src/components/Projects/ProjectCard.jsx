@@ -75,8 +75,8 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
         <h3>{title}</h3>
         <ProjectSummary project={project} lang={lang} />
         <div className="technologies">
-          {project.tech.map((word, idx) => (
-            <span className="tech-box" key={idx}>{word}</span>
+          {project.tech.map((word) => (
+            <span className="tech-box" key={word}>{word}</span>
           ))}
         </div>
         <div className="project-links">
@@ -108,8 +108,8 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
             visually quieter than the primary links above */}
         {Array.isArray(project.docLinks) && project.docLinks.length > 0 && (
           <ul className="doc-links-row">
-            {project.docLinks.map((link, idx) => (
-              <li key={idx}>
+            {project.docLinks.map((link) => (
+              <li key={link.url}>
                 <a href={link.url} target="_blank" rel="noopener noreferrer">
                   {lang === 'de' ? link.titleDe : link.titleEn}
                 </a>
