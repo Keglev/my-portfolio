@@ -87,6 +87,7 @@
   <li><a href="#consequences">Consequences</a></li>
   <li class="toc-h3"><a href="#npm-audit-before-and-after">npm audit, before and after</a></li>
   <li class="toc-h3"><a href="#other-consequences">Other consequences</a></li>
+  <li><a href="#amendment-2026-12-04">Amendment (2026-12-04)</a></li>
   <li><a href="#references">References</a></li>
 </ul>
     </aside>
@@ -102,6 +103,7 @@
 <li><a href="#context">Context</a></li>
 <li><a href="#decision">Decision</a></li>
 <li><a href="#consequences">Consequences</a></li>
+<li><a href="#amendment-2026-12-04">Amendment (2026-12-04)</a></li>
 <li><a href="#references">References</a></li>
 </ul>
 <h2 id="status">Status</h2>
@@ -303,6 +305,11 @@ or <code>react-scripts</code> remain across 20 files under <code>docs/</code> an
 They are now factually wrong and are corrected in a dedicated follow-up
 branch, not here.</li>
 </ul>
+<h2 id="amendment-2026-12-04">Amendment (2026-12-04)</h2>
+<p>Linting moved from ESLint 9 to ESLint 10. <code>eslint-plugin-react</code> and
+<code>eslint-plugin-jsx-a11y</code> were replaced because neither supports ESLint 10;
+see <a href="ADR-012-eslint-10-plugin-replacement.html">ADR-012</a>. The flat config
+introduced by this ADR is unchanged.</p>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://react.dev/blog/2025/02/14/sunsetting-create-react-app">React: Sunsetting Create React App</a> — the February 2025 deprecation announcement</li>

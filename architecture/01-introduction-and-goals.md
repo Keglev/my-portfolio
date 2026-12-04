@@ -25,7 +25,7 @@ The table below maps each architectural layer to the chosen technology and the r
 | Icons | react-icons 5 | Social/contact icon set (GitHub, LinkedIn, Xing, email) |
 | Analytics | Vercel Speed Insights | Zero-config Core Web Vitals tracking; no cookies |
 | Testing | Vitest + React Testing Library | One runner shared with the build toolchain; tests transform exactly as the app does |
-| Linting | ESLint 9 (flat config) | Catches issues before CI runs; rule set is explicit rather than inherited from a preset |
+| Linting | ESLint 10 (flat config) | Catches issues before CI runs; rule set is explicit rather than inherited from a preset |
 | CI/CD | GitHub Actions (4 workflows) | Free for public repos, native GitHub integration |
 | App hosting | Vercel | Automatic HTTPS, edge CDN, prebuilt artifact deployment |
 | Docs hosting | GitHub Pages (gh-pages branch) | Free static hosting co-located with the repository |
