@@ -8,7 +8,7 @@
  * edit. Import direction: ThemeContext.jsx and the consumers depend on this
  * module, never the other way round.
  */
-import { createContext, useContext } from 'react';
+import { createContext, use } from 'react';
 
 /**
  * Default value doubles as the no-provider fallback: dark theme and a no-op
@@ -21,4 +21,4 @@ export const ThemeContext = createContext({ theme: 'dark', toggleTheme: () => {}
  *
  * @returns {{theme: string, toggleTheme: Function}}
  */
-export const useTheme = () => useContext(ThemeContext);
+export const useTheme = () => use(ThemeContext);
