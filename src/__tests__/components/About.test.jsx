@@ -10,7 +10,6 @@
  * missing/malformed translation resource (not exercised here; this mock
  * always returns well-formed arrays).
  */
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import About from '../../components/About/About';
 

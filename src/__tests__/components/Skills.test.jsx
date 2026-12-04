@@ -6,7 +6,6 @@
  * per curated group with its localized heading key, and every technology
  * chip within each group renders.
  */
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (k) => k }) }));

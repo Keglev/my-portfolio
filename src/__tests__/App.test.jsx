@@ -14,7 +14,6 @@
  */
 /* eslint-disable testing-library/no-node-access */
 import App from '../App';
-import React from 'react';
 import { render } from '@testing-library/react';
 
 // Prevent i18n side-effect initialization from interfering

@@ -10,7 +10,6 @@
  * Out of scope: ProjectCard's own rendering (see ProjectCard.test.js).
  * Data comes from the static config module, so there is no fetch to mock.
  */
-import React from 'react';
 import Projects from '../../components/Projects/Projects';
 import { render, screen } from '@testing-library/react';
 

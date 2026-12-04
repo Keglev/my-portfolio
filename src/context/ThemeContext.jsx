@@ -12,7 +12,7 @@
  * The context object and useTheme() live in useTheme.js, so this module
  * exports the provider component only (a Fast Refresh requirement).
  */
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ThemeContext } from './useTheme';
 
 const STORAGE_KEY = 'portfolio-theme';

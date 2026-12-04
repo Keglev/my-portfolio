@@ -8,7 +8,6 @@
  * the CV link's file comes from data/cvAssets.config, the same single
  * source of truth SidebarMenu uses.
  */
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { getCvFile } from '../../data/cvAssets.config';
 import './Hero.css';

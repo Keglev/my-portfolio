@@ -6,7 +6,6 @@
  * the language-specific CV link (via data/cvAssets.config), and the
  * primary CTA's scroll-to-Projects behavior.
  */
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import Hero from '../../components/Hero/Hero';
 

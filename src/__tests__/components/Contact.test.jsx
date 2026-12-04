@@ -11,7 +11,6 @@
  * Out of scope: Web3Forms' own API behavior. fetch is mocked; no network
  * call is ever made.
  */
-import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import Contact from '../../components/Contact/Contact';
 

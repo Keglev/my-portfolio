@@ -6,7 +6,6 @@
  * The wrapper id "Career" is the scroll target of the Hero "Experience"
  * CTA. Rendered as About's final section, not standalone.
  */
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 /**

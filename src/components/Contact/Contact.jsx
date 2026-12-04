@@ -11,7 +11,7 @@
  * social links (GitHub/LinkedIn/Xing/email) are a direct-contact fallback
  * for visitors who skip the form entirely.
  */
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import { SiXing } from 'react-icons/si';

@@ -8,7 +8,6 @@
  * to React elements, so no HTML string is ever injected into the DOM; any
  * other tag in the copy is rendered as plain text instead of markup.
  */
-import React from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import './Legal.css';
 

@@ -8,7 +8,6 @@
  * on #scroll-container (see SidebarMenu), because the window itself never
  * scrolls in this layout.
  */
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import './Sidebar.css';
 import SidebarMenu from './SidebarMenu';
