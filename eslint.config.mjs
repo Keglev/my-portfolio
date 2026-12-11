@@ -46,14 +46,6 @@ export default [
       'jsx-a11y-x': jsxA11y,
     },
     rules: {
-      // ESLint 9 changed the no-unused-vars default for caught errors from
-      // 'none' to 'all', which newly flags this codebase's deliberate
-      // `catch (e) { /* ignore */ }` guards. Pinned back to the ESLint 8
-      // behaviour so this migration does not smuggle in a source-code change
-      // disguised as a tooling change. Converting those guards to optional
-      // catch binding (`catch {`) is a clean follow-up, not build work.
-      'no-unused-vars': ['error', { caughtErrors: 'none' }],
-
       ...reactHooks.configs.recommended.rules,
       'react-hooks/exhaustive-deps': 'warn',
 

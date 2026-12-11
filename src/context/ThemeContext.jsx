@@ -21,7 +21,7 @@ const getInitialTheme = () => {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') return stored;
-  } catch (e) { /* storage unavailable (SSR/tests/private mode) -- fall through */ }
+  } catch { /* storage unavailable (SSR/tests/private mode) -- fall through */ }
   return 'dark';
 };
 
@@ -38,7 +38,7 @@ export const ThemeProvider = ({ children }) => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    try { window.localStorage.setItem(STORAGE_KEY, theme); } catch (e) { /* ignore */ }
+    try { window.localStorage.setItem(STORAGE_KEY, theme); } catch { /* not persisted; the theme still applies */ }
   }, [theme]);
 
   const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));

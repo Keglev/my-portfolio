@@ -59,7 +59,7 @@ const Contact = () => {
       } else {
         setStatus('error');
       }
-    } catch (err) {
+    } catch {
       setStatus('error');
     }
   };
