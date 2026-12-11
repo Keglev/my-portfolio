@@ -9,7 +9,8 @@
  *
  * Out of scope: the real renderer (dist-ssr is a build output); run() is
  * driven with a temporary folder and a stand-in renderer; loadBuiltRenderer
- * with a fixture module.
+ * with a fixture module. The command-line start is driven by setting
+ * process.argv and re-importing the script in an empty working directory.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -89,5 +90,47 @@ describe('run', () => {
     expect(exit).toHaveBeenCalledWith(1);
     expect(error).toHaveBeenCalledWith(expect.stringContaining('no markup'));
     expect(fs.readFileSync(path.join(dir, 'index.html'), 'utf8')).toBe(TEMPLATE);
+  });
+});
+
+describe('command-line start', () => {
+  const scriptPath = path.resolve('scripts/prerender.js');
+  let dir;
+  let argv;
+
+  beforeEach(() => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'prerender-cli-'));
+    argv = process.argv;
+  });
+
+  afterEach(() => {
+    process.argv = argv;
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('should render dist/ of the working directory and exit 1 when no build is there', async () => {
+    // The empty folder proves the script looks in the working directory: the
+    // repository's own dist-ssr/ may exist and would let the render succeed.
+    process.argv = [argv[0], scriptPath];
+    vi.spyOn(process, 'cwd').mockReturnValue(dir);
+    const exit = vi.spyOn(process, 'exit').mockImplementation(() => {});
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.resetModules();
+
+    await import('../../../scripts/prerender.js');
+    await vi.waitFor(() => expect(exit).toHaveBeenCalledWith(1));
+
+    expect(error).toHaveBeenCalledWith(expect.stringContaining(path.join(dir, 'dist-ssr', 'entry-server.mjs')));
+    vi.restoreAllMocks();
+  });
+
+  it('should not start when it is imported by another module', async () => {
+    const exit = vi.spyOn(process, 'exit').mockImplementation(() => {});
+    vi.resetModules();
+
+    await import('../../../scripts/prerender.js');
+
+    expect(exit).not.toHaveBeenCalled();
+    vi.restoreAllMocks();
   });
 });
