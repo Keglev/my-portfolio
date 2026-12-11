@@ -2,7 +2,7 @@
  * @file SidebarMenu.jsx
  * @module components/Sidebar/SidebarMenu
  * @summary Sidebar navigation links, language switcher, and CV download button.
- * @enterprise NAV_ITEMS ids must match the section wrapper ids in App.js
+ * @enterprise NAV_ITEMS ids must match the section wrapper ids in App.jsx
  * exactly (react-scroll's `to` prop targets them by id). CV file selection
  * delegates to data/cvAssets.config, the single source of truth shared
  * with Hero's own CV link. The DE|EN language labels are deliberately

@@ -3,7 +3,7 @@
  * @module components/ErrorBoundary/ErrorBoundary
  * @summary Catches unhandled React rendering errors and displays a
  * bilingual (DE + EN) fallback UI instead of a blank page.
- * @enterprise Wraps App (see src/index.js) as the outermost boundary, so
+ * @enterprise Wraps App (see src/index.jsx) as the outermost boundary, so
  * it must render even if App itself -- including i18n init -- fails to
  * load. All fallback text is hardcoded in both German and English rather
  * than routed through t(): if the crash is i18n-related, a translation
