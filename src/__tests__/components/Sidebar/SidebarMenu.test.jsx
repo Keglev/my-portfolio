@@ -44,7 +44,7 @@ describe('SidebarMenu', () => {
     );
   });
 
-  it('should render one nav link per page section pointing at its section id', () => {
+  it('should render one nav link per page section, pointing at its section id, when the menu renders', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en', changeLanguage: vi.fn() } });
 
     render(<SidebarMenu />);
@@ -67,7 +67,7 @@ describe('SidebarMenu', () => {
       document.documentElement.removeAttribute('data-theme');
     });
 
-    it('should offer to switch to the light theme while the dark theme is active', () => {
+    it('should offer to switch to the light theme when the dark theme is active', () => {
       render(
         <ThemeProvider>
           <SidebarMenu />
@@ -80,7 +80,7 @@ describe('SidebarMenu', () => {
       expect(button).toHaveTextContent('☀');
     });
 
-    it('should offer to switch back to the dark theme once the light theme is active', () => {
+    it('should offer to switch back to the dark theme when the light theme is active', () => {
       window.localStorage.setItem('portfolio-theme', 'light');
 
       render(

@@ -43,7 +43,7 @@ describe('markedConfig', () => {
       expect(html).toMatch(/id="whats-tested-and-what-isnt"/);
     });
 
-    it('should decode escaped entities before slugifying so no numeric residue leaks into the id', () => {
+    it('should decode escaped entities before slugifying when a heading contains one, so no numeric residue reaches the id', () => {
       // Regression: marked escapes heading text before the renderer runs, so
       // an apostrophe arrives as "&#39;". Stripping punctuation first removed
       // only "&" and ";" and left "39" behind -- "What's" became "what39s".
@@ -70,7 +70,7 @@ describe('markedConfig', () => {
       expect(h3).toContain('<h3 id="level-three"');
     });
 
-    it('should produce ids that match the anchors tocBuilder generates', () => {
+    it('should produce the same id as tocBuilder when both see the same heading', () => {
       // The contract between these two modules is the id string itself --
       // if slugify changes, every sidebar link silently 404s in-page.
       const html = markedFn('## Reading the coverage report\n\n## Troubleshooting');
@@ -81,7 +81,7 @@ describe('markedConfig', () => {
   });
 
   describe('heading content', () => {
-    it('should keep special characters escaped in the visible heading text', () => {
+    it('should keep special characters escaped in the visible text when a heading contains them', () => {
       // Regression guard for the marked 14+ token API: the token's raw text
       // is unescaped markdown, so rendering it directly published a bare "&".
       const html = markedFn('## Risks & Debt');
@@ -89,7 +89,7 @@ describe('markedConfig', () => {
       expect(html).toContain('<h2 id="risks-debt">Risks &amp; Debt</h2>');
     });
 
-    it('should render inline markdown in the heading instead of showing it literally', () => {
+    it('should render inline markdown, not show it literally, when a heading contains it', () => {
       const html = markedFn('## Using `vi.mock`');
 
       expect(html).toContain('<h2 id="using-vimock">Using <code>vi.mock</code></h2>');
@@ -97,13 +97,13 @@ describe('markedConfig', () => {
   });
 
   describe('renderHeading', () => {
-    it('should wrap rendered inline HTML in a heading of the given level with a slug id', () => {
+    it('should wrap the inline HTML in a heading of the given level with a slug id when rendering', () => {
       const html = renderHeading('Section Title', 2);
 
       expect(html).toBe('<h2 id="section-title">Section Title</h2>\n');
     });
 
-    it('should strip inline markup from the id while keeping it in the visible text', () => {
+    it('should strip inline markup from the id but keep it in the visible text when a heading contains markup', () => {
       const html = renderHeading('Using <code>vi.mock</code>', 2);
 
       expect(html).toContain('id="using-vimock"');

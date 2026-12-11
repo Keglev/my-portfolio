@@ -59,7 +59,7 @@ describe('About', () => {
     expect(screen.getByText('Education line A')).toBeInTheDocument();
   });
 
-  it('should render the bundled profile photo with its intrinsic size', () => {
+  it('should render the bundled profile photo with its intrinsic size when the section loads', () => {
     render(<About />);
     const img = screen.getByAltText('Carlos Keglevich portrait');
 

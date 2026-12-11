@@ -44,7 +44,7 @@ describe('Legal', () => {
     expect(screen.queryByText(/<\/?(p|h4|strong)>/)).not.toBeInTheDocument();
   });
 
-  it('should show a tag the legal copy is not allowed to use as text, not as markup', () => {
+  it('should show a tag as text, not markup, when the legal copy uses one outside the tag map', () => {
     // Legal maps only <p>, <h4>, <strong> and <br/>; anything else must not
     // reach the DOM as an element, even if it slips into a locale file.
     i18n.addResource('de', 'translation', IMPRESSUM_KEY, '<p>Hinweis <script>alert(1)</script></p>');

@@ -39,7 +39,7 @@ describe('cvAssets.config', () => {
       }
     );
 
-    it('should return the English CV for a language the site does not publish a CV in', () => {
+    it('should return the English CV when the site publishes no CV in that language', () => {
       expect(getCvFile('pt-BR')).toBe(CV_ASSETS.en);
     });
 
@@ -52,7 +52,7 @@ describe('cvAssets.config', () => {
       }
     );
 
-    it('should point both CVs at real files in the public directory', () => {
+    it('should point both CVs at files that exist in the public directory when the site is built', () => {
       // These are root-absolute paths served straight from public/; a typo
       // here is a 404 on a download the visitor explicitly asked for.
       expect(CV_ASSETS.de).toMatch(/^\/[\w-]+\.pdf$/);

@@ -23,7 +23,7 @@ describe('i18n', () => {
     expect(i18n.language).toBe('de');
   });
 
-  it('should include English (en) in the fallback language list', () => {
+  it('should include English (en) in the fallback list when i18next is initialised', () => {
     const fallback = i18n.options.fallbackLng;
     const langs = Array.isArray(fallback) ? fallback : [fallback];
 

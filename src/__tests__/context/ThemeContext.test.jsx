@@ -83,7 +83,7 @@ describe('ThemeContext', () => {
     expect(window.localStorage.getItem('portfolio-theme')).toBe('dark');
   });
 
-  it('should ignore a persisted value that is not a known theme name', () => {
+  it('should ignore the persisted value when it is not a known theme name', () => {
     // Guards against a stale or hand-edited storage entry rendering the site
     // with an undefined theme attribute.
     window.localStorage.setItem('portfolio-theme', 'solarized');
