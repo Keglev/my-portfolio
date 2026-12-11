@@ -105,9 +105,9 @@ export default defineConfig({
       reportsDirectory: './coverage',
 
       thresholds: {
-        // perFile, not aggregate: a well-covered module cannot mask an
-        // untested one.
-        perFile: true,
+        // perFile on every group, not aggregate: a well-covered module must not
+        // mask an untested one. Vitest 5 groups do not inherit a top-level
+        // perFile (its coverage.thresholds.perFile type docs), so each sets it.
 
         // No top-level thresholds: Vitest applies them to every file even when
         // a glob also matches, which would make the exceptions below
@@ -122,19 +122,24 @@ export default defineConfig({
         // Project standard: 85% on every metric, every file.
         '**/src/**/*.jsx': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         '**/src/components/**/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         '**/src/{context,i18n}/**/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         // Matches cvAssets.config.js only; the other two are excluded above.
         '**/src/data/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         '**/scripts/ci/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         '**/scripts/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
@@ -143,6 +148,7 @@ export default defineConfig({
         // Carve-out: markedConfig.js has its own entry further down.
         '**/scripts/docs/lib/!(markedConfig).js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
 
         // Exceptions: set at the measured value, so a drop still fails. Each
@@ -152,12 +158,14 @@ export default defineConfig({
         // It runs at import, through a CommonJS require vi.mock cannot reach.
         '**/scripts/docs/lib/markedConfig.js': {
           statements: 84, branches: 100, functions: 100, lines: 84,
+          perFile: true,
         },
 
         // Uncovered branches: CLI default parameters that point at the real,
         // tracked docs/ tree; a test would have to write into it.
         '**/scripts/docs/build_docs.js': {
           statements: 95, branches: 50, functions: 90, lines: 95,
+          perFile: true,
         },
 
       },
