@@ -1,5 +1,5 @@
 # =============================================================================
-# node-setup - Node 24 with the npm download cache, then a clean install
+# action.yml (node-setup) - Node 24 with the npm download cache, then a clean install
 #
 # Usage: `uses: ./.github/actions/node-setup` after the checkout step.
 # setup-node caches ~/.npm (downloaded tarballs, not node_modules), keyed on

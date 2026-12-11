@@ -82,10 +82,9 @@ jobs:
       - name: Build
         run: npm run build
 
-      # CycloneDX, the format the EU Cyber Resilience Act guidance names. Runtime
-      # dependencies only (--omit dev): they are what the bundle ships; build
-      # and test tools never reach a visitor. Built on every run so a broken
-      # step fails the pull request, not main.
+      # CycloneDX, the format the EU Cyber Resilience Act guidance names; runtime
+      # dependencies only (--omit dev), because only they reach a visitor. Built
+      # on every run so a broken step fails the pull request, not main.
       - name: Create the SBOM
         run: |
           npm sbom --sbom-format cyclonedx --sbom-type application --omit dev > sbom.cdx.json
