@@ -111,9 +111,8 @@
     LocaleFiles[&quot;Locale JSON\n(en.json / de.json)&quot;]
     i18next[&quot;i18next instance\n(initialised at startup)&quot;]
     AllComponents[&quot;Translated components\n(useTranslation hook)&quot;]
-    ScrollEvent[&quot;window scroll event&quot;]
-    ActiveSectionState[&quot;activeSection state\n(useState in Sidebar)&quot;]
-    SidebarMenu[&quot;SidebarMenu\n(activeSection prop)&quot;]
+    ScrollContainer[&quot;div#scroll-container\nscroll position&quot;]
+    SidebarMenu[&quot;SidebarMenu\n(react-scroll spy)&quot;]
     ThemeStorage[&quot;localStorage\n(portfolio-theme)&quot;]
     ThemeContext[&quot;ThemeContext\n(useState in ThemeProvider)&quot;]
 
@@ -122,14 +121,13 @@
     ProjectsState --&gt;|&quot;project prop&quot;| ProjectSummary
     LocaleFiles --&gt;|&quot;bundled at build&quot;| i18next
     i18next --&gt;|&quot;t() calls&quot;| AllComponents
-    ScrollEvent --&gt;|&quot;setActiveSection&quot;| ActiveSectionState
-    ActiveSectionState --&gt;|&quot;activeSection prop&quot;| SidebarMenu
+    ScrollContainer --&gt;|&quot;spy sets the active class&quot;| SidebarMenu
     ThemeStorage --&gt;|&quot;read on mount&quot;| ThemeContext
     ThemeContext --&gt;|&quot;useTheme()&quot;| ProjectCard
     ThemeContext --&gt;|&quot;useTheme()&quot;| SidebarMenu
 
-    class ProjectsConfig,LocaleFiles,ScrollEvent,ThemeStorage l1
-    class i18next,ActiveSectionState,ThemeContext l2
+    class ProjectsConfig,LocaleFiles,ScrollContainer,ThemeStorage l1
+    class i18next,ThemeContext l2
     class ProjectsState,AllComponents,SidebarMenu l3
     class ProjectCard,ProjectSummary l4
 </pre></div>
@@ -150,8 +148,8 @@
 </tr>
 <tr>
 <td>Active nav section</td>
-<td><code>Sidebar</code></td>
-<td>Prop to <code>SidebarMenu</code></td>
+<td>No React state — react-scroll&#39;s <code>spy</code> sets the <code>active</code> class on the link</td>
+<td>—</td>
 </tr>
 <tr>
 <td>Current language</td>
@@ -174,8 +172,8 @@
 <ul>
 <li><a href="https://react.dev/reference/react/useState">React useState documentation</a></li>
 <li><a href="https://www.i18next.com/overview/api#changelanguage">i18next changeLanguage API</a></li>
-<li><a href="05-building-blocks.html">component-tree.md</a> — where each stateful component sits in the hierarchy</li>
-<li><a href="08b-concepts-i18n-theming.html">i18n-flow.md</a> — language-switch sequence in detail</li>
+<li><a href="05-building-blocks.html">Building Blocks</a> — where each stateful component sits in the hierarchy</li>
+<li><a href="08b-concepts-i18n-theming.html">i18n &amp; Theming</a> — language-switch sequence in detail</li>
 </ul>
 
     </article>

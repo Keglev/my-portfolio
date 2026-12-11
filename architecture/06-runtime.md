@@ -28,9 +28,8 @@ flowchart TD
     LocaleFiles["Locale JSON\n(en.json / de.json)"]
     i18next["i18next instance\n(initialised at startup)"]
     AllComponents["Translated components\n(useTranslation hook)"]
-    ScrollEvent["window scroll event"]
-    ActiveSectionState["activeSection state\n(useState in Sidebar)"]
-    SidebarMenu["SidebarMenu\n(activeSection prop)"]
+    ScrollContainer["div#scroll-container\nscroll position"]
+    SidebarMenu["SidebarMenu\n(react-scroll spy)"]
     ThemeStorage["localStorage\n(portfolio-theme)"]
     ThemeContext["ThemeContext\n(useState in ThemeProvider)"]
 
@@ -39,14 +38,13 @@ flowchart TD
     ProjectsState -->|"project prop"| ProjectSummary
     LocaleFiles -->|"bundled at build"| i18next
     i18next -->|"t() calls"| AllComponents
-    ScrollEvent -->|"setActiveSection"| ActiveSectionState
-    ActiveSectionState -->|"activeSection prop"| SidebarMenu
+    ScrollContainer -->|"spy sets the active class"| SidebarMenu
     ThemeStorage -->|"read on mount"| ThemeContext
     ThemeContext -->|"useTheme()"| ProjectCard
     ThemeContext -->|"useTheme()"| SidebarMenu
 
-    class ProjectsConfig,LocaleFiles,ScrollEvent,ThemeStorage l1
-    class i18next,ActiveSectionState,ThemeContext l2
+    class ProjectsConfig,LocaleFiles,ScrollContainer,ThemeStorage l1
+    class i18next,ThemeContext l2
     class ProjectsState,AllComponents,SidebarMenu l3
     class ProjectCard,ProjectSummary l4
 ```
@@ -58,7 +56,7 @@ The app uses no global state management library such as Redux, Zustand, or MobX.
 | State | Owner | Shared via |
 |-------|-------|-----------|
 | Project list (static import) | `projects.config.js` → `Projects` | Props to `ProjectCard`, `ProjectSummary` |
-| Active nav section | `Sidebar` | Prop to `SidebarMenu` |
+| Active nav section | No React state — react-scroll's `spy` sets the `active` class on the link | — |
 | Current language | i18next module instance | `react-i18next` context (not component state) |
 | Active theme (light/dark) | `ThemeContext` (React context, persisted to `localStorage`) | Context to every descendant via `useTheme()` — see [Theme System](08b-concepts-i18n-theming.md#theme-system) |
 | Legal / nav scroll targets | No state — DOM `getElementById` calls | — |
@@ -69,5 +67,5 @@ Language selection is the one exception to pure component state: i18next maintai
 
 - [React useState documentation](https://react.dev/reference/react/useState)
 - [i18next changeLanguage API](https://www.i18next.com/overview/api#changelanguage)
-- [component-tree.md](05-building-blocks.md) — where each stateful component sits in the hierarchy
-- [i18n-flow.md](08b-concepts-i18n-theming.md) — language-switch sequence in detail
+- [Building Blocks](05-building-blocks.md) — where each stateful component sits in the hierarchy
+- [i18n & Theming](08b-concepts-i18n-theming.md) — language-switch sequence in detail

@@ -104,7 +104,7 @@
 <li><a href="#references">References</a></li>
 </ul>
 <h2 id="component-hierarchy-diagram">Component Hierarchy Diagram</h2>
-<p>The diagram shows every component <code>App</code> renders. Infrastructure utilities (<code>SpeedInsights</code>, <code>GlobalStyles</code>, <code>ThemeProvider</code>) are omitted from the diagram to keep the focus on UI structure — see <a href="#entry-point">Entry Point</a> below for where they sit.</p>
+<p>The diagram shows every component <code>App</code> renders. Infrastructure utilities (<code>ThemeProvider</code>, <code>SpeedInsights</code>, <code>Analytics</code>) are omitted from the diagram to keep the focus on UI structure — see <a href="#entry-point">Entry Point</a> below for where they sit.</p>
 <div class="mermaid-wrapper"><pre class="mermaid">graph TD
     App[&quot;App&quot;]
     Sidebar[&quot;Sidebar&quot;]
@@ -127,8 +127,8 @@
     MainContent --&gt; Hero
     MainContent --&gt; About
     About --&gt; CareerStrip
-    MainContent --&gt; Skills
     MainContent --&gt; Projects
+    MainContent --&gt; Skills
     Projects --&gt; ProjectCard
     ProjectCard --&gt; ProjectSummary
     ProjectCard --&gt; ProjectLinks
@@ -141,9 +141,9 @@
     class CareerStrip,ProjectCard,ProjectSummary,ProjectLinks l4
 </pre></div>
 <h2 id="entry-point">Entry Point</h2>
-<p><code>src/index.js</code> mounts the tree as <code>&lt;React.StrictMode&gt;&lt;ErrorBoundary&gt;&lt;App /&gt;&lt;/ErrorBoundary&gt;&lt;/React.StrictMode&gt;</code> — <code>StrictMode</code> is the outermost wrapper, <code>ErrorBoundary</code> sits inside it, one level above <code>App</code>. <code>App</code> itself wraps its own render in <code>ThemeProvider</code> (see <a href="08b-concepts-i18n-theming.html#theme-system">Theme System</a>), so every descendant can read the active theme via <code>useTheme()</code>.</p>
+<p><code>src/index.jsx</code> mounts the tree as <code>&lt;React.StrictMode&gt;&lt;ErrorBoundary&gt;&lt;App /&gt;&lt;/ErrorBoundary&gt;&lt;/React.StrictMode&gt;</code> — <code>StrictMode</code> is the outermost wrapper, <code>ErrorBoundary</code> sits inside it, one level above <code>App</code>. <code>App</code> itself wraps its own render in <code>ThemeProvider</code> (see <a href="08b-concepts-i18n-theming.html#theme-system">Theme System</a>), so every descendant can read the active theme via <code>useTheme()</code>.</p>
 <h2 id="sidebar-group">Sidebar Group</h2>
-<p>The <code>Sidebar</code> component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and tracks an <code>activeSection</code> state derived from scroll position — it listens to <code>window.scroll</code> and iterates through sections bottom-to-top, so the deepest section the user has scrolled past is always the active one.</p>
+<p>The <code>Sidebar</code> component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and holds no state of its own: the highlight on the current section&#39;s link comes from react-scroll&#39;s <code>spy</code> option, which watches <code>div#scroll-container</code> (see <a href="06b-runtime-routing.html#active-section-highlight">Page Structure and Navigation</a>).</p>
 <p><code>Sidebar</code> renders its own name/title block and footer directly (via <code>Sidebar.css</code>, see <a href="08b-concepts-i18n-theming.html#sidebar-css">08b&#39;s Sidebar CSS section</a>) and delegates the interactive controls to one sub-component:</p>
 <table>
 <thead>
@@ -154,7 +154,7 @@
 </thead>
 <tbody><tr>
 <td><code>SidebarMenu</code></td>
-<td>Navigation links for each content section (receives <code>activeSection</code> as a prop, uses <code>react-scroll</code> for smooth scrolling), the DE/EN language switch, the theme toggle button, and the CV download link</td>
+<td>Navigation links for each content section (react-scroll <code>Link</code>s with smooth scrolling and <code>spy</code> for the active highlight), the DE/EN language switch, the theme toggle button, and the CV download link</td>
 </tr>
 </tbody></table>
 <h2 id="section-components">Section Components</h2>
@@ -179,12 +179,12 @@
 <td>Condensed two-column career/education strip — replaces what were previously full standalone Education and Experience sections</td>
 </tr>
 <tr>
-<td><code>Skills</code></td>
-<td>Single-column stack of skill groups sourced from <code>data/skills.config</code>; deliberately not a grid, so a recruiter can scan it without horizontal eye movement</td>
+<td><code>Projects</code></td>
+<td>Project grid sourced from the static <code>data/projects.config</code> (no runtime or build-time fetch); placed before <code>Skills</code> so recruiters see the live systems first</td>
 </tr>
 <tr>
-<td><code>Projects</code></td>
-<td>Project grid sourced from the static <code>data/projects.config</code> (no runtime or build-time fetch)</td>
+<td><code>Skills</code></td>
+<td>Single-column stack of skill groups sourced from <code>data/skills.config</code>; deliberately not a grid, so a recruiter can scan it without horizontal eye movement</td>
 </tr>
 <tr>
 <td><code>Contact</code></td>

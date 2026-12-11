@@ -82,7 +82,6 @@
   <li><a href="#root-components">Root Components</a></li>
   <li class="toc-h3"><a href="#errorboundary-props">ErrorBoundary props</a></li>
   <li><a href="#sidebar-components">Sidebar Components</a></li>
-  <li class="toc-h3"><a href="#sidebarmenu-props">SidebarMenu props</a></li>
   <li><a href="#section-components">Section Components</a></li>
   <li><a href="#sub-components">Sub-components</a></li>
   <li class="toc-h3"><a href="#careerstrip">CareerStrip</a></li>
@@ -108,7 +107,7 @@
 <li><a href="#references">References</a></li>
 </ul>
 <h2 id="root-components">Root Components</h2>
-<p>These components form the outermost shell of the application, mounted in <code>src/index.js</code>.</p>
+<p>These components form the outermost shell of the application, mounted in <code>src/index.jsx</code>.</p>
 <table>
 <thead>
 <tr>
@@ -119,13 +118,13 @@
 </thead>
 <tbody><tr>
 <td><code>App</code></td>
-<td>src/App.js</td>
-<td>Wraps the tree in <code>ThemeProvider</code>; composes <code>Sidebar</code> with the <code>main-content</code> scroll container holding the six section components; imports <code>GlobalStyles</code> and <code>SpeedInsights</code></td>
+<td>src/App.jsx</td>
+<td>Wraps the tree in <code>ThemeProvider</code>; composes <code>Sidebar</code> with the <code>main-content</code> scroll container holding the six section components; renders Vercel&#39;s <code>SpeedInsights</code> and <code>Analytics</code>; repeats the jump to a URL hash once after the first render</td>
 </tr>
 <tr>
 <td><code>ErrorBoundary</code></td>
-<td>src/components/ErrorBoundary/ErrorBoundary.js</td>
-<td>Class component wrapping <code>App</code> (one level inside <code>React.StrictMode</code>, per <code>src/index.js</code>); renders a hardcoded (non-i18n) fallback message on any uncaught render error, deliberately not routed through <code>t()</code> in case the crash is i18n-related itself</td>
+<td>src/components/ErrorBoundary/ErrorBoundary.jsx</td>
+<td>Class component wrapping <code>App</code> (one level inside <code>React.StrictMode</code>, per <code>src/index.jsx</code>); on any uncaught render error it shows a fixed bilingual (DE + EN) message with a reload button and no error detail, deliberately not routed through <code>t()</code> in case the crash is i18n-related itself; the error is still logged</td>
 </tr>
 </tbody></table>
 <h3 id="errorboundary-props">ErrorBoundary props</h3>
@@ -157,35 +156,18 @@
 </thead>
 <tbody><tr>
 <td><code>Sidebar</code></td>
-<td>src/components/Sidebar/Sidebar.js</td>
-<td>Fixed navigation column; owns <code>activeSection</code> scroll-tracking state, renders the name/title block and footer directly, and passes <code>activeSection</code> down to <code>SidebarMenu</code></td>
+<td>src/components/Sidebar/Sidebar.jsx</td>
+<td>Fixed navigation column; renders the name/title block, <code>SidebarMenu</code>, and the footer with the jump buttons to the Impressum and the privacy policy. Holds no state</td>
 </tr>
 <tr>
 <td><code>SidebarMenu</code></td>
-<td>src/components/Sidebar/SidebarMenu.js</td>
+<td>src/components/Sidebar/SidebarMenu.jsx</td>
 <td>Navigation links, the DE/EN language switch, the theme toggle button, and the locale-aware CV download link</td>
 </tr>
 </tbody></table>
-<h3 id="sidebarmenu-props">SidebarMenu props</h3>
-<table>
-<thead>
-<tr>
-<th>Prop</th>
-<th>Type</th>
-<th>Required</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>activeSection</code></td>
-<td>string</td>
-<td>yes</td>
-<td>ID of the section currently in view (e.g. <code>&#39;About&#39;</code>, <code>&#39;Projects&#39;</code>); controls which nav link receives the active highlight</td>
-</tr>
-</tbody></table>
-<p><code>Sidebar</code> derives <code>activeSection</code> from scroll position via a <code>window.scroll</code> listener, then passes it to <code>SidebarMenu</code>. See <a href="06-runtime.html">06-runtime.md</a> for the full state flow.</p>
+<p>Neither component accepts props. The active highlight on the navigation links comes from react-scroll&#39;s <code>spy</code> option, not from component state; see <a href="06b-runtime-routing.html#active-section-highlight">Page Structure and Navigation</a>.</p>
 <h2 id="section-components">Section Components</h2>
-<p>All six section components accept no external props; they source their content via <code>useTranslation()</code> and, where applicable, a static config module. Each is rendered inside a <code>div.section</code> wrapper in <code>App.js</code>, with an <code>id</code> that acts as a scroll target.</p>
+<p>All six section components accept no external props; they source their content via <code>useTranslation()</code> and, where applicable, a static config module. Each is rendered inside a <code>div.section</code> wrapper in <code>App.jsx</code>, with an <code>id</code> that acts as a scroll target.</p>
 <table>
 <thead>
 <tr>
@@ -208,16 +190,16 @@
 <td>i18n locale JSON; renders <code>CareerStrip</code> as its final child</td>
 </tr>
 <tr>
-<td><code>Skills</code></td>
-<td><code>SkillsSection</code></td>
-<td><code>skills</code>, <code>skillsSection</code></td>
-<td><code>data/skills.config</code> (group structure) + i18n locale JSON (labels)</td>
-</tr>
-<tr>
 <td><code>Projects</code></td>
 <td><code>Projects</code></td>
 <td><code>projects</code>, <code>portfolioMeta</code></td>
 <td><code>data/projects.config</code> (static, no fetch)</td>
+</tr>
+<tr>
+<td><code>Skills</code></td>
+<td><code>SkillsSection</code></td>
+<td><code>skills</code>, <code>skillsSection</code></td>
+<td><code>data/skills.config</code> (group structure) + i18n locale JSON (labels)</td>
 </tr>
 <tr>
 <td><code>Contact</code></td>
