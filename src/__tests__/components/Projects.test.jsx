@@ -1,7 +1,7 @@
 /**
- * @file Projects.test.js
+ * @file Projects.test.jsx
  * @module src/__tests__/components/Projects
- * @testing components/Projects/Projects.js
+ * @testing components/Projects/Projects.jsx
  * @description Contract tests for the Projects section: it renders one
  * ProjectCard per curated config entry with the correct project + index
  * props, and renders the portfolio-meta strip's source/docs/coverage

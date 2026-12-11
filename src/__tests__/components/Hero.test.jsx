@@ -1,7 +1,7 @@
 /**
- * @file Hero.test.js
+ * @file Hero.test.jsx
  * @module src/__tests__/components/Hero
- * @testing components/Hero/Hero.js
+ * @testing components/Hero/Hero.jsx
  * @description Contract tests for the Hero section: locale-driven copy,
  * the language-specific CV link (via data/cvAssets.config), and the
  * primary CTA's scroll-to-Projects behavior.

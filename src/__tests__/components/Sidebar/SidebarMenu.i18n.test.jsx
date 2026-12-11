@@ -1,7 +1,7 @@
 /**
- * @file SidebarMenu.i18n.test.js
+ * @file SidebarMenu.i18n.test.jsx
  * @module src/__tests__/components/Sidebar/SidebarMenu.i18n
- * @testing components/Sidebar/SidebarMenu.js
+ * @testing components/Sidebar/SidebarMenu.jsx
  * @description Real-i18n integration test for SidebarMenu's dynamic
  * NAV_ITEMS key resolution.
  *

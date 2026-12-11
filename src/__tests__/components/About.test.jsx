@@ -1,7 +1,7 @@
 /**
- * @file About.test.js
+ * @file About.test.jsx
  * @module src/__tests__/components/About
- * @testing components/About/About.js, components/About/CareerStrip.js
+ * @testing components/About/About.jsx, components/About/CareerStrip.jsx
  * @description Contract tests for the About section: the four
  * storytelling blocks, the career/education strip lists, and the profile
  * image's bundled src and intrinsic width/height.

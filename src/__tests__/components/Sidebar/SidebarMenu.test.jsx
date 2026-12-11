@@ -1,7 +1,7 @@
 /**
- * @file SidebarMenu.test.js
+ * @file SidebarMenu.test.jsx
  * @module src/__tests__/components/Sidebar/SidebarMenu
- * @testing components/Sidebar/SidebarMenu.js
+ * @testing components/Sidebar/SidebarMenu.jsx
  * @description Contract tests for the sidebar menu: language-button click
  * behavior, the German CV link/label swap, and one nav link per page
  * section pointing at the section wrapper ids in App.

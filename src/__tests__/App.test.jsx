@@ -1,7 +1,7 @@
 /**
- * @file App.test.js
+ * @file App.test.jsx
  * @module src/__tests__/App
- * @testing App.js
+ * @testing App.jsx
  * @description Contract tests for the root App component: the top-level
  * render produces the container/scroll wrapper and all six section
  * wrappers (Hero, About, Projects, Skills, Contact, Legal) in the order

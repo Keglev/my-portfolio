@@ -1,7 +1,7 @@
 /**
- * @file Skills.test.js
+ * @file Skills.test.jsx
  * @module src/__tests__/components/Skills
- * @testing components/Skills/Skills.js
+ * @testing components/Skills/Skills.jsx
  * @description Contract test for the Skills section: one card renders
  * per curated group with its localized heading key, and every technology
  * chip within each group renders.

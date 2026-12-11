@@ -1,7 +1,7 @@
 /**
- * @file Legal.test.js
+ * @file Legal.test.jsx
  * @module src/__tests__/components/Legal
- * @testing components/Legal/Legal.js
+ * @testing components/Legal/Legal.jsx
  * @description Contract tests for the Legal section with the real locale
  * content: the Impressum and Datenschutz headings render, the markup the
  * legal copy uses (<p>, <h4>, <strong>, <br/>) becomes real elements, and

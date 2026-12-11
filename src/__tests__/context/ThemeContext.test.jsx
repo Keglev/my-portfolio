@@ -1,5 +1,5 @@
 /**
- * @file ThemeContext.test.js
+ * @file ThemeContext.test.jsx
  * @module src/__tests__/context/ThemeContext
  * @testing context/ThemeContext.jsx, context/useTheme.js
  * @description Contract tests for the theme provider: it defaults to

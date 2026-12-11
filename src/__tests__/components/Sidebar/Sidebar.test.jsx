@@ -1,7 +1,7 @@
 /**
- * @file Sidebar.test.js
+ * @file Sidebar.test.jsx
  * @module src/__tests__/components/Sidebar/Sidebar
- * @testing components/Sidebar/Sidebar.js
+ * @testing components/Sidebar/Sidebar.jsx
  * @description Contract tests for the sidebar: the Impressum/Datenschutz
  * jump buttons' scrollIntoView calls, including the absent-target no-op
  * case.

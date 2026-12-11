@@ -1,7 +1,7 @@
 /**
- * @file Contact.test.js
+ * @file Contact.test.jsx
  * @module src/__tests__/components/Contact
- * @testing components/Contact/Contact.js
+ * @testing components/Contact/Contact.jsx
  * @description Contract tests for the Web3Forms-backed contact form:
  * consent gating of the submit button, successful submit posting the
  * expected payload and showing the success status, API/network failure
