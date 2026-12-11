@@ -19,9 +19,13 @@ The light/dark theme and the styling conventions touch every component, so they 
 
 The app has its own independent light/dark theme, separate from (and unrelated to) this documentation site's own theme toggle (see [Build Tooling](08d-concepts-build-tooling.md)) — the two are different codebases with different storage keys.
 
-`src/context/ThemeContext.jsx` is the single source of truth. `ThemeProvider` holds `theme` in `useState`, initialized by `getInitialTheme()`: it reads `localStorage` key `portfolio-theme`, and falls back to `'dark'` — not the OS `prefers-color-scheme` setting — if nothing is stored or storage throws (SSR, tests, private browsing). Dark is treated as the site's default identity, a deliberate product choice rather than an oversight.
+`src/context/ThemeContext.jsx` is the single source of truth. The choice lives in `localStorage` key `portfolio-theme`; without a stored value, or when storage throws (private browsing), the theme is `'dark'` — not the OS `prefers-color-scheme` setting. Dark is treated as the site's default identity, a deliberate product choice rather than an oversight.
 
-A `useEffect` keyed on `theme` mirrors the value onto `<html data-theme="...">` and persists it back to `localStorage`, catching storage errors silently. Because this runs in an effect rather than a pre-paint inline script, there is a brief flash of the default (dark) theme on first load before a stored `light` preference applies — unlike this documentation site's own boot script (see [Build Tooling](08d-concepts-build-tooling.md)), which sets the attribute before first paint specifically to avoid that flash. This is a known asymmetry between the two theme systems, not a bug in either.
+Three pieces keep the theme right from the first paint on a pre-rendered page:
+
+- `public/theme-init.js`, a classic script in the `<head>` of `index.html`, sets `<html data-theme="light">` from storage before the page paints, so the colours never flash. It is a file rather than an inline script because the Content-Security-Policy allows scripts from `'self'` only.
+- `ThemeProvider` reads storage through `useSyncExternalStore` with `'dark'` as the server snapshot. While React hydrates the pre-rendered HTML it uses the dark default, as the build did; right after hydration it re-renders with the stored theme, which swaps the toggle icon and the project screenshots.
+- `toggleTheme` sets the attribute, writes storage and notifies the providers. A choice that storage refuses is kept in state for the visit.
 
 `useTheme()` (`src/context/useTheme.js`, beside the context object it reads with React 19's `use()`) works without a `ThemeProvider` ancestor (defaulting to `{ theme: 'dark', toggleTheme: () => {} }`), which keeps isolated component tests simple.
 

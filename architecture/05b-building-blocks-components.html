@@ -107,7 +107,7 @@
 <li><a href="#references">References</a></li>
 </ul>
 <h2 id="root-components">Root Components</h2>
-<p>These components form the outermost shell of the application, mounted in <code>src/index.jsx</code>.</p>
+<p>These components form the outermost shell of the application. <code>src/index.jsx</code> hydrates them in the browser; <code>src/entry-server.jsx</code> renders them to HTML at build time.</p>
 <table>
 <thead>
 <tr>
@@ -117,6 +117,11 @@
 </tr>
 </thead>
 <tbody><tr>
+<td><code>Root</code></td>
+<td>src/Root.jsx</td>
+<td>The complete tree (<code>StrictMode</code> &gt; <code>ErrorBoundary</code> &gt; <code>App</code>), shared by both entries so the pre-rendered HTML and the hydrated tree cannot differ</td>
+</tr>
+<tr>
 <td><code>App</code></td>
 <td>src/App.jsx</td>
 <td>Wraps the tree in <code>ThemeProvider</code>; composes <code>Sidebar</code> with the <code>main-content</code> scroll container holding the eight sections; renders Vercel&#39;s <code>SpeedInsights</code> and <code>Analytics</code>; repeats the jump to a URL hash once after the first render</td>
@@ -124,7 +129,7 @@
 <tr>
 <td><code>ErrorBoundary</code></td>
 <td>src/components/ErrorBoundary/ErrorBoundary.jsx</td>
-<td>Class component wrapping <code>App</code> (one level inside <code>React.StrictMode</code>, per <code>src/index.jsx</code>); on any uncaught render error it shows a fixed bilingual (DE + EN) message with a reload button and no error detail, deliberately not routed through <code>t()</code> in case the crash is i18n-related itself; the error is still logged</td>
+<td>Class component wrapping <code>App</code> (one level inside <code>StrictMode</code>, per <code>src/Root.jsx</code>); on any uncaught render error it shows a fixed bilingual (DE + EN) message with a reload button and no error detail, deliberately not routed through <code>t()</code> in case the crash is i18n-related itself; the error is still logged</td>
 </tr>
 </tbody></table>
 <h3 id="errorboundary-props">ErrorBoundary props</h3>

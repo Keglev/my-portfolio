@@ -191,13 +191,13 @@
 </thead>
 <tbody><tr>
 <td><code>dist/</code></td>
-<td><code>npm run build</code> (Vite)</td>
+<td><code>npm run build</code> (Vite client build, then the build-time pre-render)</td>
 <td>CI (<code>frontend-ci.yml</code>)</td>
 <td>Proves the bundle builds; ships nowhere</td>
 </tr>
 <tr>
 <td><code>.vercel/output/</code></td>
-<td><code>vercel build --prod</code> (runs <code>vite build</code>)</td>
+<td><code>vercel build --prod</code> (runs <code>npm run build</code>)</td>
 <td><code>frontend-deploy.yml</code></td>
 <td>Deployed to Vercel CDN with <code>vercel deploy --prebuilt</code></td>
 </tr>

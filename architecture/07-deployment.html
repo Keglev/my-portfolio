@@ -243,7 +243,7 @@
 <ol>
 <li>Pull the production settings with the pinned Vercel CLI (<code>vercel pull --environment=production</code>).</li>
 <li>Take the Web3Forms key from the GitHub secret <code>VITE_WEB3FORMS_KEY</code>. Vercel stores the key as Sensitive and never hands its value to the CLI, so the <code>[SENSITIVE]</code> placeholder is removed; an empty secret stops the run.</li>
-<li><code>vercel build --prod</code>, which runs <code>vite build</code> and writes <code>.vercel/output/</code> with the redirects and headers from <code>vercel.json</code>.</li>
+<li><code>vercel build --prod</code>, which runs <code>npm run build</code> (client build and pre-render) and writes <code>.vercel/output/</code> with the redirects and headers from <code>vercel.json</code>.</li>
 <li>Verify that the key is in the built bundle (prints a file count, never the value).</li>
 <li><code>vercel deploy --prebuilt --prod</code>.</li>
 <li>Smoke-test <code>https://carloskeglevich.de</code> (three attempts, HTTP 200 required). The custom domain is tested, not the <code>*.vercel.app</code> URL: a healthy build behind a broken domain assignment must fail the deploy.</li>

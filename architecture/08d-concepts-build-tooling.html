@@ -80,6 +80,7 @@
       <ul class="doc-toc__list">
   <li><a href="#table-of-contents">Table of Contents</a></li>
   <li><a href="#root-level-scripts">Root-Level Scripts</a></li>
+  <li><a href="#pre-rendering">Pre-rendering</a></li>
   <li><a href="#documentation-generation-scripts">Documentation Generation Scripts</a></li>
   <li><a href="#references">References</a></li>
 </ul>
@@ -120,8 +121,17 @@
 <td><code>coverage/index.html</code></td>
 <td>The same file with the link</td>
 </tr>
+<tr>
+<td><code>prerender.js</code></td>
+<td>Last step of <code>npm run build</code>: renders the page with the SSR build and writes it into the empty <code>#root</code>; fails the build if <code>#root</code> is missing, duplicated or the render is empty</td>
+<td><code>dist/index.html</code>, <code>dist-ssr/entry-server.mjs</code></td>
+<td><code>dist/index.html</code> with the German page inside <code>#root</code></td>
+</tr>
 </tbody></table>
-<p>The Vercel output (<code>.vercel/output/</code>) is written by <code>vercel build</code> itself; no script in this repository assembles it. The shell scripts that gate and publish the pipeline live in <code>.github/scripts/</code> and are described in <a href="07-deployment.html">CI/CD Pipeline</a>.</p>
+<p>The Vercel output (<code>.vercel/output/</code>) is written by <code>vercel build</code> itself; no script in this repository assembles it.</p>
+<h2 id="pre-rendering">Pre-rendering</h2>
+<p><code>npm run build</code> runs three steps: <code>vite build</code> (the client bundle in <code>dist/</code>), <code>vite build --ssr src/entry-server.jsx</code> (a Node module in <code>dist-ssr/</code>, built with the same plugins, so asset URLs such as the profile photo match the client build), and <code>node scripts/prerender.js</code>. The deployed <code>index.html</code> therefore already contains the German page: a crawler or a link preview without JavaScript sees the name, the projects, the skills and the career. Only German is pre-rendered, because it is the default language; English stays a switch at runtime. The reasons and the alternatives are recorded in <a href="09-decisions/ADR-014-build-time-pre-rendering.html">ADR-014</a>.</p>
+<p>The browser then hydrates the markup. Hydration requires the first client render to match the HTML, so nothing in that render may depend on the visitor: the theme starts as the dark default and switches to a stored light theme right after hydration (see <a href="08e-concepts-theming.html#theme-system">Theme System</a>), and i18next starts in German. The shell scripts that gate and publish the pipeline live in <code>.github/scripts/</code> and are described in <a href="07-deployment.html">CI/CD Pipeline</a>.</p>
 <h2 id="documentation-generation-scripts">Documentation Generation Scripts</h2>
 <p><code>npm run docs:build</code> runs the scripts in <code>scripts/docs/</code> to turn the Markdown documentation into the HTML site. <code>docs-pr-check.yml</code> runs it on pull requests to catch build errors, and <code>docs-deploy.yml</code> runs it before publishing to <code>gh-pages</code>.</p>
 <table>

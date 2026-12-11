@@ -14,12 +14,13 @@ This catalog documents every React component in `src/components/`, its purpose, 
 
 ## Root Components
 
-These components form the outermost shell of the application, mounted in `src/index.jsx`.
+These components form the outermost shell of the application. `src/index.jsx` hydrates them in the browser; `src/entry-server.jsx` renders them to HTML at build time.
 
 | Component | File | Purpose |
 |-----------|------|---------|
+| `Root` | src/Root.jsx | The complete tree (`StrictMode` > `ErrorBoundary` > `App`), shared by both entries so the pre-rendered HTML and the hydrated tree cannot differ |
 | `App` | src/App.jsx | Wraps the tree in `ThemeProvider`; composes `Sidebar` with the `main-content` scroll container holding the eight sections; renders Vercel's `SpeedInsights` and `Analytics`; repeats the jump to a URL hash once after the first render |
-| `ErrorBoundary` | src/components/ErrorBoundary/ErrorBoundary.jsx | Class component wrapping `App` (one level inside `React.StrictMode`, per `src/index.jsx`); on any uncaught render error it shows a fixed bilingual (DE + EN) message with a reload button and no error detail, deliberately not routed through `t()` in case the crash is i18n-related itself; the error is still logged |
+| `ErrorBoundary` | src/components/ErrorBoundary/ErrorBoundary.jsx | Class component wrapping `App` (one level inside `StrictMode`, per `src/Root.jsx`); on any uncaught render error it shows a fixed bilingual (DE + EN) message with a reload button and no error detail, deliberately not routed through `t()` in case the crash is i18n-related itself; the error is still logged |
 
 ### ErrorBoundary props
 

@@ -56,7 +56,7 @@ graph TD
 
 ## Entry Point
 
-`src/index.jsx` mounts the tree as `<React.StrictMode><ErrorBoundary><App /></ErrorBoundary></React.StrictMode>` — `StrictMode` is the outermost wrapper, `ErrorBoundary` sits inside it, one level above `App`. `App` itself wraps its own render in `ThemeProvider` (see [Theme System](08e-concepts-theming.md#theme-system)), so every descendant can read the active theme via `useTheme()`.
+`src/Root.jsx` holds the tree `<StrictMode><ErrorBoundary><App /></ErrorBoundary></StrictMode>` — `StrictMode` is the outermost wrapper, `ErrorBoundary` sits inside it, one level above `App`. Two entries render it: `src/entry-server.jsx` turns it into HTML at build time (see [Pre-rendering](08d-concepts-build-tooling.md#pre-rendering)), and `src/index.jsx` hydrates that HTML in the browser, or renders from scratch when `#root` is empty, as on the dev server. `App` itself wraps its own render in `ThemeProvider` (see [Theme System](08e-concepts-theming.md#theme-system)), so every descendant can read the active theme via `useTheme()`.
 
 ## Sidebar Group
 
