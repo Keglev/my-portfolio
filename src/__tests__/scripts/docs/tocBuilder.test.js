@@ -44,7 +44,7 @@ describe('tocBuilder', () => {
       expect(toc).toContain('</ul>');
     });
 
-    it('should mark h3 entries with the toc-h3 class and leave h2 entries unmarked', () => {
+    it('should mark h3 entries with the toc-h3 class and leave h2 entries unmarked when a page has both', () => {
       const html = '<h2 id="parent">Parent</h2><h3 id="child">Child</h3>';
 
       const toc = buildToc(html);

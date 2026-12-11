@@ -1,7 +1,7 @@
 /**
- * @file Contact.test.js
+ * @file Contact.test.jsx
  * @module src/__tests__/components/Contact
- * @testing components/Contact/Contact.js
+ * @testing components/Contact/Contact.jsx
  * @description Contract tests for the Web3Forms-backed contact form:
  * consent gating of the submit button, successful submit posting the
  * expected payload and showing the success status, API/network failure
@@ -112,11 +112,9 @@ describe('Contact', () => {
   });
 
   describe('submit guards', () => {
-    // The disabled submit button is the visible half of the consent gate; the
-    // handler's own check is the half that actually holds. A form can still be
-    // submitted with the Enter key while a disabled button is focused
-    // elsewhere, so the guard below is what keeps a message from being sent
-    // without consent -- a GDPR requirement, not a nicety.
+    // The disabled button is only the visible half of the consent gate: Enter
+    // can still submit the form, so the handler's own check is what keeps a
+    // message from being sent without consent (a GDPR requirement).
     it('should not send the message when the form is submitted without consent', () => {
       render(<Contact />);
       fill();

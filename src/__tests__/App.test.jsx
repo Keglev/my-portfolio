@@ -1,7 +1,7 @@
 /**
- * @file App.test.js
+ * @file App.test.jsx
  * @module src/__tests__/App
- * @testing App.js
+ * @testing App.jsx
  * @description Contract tests for the root App component: the top-level
  * render produces the container/scroll wrapper and all six section
  * wrappers (Hero, About, Projects, Skills, Contact, Legal) in the order
@@ -31,10 +31,8 @@ vi.mock('react-i18next', () => ({
   initReactI18next: { type: '3rdParty', init: vi.fn() },
 }));
 
-// Prevent react-scroll from being used (it needs a real DOM scroll container).
-// The factory returns JSX directly: vi.mock factories are hoisted above imports,
-// but their BODY runs lazily on first import of the mocked module, by which
-// point the automatic JSX runtime is available. No React import is needed.
+// react-scroll needs a real scroll container. The factory may return JSX: it is
+// hoisted, but its body runs on first import, when the JSX runtime is loaded.
 vi.mock('react-scroll', () => ({
   Link: ({ children, to }) => <a href={`#${to}`}>{children}</a>,
   Element: ({ children }) => <div>{children}</div>,

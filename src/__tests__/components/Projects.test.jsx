@@ -1,7 +1,7 @@
 /**
- * @file Projects.test.js
+ * @file Projects.test.jsx
  * @module src/__tests__/components/Projects
- * @testing components/Projects/Projects.js
+ * @testing components/Projects/Projects.jsx
  * @description Contract tests for the Projects section: it renders one
  * ProjectCard per curated config entry with the correct project + index
  * props, and renders the portfolio-meta strip's source/docs/coverage
@@ -42,7 +42,7 @@ describe('Projects', () => {
     expect(cards[1].getAttribute('data-slug')).toBe('proj-b');
   });
 
-  it('should leave the Projects id to the section wrapper in App', () => {
+  it('should leave the Projects id to the section wrapper in App when the section renders', () => {
     // App wraps this component in <div id="Projects">; a second element with
     // the same id would make the document invalid and the scroll target ambiguous.
     const { container } = render(<Projects />);

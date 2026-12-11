@@ -1,7 +1,7 @@
 /**
- * @file SidebarMenu.test.js
+ * @file SidebarMenu.test.jsx
  * @module src/__tests__/components/Sidebar/SidebarMenu
- * @testing components/Sidebar/SidebarMenu.js
+ * @testing components/Sidebar/SidebarMenu.jsx
  * @description Contract tests for the sidebar menu: language-button click
  * behavior, the German CV link/label swap, and one nav link per page
  * section pointing at the section wrapper ids in App.
@@ -44,7 +44,7 @@ describe('SidebarMenu', () => {
     );
   });
 
-  it('should render one nav link per page section pointing at its section id', () => {
+  it('should render one nav link per page section, pointing at its section id, when the menu renders', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en', changeLanguage: vi.fn() } });
 
     render(<SidebarMenu />);
@@ -56,10 +56,8 @@ describe('SidebarMenu', () => {
   });
 
   describe('theme switch', () => {
-    // The button is a toggle whose label, tooltip, and glyph must all describe
-    // the theme it will switch TO, not the one currently active. Getting that
-    // backwards is invisible in a screenshot but tells a screen-reader user
-    // the opposite of what the button does.
+    // Label, tooltip and glyph describe the theme the button switches TO; the
+    // reverse looks fine in a screenshot but misleads a screen-reader user.
     beforeEach(() => {
       useTranslation.mockReturnValue({
         t: (k) => k,
@@ -69,7 +67,7 @@ describe('SidebarMenu', () => {
       document.documentElement.removeAttribute('data-theme');
     });
 
-    it('should offer to switch to the light theme while the dark theme is active', () => {
+    it('should offer to switch to the light theme when the dark theme is active', () => {
       render(
         <ThemeProvider>
           <SidebarMenu />
@@ -82,7 +80,7 @@ describe('SidebarMenu', () => {
       expect(button).toHaveTextContent('☀');
     });
 
-    it('should offer to switch back to the dark theme once the light theme is active', () => {
+    it('should offer to switch back to the dark theme when the light theme is active', () => {
       window.localStorage.setItem('portfolio-theme', 'light');
 
       render(

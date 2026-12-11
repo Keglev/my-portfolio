@@ -1,7 +1,7 @@
 /**
- * @file Hero.test.js
+ * @file Hero.test.jsx
  * @module src/__tests__/components/Hero
- * @testing components/Hero/Hero.js
+ * @testing components/Hero/Hero.jsx
  * @description Contract tests for the Hero section: locale-driven copy,
  * the language-specific CV link (via data/cvAssets.config), and the
  * primary CTA's scroll-to-Projects behavior.
@@ -48,8 +48,7 @@ describe('Hero', () => {
   });
 
   it('should scroll to the career section when the visitor clicks the experience button', () => {
-    // The second scroll CTA was never exercised, so a typo in its target id
-    // would have shipped as a button that silently does nothing.
+    // A typo in the target id would ship a button that silently does nothing.
     const target = document.createElement('div');
     target.id = 'Career';
     target.scrollIntoView = vi.fn();

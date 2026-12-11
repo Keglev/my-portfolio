@@ -1,7 +1,7 @@
 /**
- * @file Legal.test.js
+ * @file Legal.test.jsx
  * @module src/__tests__/components/Legal
- * @testing components/Legal/Legal.js
+ * @testing components/Legal/Legal.jsx
  * @description Contract tests for the Legal section with the real locale
  * content: the Impressum and Datenschutz headings render, the markup the
  * legal copy uses (<p>, <h4>, <strong>, <br/>) becomes real elements, and
@@ -44,7 +44,7 @@ describe('Legal', () => {
     expect(screen.queryByText(/<\/?(p|h4|strong)>/)).not.toBeInTheDocument();
   });
 
-  it('should show a tag the legal copy is not allowed to use as text, not as markup', () => {
+  it('should show a tag as text, not markup, when the legal copy uses one outside the tag map', () => {
     // Legal maps only <p>, <h4>, <strong> and <br/>; anything else must not
     // reach the DOM as an element, even if it slips into a locale file.
     i18n.addResource('de', 'translation', IMPRESSUM_KEY, '<p>Hinweis <script>alert(1)</script></p>');

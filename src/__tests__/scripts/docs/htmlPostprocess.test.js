@@ -14,7 +14,7 @@ import { wrapMermaid, rewriteLinks } from '../../../../scripts/docs/lib/htmlPost
 
 describe('htmlPostprocess', () => {
   describe('wrapMermaid', () => {
-    it('should convert a fenced mermaid code block into the mermaid wrapper structure', () => {
+    it('should convert a fenced mermaid code block into the wrapper structure when the page has one diagram', () => {
       const html = '<pre><code class="language-mermaid">flowchart LR\n A --> B</code></pre>';
 
       const out = wrapMermaid(html);
@@ -37,7 +37,7 @@ describe('htmlPostprocess', () => {
       expect(out).toContain('<p>between</p>');
     });
 
-    it('should leave non-mermaid code blocks untouched', () => {
+    it('should leave the code block untouched when its language is not mermaid', () => {
       // The language class is the only discriminator; a JS block must
       // survive verbatim or syntax highlighting breaks.
       const html = '<pre><code class="language-js">const a = 1;</code></pre>';
@@ -75,7 +75,7 @@ describe('htmlPostprocess', () => {
       expect(out).toContain('href="07-deployment.html#concurrency-strategy"');
     });
 
-    it('should rewrite a relative path that traverses directories', () => {
+    it('should rewrite the link when a relative path traverses directories', () => {
       const html = '<a href="../index.md">Up one level</a>';
 
       const out = rewriteLinks(html);
@@ -83,7 +83,7 @@ describe('htmlPostprocess', () => {
       expect(out).toContain('href="../index.html"');
     });
 
-    it('should leave hrefs that do not end in .md untouched', () => {
+    it('should leave the href untouched when it does not end in .md', () => {
       const html = '<a href="https://vite.dev/">Vite</a><a href="styles.css">CSS</a>';
 
       const out = rewriteLinks(html);

@@ -6,11 +6,9 @@
  * switch: which pages resolve to a translated twin, and what happens on the
  * pages that have none.
  *
- * The regression this locks down: DE used to point at the German landing on
- * every untranslated page, which silently threw the reader off the page they
- * were on. It must now be disabled instead -- href removed (that is what
- * blocks navigation) AND aria-disabled set (that is what assistive tech
- * reads). Asserting only one of the two would let the other regress.
+ * On a page without a German twin, DE must not send the reader elsewhere:
+ * it is disabled, with href removed (blocks navigation) AND aria-disabled
+ * set (what assistive tech reads). Each is asserted, so neither can regress.
  *
  * docs.js is a side-effecting browser script with no exports, so it is
  * evaluated as source against a jsdom document rather than imported. It
@@ -52,7 +50,7 @@ function runOn(pathname) {
 
 describe('docs theme language switch', () => {
   describe('pages with a German twin', () => {
-    it('should pair the English landing with the German landing', () => {
+    it('should pair the English landing with the German landing when the reader is on the landing', () => {
       const { en, de } = runOn(`${BASE}/`);
 
       expect(en.getAttribute('href')).toBe(`${BASE}/`);
@@ -68,21 +66,21 @@ describe('docs theme language switch', () => {
       expect(de.hasAttribute('aria-disabled')).toBe(false);
     });
 
-    it('should pair the English documentation index with its German twin', () => {
+    it('should pair the English documentation index with its German twin when the reader is on it', () => {
       const { de } = runOn(`${BASE}/docs-index.html`);
 
       expect(de.getAttribute('href')).toBe(`${BASE}/docs-index.de.html`);
       expect(de.hasAttribute('aria-disabled')).toBe(false);
     });
 
-    it('should pair the German documentation index back to the English one', () => {
+    it('should pair the German documentation index back to the English one when the reader is on it', () => {
       const { en, de } = runOn(`${BASE}/docs-index.de.html`);
 
       expect(en.getAttribute('href')).toBe(`${BASE}/docs-index.html`);
       expect(de.getAttribute('aria-current')).toBe('true');
     });
 
-    it('should pair arc42 chapter 01 with its German twin', () => {
+    it('should pair arc42 chapter 01 with its German twin when the reader is on it', () => {
       const { de } = runOn(`${BASE}/architecture/01-introduction-and-goals.html`);
 
       expect(de.getAttribute('href')).toBe(
@@ -90,7 +88,7 @@ describe('docs theme language switch', () => {
       );
     });
 
-    it('should pair the German chapter 01 back to the English one', () => {
+    it('should pair the German chapter 01 back to the English one when the reader is on it', () => {
       const { en, de } = runOn(`${BASE}/architecture/01-introduction-and-goals.de.html`);
 
       expect(en.getAttribute('href')).toBe(
@@ -101,7 +99,7 @@ describe('docs theme language switch', () => {
   });
 
   describe('pages with no German twin', () => {
-    it('should disable DE rather than route it anywhere', () => {
+    it('should disable DE, not route it anywhere, when the page has no German twin', () => {
       const { en, de } = runOn(`${BASE}/architecture/02-constraints.html`);
 
       expect(de.hasAttribute('href')).toBe(false);
@@ -110,7 +108,7 @@ describe('docs theme language switch', () => {
       expect(en.getAttribute('aria-current')).toBe('true');
     });
 
-    it('should leave EN enabled and pointed at the current page', () => {
+    it('should leave EN enabled and pointed at the current page when the page has no German twin', () => {
       const { en } = runOn(`${BASE}/architecture/09-decisions/ADR-007-vite-migration.html`);
 
       expect(en.getAttribute('href')).toBe(
@@ -119,7 +117,7 @@ describe('docs theme language switch', () => {
       expect(en.hasAttribute('aria-disabled')).toBe(false);
     });
 
-    it('should not mistake a deep section index.html for the site landing', () => {
+    it('should not treat the page as the landing when it is a section index.html deeper in the tree', () => {
       const { de } = runOn(`${BASE}/architecture/09-decisions/index.html`);
 
       expect(de.hasAttribute('href')).toBe(false);

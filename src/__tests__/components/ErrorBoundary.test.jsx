@@ -1,7 +1,7 @@
 /**
- * @file ErrorBoundary.test.js
+ * @file ErrorBoundary.test.jsx
  * @module src/__tests__/components/ErrorBoundary
- * @testing components/ErrorBoundary/ErrorBoundary.js
+ * @testing components/ErrorBoundary/ErrorBoundary.jsx
  * @description Contract tests for the error boundary: normal child
  * rendering passes through unchanged, and a render error is caught and
  * replaced with the bilingual fallback UI (reload button + logged

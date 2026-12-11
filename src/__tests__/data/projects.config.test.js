@@ -25,25 +25,25 @@ const imagePathsOf = (project) =>
 describe('projects.config', () => {
   const allPaths = projects.flatMap(imagePathsOf);
 
-  it('should define at least one screenshot per project', () => {
+  it('should define at least one screenshot when a project is listed', () => {
     projects.forEach((project) => {
       expect(imagePathsOf(project).length).toBeGreaterThan(0);
     });
   });
 
-  it('should reference only WebP screenshots', () => {
+  it('should reference only WebP files when a project lists screenshots', () => {
     allPaths.forEach((imagePath) => {
       expect(imagePath).toMatch(/^\/projects\/[a-z0-9-]+\.webp$/);
     });
   });
 
-  it('should reference screenshots that exist in public/', () => {
+  it('should reference files that exist in public/ when a project lists screenshots', () => {
     allPaths.forEach((imagePath) => {
       expect(fs.existsSync(path.join(PUBLIC_DIR, imagePath))).toBe(true);
     });
   });
 
-  it('should give every project a unique slug', () => {
+  it('should give every project a unique slug when the list is loaded', () => {
     // Projects.jsx keys each card by slug
     const slugs = projects.map((project) => project.slug);
 
