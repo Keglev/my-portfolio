@@ -150,8 +150,7 @@ export default defineConfig(({ isSsrBuild }) => ({
           statements: 85, branches: 85, functions: 85, lines: 85,
           perFile: true,
         },
-        // Carve-out: prerender.js has its own entry further down.
-        '**/scripts/!(prerender).js': {
+        '**/scripts/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
           perFile: true,
         },
@@ -168,14 +167,6 @@ export default defineConfig(({ isSsrBuild }) => ({
         // It runs at import, through a CommonJS require vi.mock cannot reach.
         '**/scripts/docs/lib/markedConfig.js': {
           statements: 84, branches: 100, functions: 100, lines: 84,
-          perFile: true,
-        },
-
-        // Uncovered branch: the require.main guard that runs the script from
-        // the command line; covering it means running it as a child process,
-        // which istanbul does not measure.
-        '**/scripts/prerender.js': {
-          statements: 95, branches: 83, functions: 100, lines: 95,
           perFile: true,
         },
 

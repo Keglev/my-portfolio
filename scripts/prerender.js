@@ -72,7 +72,10 @@ async function run({ distDir, loadRenderer, log, error, exit }) {
   }
 }
 
-if (require.main === module) {
+// Started by Node (node scripts/prerender.js), not imported. Compares the
+// script path instead of require.main === module, because the test can set
+// process.argv but cannot make itself Node's main module.
+if (path.resolve(process.argv[1]) === __filename) {
   run({
     distDir: path.resolve('dist'),
     loadRenderer: loadBuiltRenderer.bind(null, 'dist-ssr/entry-server.mjs'),
