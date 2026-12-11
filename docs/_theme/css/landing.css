@@ -3,7 +3,7 @@
  * Module: docs/_theme/css/landing.css
  * Summary: Styles for docs/index.html and docs/index-de.html: hero, tech
  *   stack badges, and the section card grid.
- * Enterprise: Sixth of seven files concatenated into
+ * Enterprise: Seventh of seven files concatenated into
  *   docs/_theme/css/styles.css (see tokens.css's header); owns .card and
  *   .card-grid outright -- components.css intentionally defines no card
  *   styling so there is exactly one definition to reconcile.
@@ -35,7 +35,7 @@
   line-height: 1.7;
 }
 
-/* --- Technology stack badges --- */
+/* Technology stack badges */
 .stack {
   display: flex;
   flex-wrap: wrap;
@@ -91,16 +91,9 @@
 /* Snap back to resting position on press */
 .card:active { transform: translateY(0); }
 
-/* Cards carry no icon. The emoji icons this rule used to size are gone (no
-   color emoji anywhere in docs output), and the reference theme's landing
-   uses a text tag rather than an icon -- so "none" was taken over authoring
-   a monochrome SVG set.
-
-   .card__tag replaces the one icon that carried meaning rather than
-   decoration: the German card's flag. Four of the six cards are two EN/DE
-   pairs with near-identical titles, so the language marker has to be
-   visible before the description is read. Text, not a flag -- a flag stands
-   for a country, and the marker is about a language. */
+/* Language marker for the EN/DE card pairs, whose titles are nearly equal.
+   Text, not a flag: a flag stands for a country, not a language. Cards carry
+   no icons (Standards Section 9). */
 .card__tag {
   align-self: flex-start;
   padding: 0.125rem 0.4rem;
@@ -125,7 +118,7 @@
   line-height: 1.45;
 }
 
-/* --- Narrow viewport (<= 620px) --- */
+/* Narrow viewport (<= 620px) */
 @media (max-width: 620px) {
   .hub__grid { grid-template-columns: 1fr; }
   .hub__hero h1 { font-size: 1.5rem; }
