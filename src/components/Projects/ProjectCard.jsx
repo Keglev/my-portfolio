@@ -1,19 +1,19 @@
 /**
- * @file ProjectCard.js
+ * @file ProjectCard.jsx
  * @module components/Projects/ProjectCard
  * @summary Renders a single curated project card: preview image, title,
- * summary, technology tags, and up to five links in a locked order (live
- * app, docs hub, repo, optional second repo, API reference), plus an
- * optional secondary row of deep documentation links.
- * @enterprise Image load failures fall back to an inline SVG placeholder
- * (projectsUtils.generatePlaceholderSVGDataUrl) -- the card never shows a
- * broken-image icon. Language detection is handled by the shared
- * i18n/language helper (getLocale), so every locale-conditional path in
- * the project-card tree uses the same logic.
+ * summary, technology tags and the link rows.
+ * @enterprise Composes the card from small parts: projectsUtils chooses the
+ * title and the preview image (theme, then language, then fallbacks),
+ * ProjectSummary renders the text and ProjectLinks the links. The card owns
+ * the image element and its load and error handling, because the grid fades
+ * a card in only once its image slot is marked loaded. Rendered as an
+ * <article>: each card is a self-contained item in the grid.
  */
 import { useTranslation } from 'react-i18next';
-import { generatePlaceholderSVGDataUrl } from './projectsUtils';
+import { generatePlaceholderSVGDataUrl, projectTitle, resolveImageSrc } from './projectsUtils';
 import ProjectSummary from './ProjectSummary';
+import ProjectLinks from './ProjectLinks';
 import { useTheme } from '../../context/useTheme';
 import { getLocale } from '../../i18n/language';
 
@@ -32,20 +32,10 @@ const SCREENSHOT_HEIGHT = 860;
 const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () => {} }) => {
   const { t, i18n } = useTranslation();
 
-  // Active theme (from ThemeContext; defaults to dark without a provider) picks
-  // the screenshot set; language picks the variant, falling back to English,
-  // then to the dark English image so a missing light asset never breaks a card.
-  // A project with no screenshots at all gets the placeholder directly: React 19
-  // omits an empty src attribute, so an empty string would never fire onError.
   const { theme } = useTheme();
   const lang = getLocale(i18n.language);
-  const title = lang === 'de' ? project.displayNameDe : project.displayNameEn;
-  const themeSet = (project.images && project.images[theme]) || {};
-  const imageSrc =
-    themeSet[lang] ||
-    themeSet.en ||
-    (project.images && project.images.dark && project.images.dark.en) ||
-    generatePlaceholderSVGDataUrl(title);
+  const title = projectTitle(project, lang);
+  const imageSrc = resolveImageSrc(project, theme, lang);
 
   // Single, deterministic fallback: config image -> inline SVG placeholder.
   const handleError = (e) => {
@@ -58,7 +48,7 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
   };
 
   return (
-    <div className={'project-card ' + (loadedImages[index] ? 'visible' : '')}>
+    <article className={'project-card ' + (loadedImages[index] ? 'visible' : '')}>
       <div className="image-wrap">
         <img
           src={imageSrc}
@@ -79,46 +69,9 @@ const ProjectCard = ({ project, index, loadedImages = {}, setLoadedImages = () =
             <span className="tech-box" key={word}>{word}</span>
           ))}
         </div>
-        <div className="project-links">
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-              {t('urlLabel')}
-            </a>
-          )}
-          {project.docsUrl && (
-            <a href={project.docsUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-              {t('viewDocs')}
-            </a>
-          )}
-          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-            {t('viewOnGithub')}
-          </a>
-          {project.repoUrlSecondary && (
-            <a href={project.repoUrlSecondary} target="_blank" rel="noopener noreferrer" className="project-link">
-              {t('viewOnGithubFrontend')}
-            </a>
-          )}
-          {project.apiUrl && (
-            <a href={project.apiUrl} target="_blank" rel="noopener noreferrer" className="project-link">
-              {t('apiRefLabel')}
-            </a>
-          )}
-        </div>
-        {/* Secondary doc-links row (on trial): deep documentation links, kept
-            visually quieter than the primary links above */}
-        {Array.isArray(project.docLinks) && project.docLinks.length > 0 && (
-          <ul className="doc-links-row">
-            {project.docLinks.map((link) => (
-              <li key={link.url}>
-                <a href={link.url} target="_blank" rel="noopener noreferrer">
-                  {lang === 'de' ? link.titleDe : link.titleEn}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ProjectLinks project={project} lang={lang} />
       </div>
-    </div>
+    </article>
   );
 };
 
