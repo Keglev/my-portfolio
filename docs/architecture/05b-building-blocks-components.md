@@ -18,7 +18,7 @@ These components form the outermost shell of the application, mounted in `src/in
 
 | Component | File | Purpose |
 |-----------|------|---------|
-| `App` | src/App.jsx | Wraps the tree in `ThemeProvider`; composes `Sidebar` with the `main-content` scroll container holding the six section components; renders Vercel's `SpeedInsights` and `Analytics`; repeats the jump to a URL hash once after the first render |
+| `App` | src/App.jsx | Wraps the tree in `ThemeProvider`; composes `Sidebar` with the `main-content` scroll container holding the eight sections; renders Vercel's `SpeedInsights` and `Analytics`; repeats the jump to a URL hash once after the first render |
 | `ErrorBoundary` | src/components/ErrorBoundary/ErrorBoundary.jsx | Class component wrapping `App` (one level inside `React.StrictMode`, per `src/index.jsx`); on any uncaught render error it shows a fixed bilingual (DE + EN) message with a reload button and no error detail, deliberately not routed through `t()` in case the crash is i18n-related itself; the error is still logged |
 
 ### ErrorBoundary props
@@ -40,24 +40,30 @@ Neither component accepts props. The active highlight on the navigation links co
 
 ## Section Components
 
-All six section components accept no external props; they source their content via `useTranslation()` and, where applicable, a static config module. Each is rendered inside a `div.section` wrapper in `App.jsx`, with an `id` that acts as a scroll target.
+Apart from `Timeline`, the section components accept no external props; they source their content via `useTranslation()` and, where applicable, a static config module. Each is rendered inside a `div.section` wrapper in `App.jsx`, with an `id` that acts as a scroll target.
 
 | Component | Section ID | i18n key group | Data source |
 |-----------|-----------|---------------|-------------|
 | `Hero` | `Hero` | `hero` | i18n locale JSON |
-| `About` | `About` | `aboutSection` | i18n locale JSON; renders `CareerStrip` as its final child |
+| `About` | `About` | `aboutSection` | i18n locale JSON |
 | `Projects` | `Projects` | `projects`, `portfolioMeta` | `data/projects.config` (static, no fetch) |
 | `Skills` | `SkillsSection` | `skills`, `skillsSection` | `data/skills.config` (group structure) + i18n locale JSON (labels) |
+| `Timeline` | `Career`, `Education` | `careerSection`, `educationSection` | i18n locale JSON; the props select which list |
 | `Contact` | `ContactSection` | `contactSection` | Web3Forms API (`VITE_WEB3FORMS_KEY` env var) |
 | `Legal` | `Impressum`, `Datenschutz` | `legal` | i18n locale JSON (tagged copy rendered by `Trans` with a fixed tag map) |
+
+### Timeline
+
+Rendered by `App` twice: inside `div.section#Career` and inside `div.section#Education`. `#Career` is also the scroll target of `Hero`'s "Experience" CTA. It renders a `<section>` named by its `<h2>` and one card per entry of a locale list of `{ line, details? }` objects. An entry with `details` is a native `<details>` element, collapsed by default; the browser handles the toggle for mouse, keyboard and screen readers. If the list resource is missing, i18next returns the key string and the component renders an empty list.
+
+| Prop | Type | Required | Description |
+|------|------|----------|-------------|
+| `headingKey` | string | yes | i18n key of the section heading (`careerSection.heading`, `educationSection.heading`) |
+| `itemsKey` | string | yes | i18n key of the entry list (`careerSection.items`, `educationSection.items`) |
 
 ## Sub-components
 
 Sub-components are rendered by parent section components and receive data as props.
-
-### CareerStrip
-
-Rendered by `About` as its final child, not standalone. Renders a two-column strip (career stations, education) from `aboutSection.career` and `aboutSection.educationItems` i18n list resources. Its wrapper `id="Career"` is the scroll target of `Hero`'s "Experience" CTA. Accepts no props.
 
 ### ProjectCard
 

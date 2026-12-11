@@ -6,7 +6,7 @@
 ![Deploy](https://github.com/Keglev/my-portfolio/actions/workflows/frontend-deploy.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
-A single-page portfolio presenting my work as a software engineer: an introduction, a career and education strip, a project showcase, a skills overview, a contact form, and legal notices — every section available in German and English. German is the default locale rather than the fallback, because the intended audience is German-speaking recruiters and employers and the site should open in their language.
+A single-page portfolio presenting my work as a software engineer: an introduction, a project showcase, a skills overview, career and education sections with expandable details, a contact form, and legal notices — every section available in German and English. German is the default locale rather than the fallback, because the intended audience is German-speaking recruiters and employers and the site should open in their language.
 
 The application has no backend of its own. Project data is hand-curated code bundled at build time, and the only outbound request a visitor's browser makes is the contact form's submission. That constraint shapes everything below.
 

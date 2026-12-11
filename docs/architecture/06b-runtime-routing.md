@@ -33,6 +33,8 @@ No navigation library is a dependency of this project; the reasons for native an
 | `About` | `about` | `div.section#About` | In `NAV_ITEMS` |
 | `Projects` | `projects` | `div.section#Projects` | In `NAV_ITEMS`; data-driven from `data/projects.config`; placed before `Skills` |
 | `Skills` | `skills` | `div.section#Skills` | In `NAV_ITEMS` |
+| `Career` | `career` | `div.section#Career` | In `NAV_ITEMS`; also the target of the Hero "Experience" button |
+| `Education` | `education` | `div.section#Education` | In `NAV_ITEMS`; the menu label is short ("Bildung"), the section heading carries the full name |
 | `Contact` | `contact` | `div.section#Contact` | In `NAV_ITEMS` |
 | `Hero` | — | `div.section#Hero` | Not in `NAV_ITEMS` — the page's top, not a nav destination |
 | `Impressum` | — | inside `div.section#Legal` | Scroll target for a jump button in the sidebar footer; not in `NAV_ITEMS` |
@@ -60,7 +62,7 @@ sequenceDiagram
 
 ## Active Section Highlight
 
-The highlight comes from the `useActiveSection` hook (`src/components/Sidebar/useActiveSection.js`). It creates one IntersectionObserver with `div#scroll-container` as root and a band covering the upper fifth of the container, and observes the four `NAV_ITEMS` sections. On every crossing it keeps the set of sections that reach into the band and reports the last of them in page order. "Last", not "first": after an anchor jump, the 10 px scroll margin leaves a strip of the previous section inside the band.
+The highlight comes from the `useActiveSection` hook (`src/components/Sidebar/useActiveSection.js`). It creates one IntersectionObserver with `div#scroll-container` as root and a band covering the upper fifth of the container, and observes the six `NAV_ITEMS` sections. On every crossing it keeps the set of sections that reach into the band and reports the last of them in page order. "Last", not "first": after an anchor jump, the 10 px scroll margin leaves a strip of the previous section inside the band.
 
 `SidebarMenu` sets `aria-current="location"` on the link of the reported section, and `Sidebar.css` styles `.sidebar-link[aria-current='location']`, so the visual highlight and the screen-reader announcement come from one value.
 
