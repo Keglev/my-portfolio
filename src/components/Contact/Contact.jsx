@@ -1,5 +1,5 @@
 /**
- * @file Contact.js
+ * @file Contact.jsx
  * @module components/Contact/Contact
  * @summary Contact section with a Web3Forms-backed form and social links.
  * @enterprise Web3Forms is static-site friendly (no own backend needed);

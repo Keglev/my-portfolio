@@ -1,5 +1,5 @@
 /**
- * @file Projects.js
+ * @file Projects.jsx
  * @module components/Projects/Projects
  * @summary Renders the portfolio's Projects section.
  * @enterprise Reads curated project data directly from data/projects.config

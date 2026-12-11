@@ -1,5 +1,5 @@
 /**
- * @file ThemeContext.js
+ * @file ThemeContext.jsx
  * @module context/ThemeContext
  * @summary Provides light/dark theme state and a toggle to the component tree.
  * @enterprise Single source of truth for theme state, consumed by Sidebar

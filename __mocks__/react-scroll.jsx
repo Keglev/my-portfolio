@@ -1,5 +1,5 @@
 /**
- * @file react-scroll.js
+ * @file react-scroll.jsx
  * @module __mocks__/react-scroll
  * @summary Manual mock for react-scroll: renders Link as a plain anchor.
  * @enterprise react-scroll's Link registers a scroll-spy handler on mount

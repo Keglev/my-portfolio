@@ -1,5 +1,5 @@
 /**
- * @file App.js
+ * @file App.jsx
  * @module App
  * @summary Root application component; composes the fixed sidebar with the
  * scrollable main content column.

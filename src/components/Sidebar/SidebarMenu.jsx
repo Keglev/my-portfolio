@@ -1,5 +1,5 @@
 /**
- * @file SidebarMenu.js
+ * @file SidebarMenu.jsx
  * @module components/Sidebar/SidebarMenu
  * @summary Sidebar navigation links, language switcher, and CV download button.
  * @enterprise NAV_ITEMS ids must match the section wrapper ids in App.js

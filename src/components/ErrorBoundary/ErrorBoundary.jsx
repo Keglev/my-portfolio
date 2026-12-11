@@ -1,5 +1,5 @@
 /**
- * @file ErrorBoundary.js
+ * @file ErrorBoundary.jsx
  * @module components/ErrorBoundary/ErrorBoundary
  * @summary Catches unhandled React rendering errors and displays a
  * bilingual (DE + EN) fallback UI instead of a blank page.

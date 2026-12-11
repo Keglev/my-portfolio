@@ -1,6 +1,6 @@
 /**
- * @file index.js
- * @module src/index
+ * @file index.jsx
+ * @module index
  * @summary React app entry point: mounts App inside ErrorBoundary and
  * React.StrictMode onto the #root DOM node.
  * @enterprise ErrorBoundary wraps StrictMode (not the other way around) so

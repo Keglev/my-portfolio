@@ -1,5 +1,5 @@
 /**
- * @file Sidebar.js
+ * @file Sidebar.jsx
  * @module components/Sidebar/Sidebar
  * @summary Fixed left-hand navigation sidebar.
  * @enterprise Holds the name, the footer and the jump buttons to the German

@@ -1,5 +1,5 @@
 /**
- * @file CareerStrip.js
+ * @file CareerStrip.jsx
  * @module components/About/CareerStrip
  * @summary Condensed career and education strip: one line per station, two columns.
  * @enterprise Replaces the former full Experience and Education sections.
