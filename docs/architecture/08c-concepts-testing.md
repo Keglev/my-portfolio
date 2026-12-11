@@ -115,19 +115,17 @@ The deployed coverage report is available at
 Tested source locations:
 
 - `src/**/*.{js,jsx}` — React components, context, and config modules
-- `scripts/**/*.js` — CI scope-resolution and documentation build scripts
+- `scripts/**/*.js` — the dependency audit gate, the CI helpers and the
+  documentation build scripts
 
 Intentionally excluded from coverage:
 
 - Test files and fixtures (`src/__tests__/`, `__mocks__/`)
 - Test infrastructure (`config/vitest/`)
-- Standalone operator scripts (`audit-check.js`), run by hand and not part
-  of the application
 
-`audit-check.js` runs `npm audit --json` and fails on any high or critical
-finding. The `overrides` block it used to work around no longer exists:
-every entry pinned a vulnerable transitive of `react-scripts`, and all of
-them left with CRA.
+`audit-check.js` is the CI dependency audit gate: it runs `npm audit --json`
+and fails on any high or critical finding outside its allowlist. Its tests
+inject the process hooks, so no test spawns npm.
 
 ## Test doubles
 

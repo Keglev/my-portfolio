@@ -120,8 +120,6 @@ export default defineConfig({
         'src/__tests__/**',
         '__mocks__/**',
         'config/vitest/**',
-        // Standalone operator script, run by hand, not part of the app.
-        'scripts/audit-check.js',
         // Translation catalogues are DATA, not code. istanbul was reporting
         // them as 100%-covered files, which inflated the file count and
         // implied a test had somehow asserted a JSON literal.
@@ -193,6 +191,9 @@ export default defineConfig({
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
         '**/scripts/ci/*.js': {
+          statements: 85, branches: 85, functions: 85, lines: 85,
+        },
+        '**/scripts/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
         // Carve-out: markedConfig.js has its own entry further down.
