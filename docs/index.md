@@ -10,7 +10,7 @@ A personal portfolio built with React and Vite, styled with plain CSS and custom
 | Deployment | Vercel configuration, environment variables, and build process | [architecture/07b-deployment-configuration.md](architecture/07b-deployment-configuration.md) |
 | Deploy data flow | How data moves through the build pipeline to Vercel and GitHub Pages | [architecture/03-context.md](architecture/03-context.md) |
 | Tests | Test strategy, runner, coverage thresholds, and how to run locally | [architecture/08c-concepts-testing.md](architecture/08c-concepts-testing.md) |
-| Pipeline topology | CI/CD workflow map, concurrency groups, and live verification results | [architecture/07-deployment.md](architecture/07-deployment.md) |
+| Pipeline topology | CI/CD workflows, claimant and publish gates, concurrency and supply chain | [architecture/07-deployment.md](architecture/07-deployment.md) |
 | Frontend | Styling and localization guides | [architecture/08b-concepts-i18n-theming.md](architecture/08b-concepts-i18n-theming.md) |
 | Scripts | Build and quality-check tooling reference | [architecture/08d-concepts-build-tooling.md](architecture/08d-concepts-build-tooling.md) |
 | Templates | Blank templates for ADRs, component docs, and test plans | [templates/index.md](templates/index.md) |

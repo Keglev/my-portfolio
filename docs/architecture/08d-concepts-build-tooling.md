@@ -16,12 +16,14 @@ These scripts are executed directly by `npm run` commands or GitHub Actions work
 
 | Script | Purpose | Key inputs | Key outputs |
 |--------|---------|-----------|------------|
-| `audit-check.js` | Runs `npm audit --json`; fails the process if any high or critical vulnerabilities are found | npm audit JSON output | Exit code 0 (pass) / 1 (vulns found) / 2 (audit failed) |
-| `prepareVercelOutput.sh` | Assembles the Vercel Output API v3 artifact: resets `.vercel/output/`, copies `dist/`, writes `config.json`; fails loudly if `dist/` is missing | `dist/` | `.vercel/output/static/` |
+| `audit-check.js` | Runs `npm audit --json`; fails the process if any high or critical vulnerabilities are found outside its allowlist | npm audit JSON output | Exit code 0 (pass) / 1 (vulns found) / 2 (audit failed) |
+| `ci/injectBackLink.js` | Adds one idempotent "back to the docs" link to the coverage report before it is published | `coverage/index.html` | The same file with the link |
+
+The Vercel output (`.vercel/output/`) is written by `vercel build` itself; no script in this repository assembles it. The shell scripts that gate and publish the pipeline live in `.github/scripts/` and are described in [CI/CD Pipeline](07-deployment.md).
 
 ## Documentation Generation Scripts
 
-Scripts in `scripts/docs/` are called by the `architecture-docs.yml` GitHub Actions workflow to transform Markdown documentation into the deployable HTML site under `docs/_theme/`.
+`npm run docs:build` runs the scripts in `scripts/docs/` to turn the Markdown documentation into the HTML site. `docs-pr-check.yml` runs it on pull requests to catch build errors, and `docs-deploy.yml` runs it before publishing to `gh-pages`.
 
 | Script | Purpose |
 |--------|---------|

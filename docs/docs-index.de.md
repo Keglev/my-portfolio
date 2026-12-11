@@ -13,7 +13,7 @@ Die meisten verlinkten Seiten sind nur auf Englisch verfügbar; auf solchen Seit
 | Deployment | Vercel-Konfiguration, Umgebungsvariablen und Build-Prozess (EN) | [architecture/07b-deployment-configuration.md](architecture/07b-deployment-configuration.md) |
 | Deploy-Datenfluss | Wie Daten durch die Build-Pipeline zu Vercel und GitHub Pages fließen (EN) | [architecture/03-context.md](architecture/03-context.md) |
 | Tests | Teststrategie, Runner, Abdeckungsschwellen und lokale Ausführung (EN) | [architecture/08c-concepts-testing.md](architecture/08c-concepts-testing.md) |
-| Pipeline-Topologie | CI/CD-Workflow-Karte, Concurrency-Gruppen und Verifikationsergebnisse (EN) | [architecture/07-deployment.md](architecture/07-deployment.md) |
+| Pipeline-Topologie | CI/CD-Workflows, Claimant- und Publish-Gates, Concurrency und Lieferkette (EN) | [architecture/07-deployment.md](architecture/07-deployment.md) |
 | Frontend | Styling- und Lokalisierungsleitfäden (EN) | [architecture/08b-concepts-i18n-theming.md](architecture/08b-concepts-i18n-theming.md) |
 | Skripte | Referenz für Build- und Qualitätsprüfungs-Tooling (EN) | [architecture/08d-concepts-build-tooling.md](architecture/08d-concepts-build-tooling.md) |
 | Vorlagen | Leere Vorlagen für ADRs, Komponentendokumentation und Testpläne (EN) | [templates/index.md](templates/index.md) |
