@@ -15,7 +15,7 @@ This document maps the React component hierarchy from the root `App` component d
 
 ## Component Hierarchy Diagram
 
-The diagram shows every component `App` renders. Infrastructure utilities (`SpeedInsights`, `GlobalStyles`, `ThemeProvider`) are omitted from the diagram to keep the focus on UI structure — see [Entry Point](#entry-point) below for where they sit.
+The diagram shows every component `App` renders. Infrastructure utilities (`ThemeProvider`, `SpeedInsights`, `Analytics`) are omitted from the diagram to keep the focus on UI structure — see [Entry Point](#entry-point) below for where they sit.
 
 ```mermaid
 graph TD
@@ -40,8 +40,8 @@ graph TD
     MainContent --> Hero
     MainContent --> About
     About --> CareerStrip
-    MainContent --> Skills
     MainContent --> Projects
+    MainContent --> Skills
     Projects --> ProjectCard
     ProjectCard --> ProjectSummary
     ProjectCard --> ProjectLinks
@@ -56,17 +56,17 @@ graph TD
 
 ## Entry Point
 
-`src/index.js` mounts the tree as `<React.StrictMode><ErrorBoundary><App /></ErrorBoundary></React.StrictMode>` — `StrictMode` is the outermost wrapper, `ErrorBoundary` sits inside it, one level above `App`. `App` itself wraps its own render in `ThemeProvider` (see [Theme System](08b-concepts-i18n-theming.md#theme-system)), so every descendant can read the active theme via `useTheme()`.
+`src/index.jsx` mounts the tree as `<React.StrictMode><ErrorBoundary><App /></ErrorBoundary></React.StrictMode>` — `StrictMode` is the outermost wrapper, `ErrorBoundary` sits inside it, one level above `App`. `App` itself wraps its own render in `ThemeProvider` (see [Theme System](08b-concepts-i18n-theming.md#theme-system)), so every descendant can read the active theme via `useTheme()`.
 
 ## Sidebar Group
 
-The `Sidebar` component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and tracks an `activeSection` state derived from scroll position — it listens to `window.scroll` and iterates through sections bottom-to-top, so the deepest section the user has scrolled past is always the active one.
+The `Sidebar` component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and holds no state of its own: the highlight on the current section's link comes from react-scroll's `spy` option, which watches `div#scroll-container` (see [Page Structure and Navigation](06b-runtime-routing.md#active-section-highlight)).
 
 `Sidebar` renders its own name/title block and footer directly (via `Sidebar.css`, see [08b's Sidebar CSS section](08b-concepts-i18n-theming.md#sidebar-css)) and delegates the interactive controls to one sub-component:
 
 | Sub-component | Responsibility |
 |--------------|---------------|
-| `SidebarMenu` | Navigation links for each content section (receives `activeSection` as a prop, uses `react-scroll` for smooth scrolling), the DE/EN language switch, the theme toggle button, and the CV download link |
+| `SidebarMenu` | Navigation links for each content section (react-scroll `Link`s with smooth scrolling and `spy` for the active highlight), the DE/EN language switch, the theme toggle button, and the CV download link |
 
 ## Section Components
 
@@ -77,8 +77,8 @@ The main content area renders six section components in source order, each wrapp
 | `Hero` | First-viewport introduction: eyebrow line, headline, lead paragraph, and three CTAs (jump to Projects, download CV, jump to the career strip) |
 | `About` | Profile photo and four fixed-order storytelling blocks; renders `CareerStrip` as its final child |
 | `CareerStrip` | Condensed two-column career/education strip — replaces what were previously full standalone Education and Experience sections |
+| `Projects` | Project grid sourced from the static `data/projects.config` (no runtime or build-time fetch); placed before `Skills` so recruiters see the live systems first |
 | `Skills` | Single-column stack of skill groups sourced from `data/skills.config`; deliberately not a grid, so a recruiter can scan it without horizontal eye movement |
-| `Projects` | Project grid sourced from the static `data/projects.config` (no runtime or build-time fetch) |
 | `Contact` | Web3Forms-backed contact form (DSGVO consent checkbox, honeypot spam field) plus a row of direct social/email links |
 | `Legal` | Impressum and Datenschutz (privacy policy) content rendered from i18n HTML strings |
 

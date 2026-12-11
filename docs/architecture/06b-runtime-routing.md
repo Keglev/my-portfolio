@@ -9,7 +9,7 @@ The portfolio is a single-page application with no URL-based routing. All conten
 - [Navigation Model](#navigation-model)
 - [Section Registry](#section-registry)
 - [Scroll Navigation Sequence](#scroll-navigation-sequence)
-- [Active Section Tracking](#active-section-tracking)
+- [Active Section Highlight](#active-section-highlight)
 - [References](#references)
 
 ## Navigation Model
@@ -22,15 +22,17 @@ The portfolio is a single-page application with no URL-based routing. All conten
 
 `SidebarMenu` defines its navigation items in the `NAV_ITEMS` constant. Each entry maps a DOM `id` to the i18n key used as the link label. `Hero` and `Legal` are both intentionally absent from `NAV_ITEMS`: `Hero` is the page's default scroll position (nothing points back to it from the nav), and `Legal`'s two sub-sections are reached via scroll buttons in the sidebar footer instead.
 
-| Section ID | i18n key | App.js wrapper | Notes |
+| Section ID | i18n key | App.jsx wrapper | Notes |
 |-----------|---------|----------------|-------|
-| `About` | `about` | `div.section#About` | In `NAV_ITEMS`; fallback active section when scroll position matches nothing in `SECTIONS` (see below) |
+| `About` | `about` | `div.section#About` | In `NAV_ITEMS` |
+| `Projects` | `projects` | `div.section#Projects` | In `NAV_ITEMS`; data-driven from `data/projects.config`; placed before `Skills` |
 | `Skills` | `skills` | `div.section#Skills` | In `NAV_ITEMS` |
-| `Projects` | `projects` | `div.section#Projects` | In `NAV_ITEMS`; data-driven from `data/projects.config` |
 | `Contact` | `contact` | `div.section#Contact` | In `NAV_ITEMS` |
-| `Hero` | — | `div.section#Hero` | Not in `NAV_ITEMS` or `SECTIONS` — the page's top, not a nav destination |
-| `Impressum` | — | inside `div.section#Legal` | Scroll target for a `LegalButton` in the sidebar footer; not in `NAV_ITEMS` |
-| `Datenschutz` | — | inside `div.section#Legal` | Scroll target for a `LegalButton` in the sidebar footer; not in `NAV_ITEMS` |
+| `Hero` | — | `div.section#Hero` | Not in `NAV_ITEMS` — the page's top, not a nav destination |
+| `Impressum` | — | inside `div.section#Legal` | Scroll target for a jump button in the sidebar footer; not in `NAV_ITEMS` |
+| `Datenschutz` | — | inside `div.section#Legal` | Scroll target for a jump button in the sidebar footer; not in `NAV_ITEMS` |
+
+The order of `NAV_ITEMS` follows the order of the sections in `App.jsx`, so the sidebar lists them as the visitor meets them while scrolling.
 
 ## Scroll Navigation Sequence
 
@@ -42,34 +44,26 @@ sequenceDiagram
     participant SidebarMenu
     participant ReactScroll as react-scroll Link
     participant ScrollContainer as div#scroll-container
-    participant Sidebar
 
     User->>SidebarMenu: clicks nav link (e.g. "Projects")
     SidebarMenu->>ReactScroll: smooth=true, to="Projects", containerId="scroll-container"
     ReactScroll->>ScrollContainer: animates scrollTop to (div#Projects.offsetTop − 10px)
-    ScrollContainer-->>Sidebar: window scroll event fires
-    Sidebar->>Sidebar: recalculates activeSection from scroll position
-    Sidebar-->>SidebarMenu: updated activeSection prop ("Projects")
-    SidebarMenu-->>User: "Projects" nav link highlighted
+    ScrollContainer-->>ReactScroll: scroll event (spy listener on the container)
+    ReactScroll->>ReactScroll: div#Projects now covers the container's top
+    ReactScroll-->>User: "Projects" link gets the active class
 ```
 
 The `offset={-10}` prop on each `.sidebar-link` element stops the scroll slightly *before* the section heading, not after it — there is no fixed top bar to compensate for on this layout (sidebar is fixed only on desktop; on mobile it's a static block, not an overlay), so the offset's purpose is purely to avoid landing exactly flush with the heading's top edge.
 
-## Active Section Tracking
+## Active Section Highlight
 
-`Sidebar` recalculates the active section on every scroll event by iterating the `SECTIONS` constant bottom-to-top:
+The highlight is react-scroll's own `spy` option on each `Link`, not component state. `spy` registers a scroll listener on `div#scroll-container` (the `containerId`) and, on every scroll, checks whether the container's scroll position, shifted by the link's `offset` of −10 px, lies inside the link's target section. The link whose section contains that point gets the `activeClass` (`active`, styled in `Sidebar.css`); the others lose it.
 
-```js
-const SECTIONS = ['Legal', 'Contact', 'Projects', 'Skills'];
-```
-
-It compares `window.scrollY + window.innerHeight / 2` (the viewport midpoint) against each section's `offsetTop`. The first match wins, ensuring the deepest section the user has scrolled past is always highlighted. If no section matches (the user is above `Skills`, i.e. still in `Hero` or `About`), the fallback is `'About'`.
-
-Iterating bottom-to-top is the key invariant: without it, a user who has scrolled past `Projects` and into `Contact` would see `Projects` highlighted instead of `Contact`, because `Projects` appears earlier in a top-to-bottom pass.
+The container matters: the page itself never scrolls in this layout, only `div#scroll-container` does, so a listener on `window` would never fire. While the visitor is still in `Hero`, which has no nav link, no link is highlighted.
 
 ## References
 
 - [react-scroll documentation](https://github.com/fisshy/react-scroll)
-- [05b-building-blocks-components.md](05b-building-blocks-components.md) — props for `Sidebar` and `SidebarMenu`
-- [06-runtime.md](06-runtime.md) — activeSection state ownership
-- [05-building-blocks.md](05-building-blocks.md) — where sidebar components sit in the hierarchy
+- [Component Catalog](05b-building-blocks-components.md) — `Sidebar` and `SidebarMenu`
+- [Data Flow](06-runtime.md) — where state lives
+- [Building Blocks](05-building-blocks.md) — where sidebar components sit in the hierarchy
