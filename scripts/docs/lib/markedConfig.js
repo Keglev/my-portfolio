@@ -26,12 +26,9 @@ try {
 function slugify(text) {
   return text
     .replace(/<[^>]+>/g, '')
-    // Entities must be decoded BEFORE punctuation is stripped. marked escapes
-    // heading text before the renderer sees it, so an apostrophe arrives as
-    // "&#39;". Stripping punctuation first removes only the "&" and ";" and
-    // leaves the digits behind, turning "What's tested" into "what39s-tested"
-    // -- a silently broken anchor. Decoding first lets the strip below remove
-    // the real character.
+    // Decode entities before stripping punctuation: marked hands over "&#39;"
+    // for an apostrophe, and stripping first would turn "What's tested" into
+    // the broken anchor "what39s-tested".
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
     .replace(/&[a-z][a-z0-9]*;/gi, '')
@@ -55,10 +52,9 @@ function renderHeading(html, depth) {
 
 const markedInstance = new markedModule.Marked({
   renderer: {
-    // Since marked 14 a renderer receives the token object, whose `text` is
-    // the raw markdown. It must be rendered through the inline parser first:
-    // using token.text directly would publish "&" and quotes unescaped and
-    // show inline markdown such as `code` as literal backticks.
+    // marked 14+ passes the token, whose `text` is raw markdown; parseInline
+    // escapes "&" and quotes and renders inline markdown such as `code`
+    // (marked 14 release notes, renderer token API).
     heading(token) {
       return renderHeading(this.parser.parseInline(token.tokens), token.depth);
     },
