@@ -141,6 +141,7 @@ The single layout breakpoint is `max-width: 768px`. Below it the following chang
 | `.sidebar` | `position: fixed`, `width: 350px`, `height: 100vh` | `position: relative`, `width: 100%`, `height: auto` |
 | `.sidebar-menu` (nav links) | visible | `display: none` |
 | `.main-content` | `margin-left: 350px` | `margin-left: 0` |
+| `.project-links` (card links) | two columns | one column |
 | `.section` padding | `2rem 0` with `--padding-section` inside | reduced |
 
 ## Conventions
