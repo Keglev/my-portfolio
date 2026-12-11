@@ -1,0 +1,57 @@
+/*
+ * File: mermaid.css
+ * Module: docs/_theme/css/mermaid.css
+ * Summary: Layout of Mermaid diagrams on doc pages: the scrolling wrapper,
+ *   natural-size SVGs and thicker edges for legibility.
+ * Enterprise: Fifth of seven files concatenated into
+ *   docs/_theme/css/styles.css. Colours are not set here: page.html derives
+ *   Mermaid's themeVariables from the tokens and re-renders on theme change.
+ */
+
+.mermaid-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+/* Resets the pre/div that marked emits. width: max-content, not 100%: as the
+   wrapper's scroll content it must be as wide as the diagram, or a wide SVG
+   is clipped instead of producing a scrollbar. */
+.mermaid-wrapper pre.mermaid,
+.mermaid-wrapper div.mermaid {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Natural size, the wrapper scrolls: shrinking a wide diagram to the column
+   makes its labels unreadable. Pairs with useMaxWidth: false in page.html;
+   margin: auto centres narrow diagrams. */
+.mermaid-wrapper svg {
+  max-width: none;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Thicker edges and arrowheads for legibility */
+.mermaid-wrapper svg .edgePath path,
+.mermaid-wrapper svg .flowchart-link {
+  stroke-width: 2px !important;
+}
+
+.mermaid-wrapper svg .messageLine0,
+.mermaid-wrapper svg .messageLine1 {
+  stroke-width: 2px !important;
+}
+
+.mermaid-wrapper svg .actor line,
+.mermaid-wrapper svg .actor rect {
+  stroke-width: 2px !important;
+}

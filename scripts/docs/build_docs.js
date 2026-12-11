@@ -32,15 +32,11 @@ const THEME_DIR   = path.join(DOCS_DIR, '_theme');
 const TMPL_DIR    = path.join(THEME_DIR, 'templates');
 const CSS_DIR     = path.join(THEME_DIR, 'css');
 
-// CSS source files in cascade order; concatenated into one output stylesheet.
-// Order is load-bearing: tokens first, landing last so it can override shared
-// component rules. mermaid.css from the reference theme is deliberately not
-// ported — page.html keeps an explicit dark themeVariables Mermaid init
-// instead (see page.html).
-// Names, not absolute paths: run() resolves them against its cssDir so the
-// same list works for the real docs/ tree and for a test's temporary one.
+// CSS sources in cascade order: tokens first, landing last so it can override
+// shared component rules. Names, not paths: run() resolves them against its
+// cssDir, so the same list serves the real docs/ tree and a test's temp tree.
 const CSS_PART_NAMES = [
-  'tokens.css', 'base.css', 'layout.css', 'components.css', 'content.css', 'landing.css',
+  'tokens.css', 'base.css', 'layout.css', 'components.css', 'mermaid.css', 'content.css', 'landing.css',
 ];
 
 /**
@@ -119,7 +115,7 @@ function run({ docsDir = DOCS_DIR, tmplDir = TMPL_DIR, cssDir = CSS_DIR } = {}) 
   // Concatenate split CSS source files into a single output stylesheet
   if (!fs.existsSync(cssDir)) fs.mkdirSync(cssDir, { recursive: true });
   fs.writeFileSync(stylesOut, fontCss + '\n' + concatCss(cssParts), 'utf8');
-  console.log('[build_docs]  _theme/css/{tokens,base,layout,components,content,landing}.css → docs/_theme/css/styles.css');
+  console.log(`[build_docs]  ${CSS_PART_NAMES.length} theme stylesheets -> docs/_theme/css/styles.css`);
 
   // Assemble the bilingual landing pages and write them directly to docs/
   const landingEnHtml = assembleLanding(
