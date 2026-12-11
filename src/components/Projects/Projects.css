@@ -134,15 +134,17 @@
 /* Project Links */
 
 /* Stacked link column; replaces the former inline flex styles on the card. */
+/* Two columns: a single column left the right half of the card empty */
 .project-links {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 1.5rem;
   margin-top: 8px;
 }
 
+/* start, not the grid's default stretch: the link's hit area ends with its text */
 .project-link {
-  display: inline-block;
+  justify-self: start;
   color: var(--color-card-text-muted);
   text-decoration: none;
 }
@@ -164,6 +166,10 @@
 
   .project-grid--two-plus-one .project-card:last-child {
     width: 100%;
+  }
+
+  .project-links {
+    grid-template-columns: 1fr;
   }
 }
 
