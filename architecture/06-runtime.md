@@ -58,7 +58,7 @@ The app uses no global state management library such as Redux, Zustand, or MobX.
 | Project list (static import) | `projects.config.js` → `Projects` | Props to `ProjectCard`, `ProjectSummary` |
 | Active nav section | No React state — react-scroll's `spy` sets the `active` class on the link | — |
 | Current language | i18next module instance | `react-i18next` context (not component state) |
-| Active theme (light/dark) | `ThemeContext` (React context, persisted to `localStorage`) | Context to every descendant via `useTheme()` — see [Theme System](08b-concepts-i18n-theming.md#theme-system) |
+| Active theme (light/dark) | `ThemeContext` (React context, persisted to `localStorage`) | Context to every descendant via `useTheme()` — see [Theme System](08e-concepts-theming.md#theme-system) |
 | Legal / nav scroll targets | No state — DOM `getElementById` calls | — |
 
 Language selection is the one exception to pure component state: i18next maintains the current locale in its own module-level instance. All components subscribe to locale changes via the `useTranslation()` hook, which internally consumes the React context provided automatically by `initReactI18next`.
@@ -68,4 +68,4 @@ Language selection is the one exception to pure component state: i18next maintai
 - [React useState documentation](https://react.dev/reference/react/useState)
 - [i18next changeLanguage API](https://www.i18next.com/overview/api#changelanguage)
 - [Building Blocks](05-building-blocks.md) — where each stateful component sits in the hierarchy
-- [i18n & Theming](08b-concepts-i18n-theming.md) — language-switch sequence in detail
+- [Internationalisation](08b-concepts-i18n-theming.md) — language-switch sequence in detail

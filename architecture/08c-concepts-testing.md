@@ -69,7 +69,7 @@ group is checked as one aggregate of all files it matches.
 
 ### Exceptions
 
-Three modules are held to lower numbers. Each is a case where 85% is only
+Two modules are held to lower numbers. Each is a case where 85% is only
 reachable through filler assertions, or through a change that would make the
 suite worse than the gap it closes. The thresholds are set at or just under
 the measured value, so they are regression guards — a **drop** still fails
@@ -79,7 +79,6 @@ the build.
 |---|---|---|
 | `scripts/docs/lib/markedConfig.js` | 84 / 100 / 100 / 84 | The load-time `process.exit` fail-fast path for a missing `marked` install. It runs at import, before any export exists, through a CommonJS `require` that `vi.mock` cannot intercept. |
 | `scripts/docs/build_docs.js` | 95 / 50 / 90 / 95 | Branch gap only. The uncovered branches are CLI default-param bindings; exercising them requires letting a test write to the real, tracked `docs/` tree. |
-| `scripts/ci/detectPipelineScope.js` | 96 / 83 / 100 / 95 | Branch gap only. The one uncovered branch is the `require.main === module` CLI guard, which cannot be exercised in-process — running the file as a child process is not instrumented. It fell below the group threshold only when the file shrank (see [ADR-009](09-decisions/ADR-009-retire-code-reference.md)); the same single branch simply became a larger share of a smaller total. |
 
 Three files are excluded from collection outright, on the same principle:
 data is not code. The translation catalogues (`src/i18n/locales/*.json`),

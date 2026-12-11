@@ -29,7 +29,7 @@ These components form the outermost shell of the application, mounted in `src/in
 
 ## Sidebar Components
 
-`Sidebar` is fixed to the left of the viewport on desktop and collapses into a static top block on mobile (see [08b's responsive design table](08b-concepts-i18n-theming.md#responsive-design)).
+`Sidebar` is fixed to the left of the viewport on desktop and collapses into a static top block on mobile (see [the responsive design table in Theming & Styling](08e-concepts-theming.md#responsive-design)).
 
 | Component | File | Purpose |
 |-----------|------|---------|

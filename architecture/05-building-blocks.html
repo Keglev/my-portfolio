@@ -141,10 +141,10 @@
     class CareerStrip,ProjectCard,ProjectSummary,ProjectLinks l4
 </pre></div>
 <h2 id="entry-point">Entry Point</h2>
-<p><code>src/index.jsx</code> mounts the tree as <code>&lt;React.StrictMode&gt;&lt;ErrorBoundary&gt;&lt;App /&gt;&lt;/ErrorBoundary&gt;&lt;/React.StrictMode&gt;</code> — <code>StrictMode</code> is the outermost wrapper, <code>ErrorBoundary</code> sits inside it, one level above <code>App</code>. <code>App</code> itself wraps its own render in <code>ThemeProvider</code> (see <a href="08b-concepts-i18n-theming.html#theme-system">Theme System</a>), so every descendant can read the active theme via <code>useTheme()</code>.</p>
+<p><code>src/index.jsx</code> mounts the tree as <code>&lt;React.StrictMode&gt;&lt;ErrorBoundary&gt;&lt;App /&gt;&lt;/ErrorBoundary&gt;&lt;/React.StrictMode&gt;</code> — <code>StrictMode</code> is the outermost wrapper, <code>ErrorBoundary</code> sits inside it, one level above <code>App</code>. <code>App</code> itself wraps its own render in <code>ThemeProvider</code> (see <a href="08e-concepts-theming.html#theme-system">Theme System</a>), so every descendant can read the active theme via <code>useTheme()</code>.</p>
 <h2 id="sidebar-group">Sidebar Group</h2>
 <p>The <code>Sidebar</code> component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and holds no state of its own: the highlight on the current section&#39;s link comes from react-scroll&#39;s <code>spy</code> option, which watches <code>div#scroll-container</code> (see <a href="06b-runtime-routing.html#active-section-highlight">Page Structure and Navigation</a>).</p>
-<p><code>Sidebar</code> renders its own name/title block and footer directly (via <code>Sidebar.css</code>, see <a href="08b-concepts-i18n-theming.html#sidebar-css">08b&#39;s Sidebar CSS section</a>) and delegates the interactive controls to one sub-component:</p>
+<p><code>Sidebar</code> renders its own name/title block and footer directly (via <code>Sidebar.css</code>, see <a href="08e-concepts-theming.html#sidebar-css">the Sidebar CSS section of Theming &amp; Styling</a>) and delegates the interactive controls to one sub-component:</p>
 <table>
 <thead>
 <tr>
@@ -208,7 +208,7 @@
 <li><a href="https://react.dev/learn/passing-props-to-a-component">React component composition</a></li>
 <li><a href="https://github.com/fisshy/react-scroll">react-scroll documentation</a></li>
 <li><a href="06-runtime.html">06-runtime.md</a> — props and state flow between these components</li>
-<li><a href="08b-concepts-i18n-theming.html">08b: i18n &amp; Theming</a> — how translated strings and the active theme reach each component</li>
+<li><a href="08b-concepts-i18n-theming.html">Internationalisation</a> and <a href="08e-concepts-theming.html">Theming &amp; Styling</a> — how translated strings and the active theme reach each component</li>
 </ul>
 
     </article>

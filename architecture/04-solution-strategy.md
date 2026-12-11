@@ -28,7 +28,7 @@ The handful of decisions that shaped everything else, distinct from the [Constra
 
 - **Reliability**: one Vitest runner for both Node scripts and React components, sharing the Vite transform that builds the app — so the code under test is transformed exactly as the shipped code is. Coverage is enforced per file at 85%. See [Testing](08c-concepts-testing.md).
 - **Maintainability**: an ADR for every significant technical choice, and generated docs/coverage published to GitHub Pages on every successful deployment, so the *why* behind a decision and the current *state* of the code are both one click away.
-- **Internationalisation**: full EN/DE coverage enforced by keeping every visible string in i18next locale JSON — no hardcoded UI text. See [i18n & Theming](08b-concepts-i18n-theming.md).
+- **Internationalisation**: full EN/DE coverage enforced by keeping every visible string in i18next locale JSON — no hardcoded UI text. See [Internationalisation](08b-concepts-i18n-theming.md).
 
 ## References
 

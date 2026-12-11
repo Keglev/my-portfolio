@@ -165,7 +165,7 @@ before. Per-file means every module carries its own weight.</p>
 does not pass a top-level <code>perFile</code> on to glob groups; without the setting a
 group is checked as one aggregate of all files it matches.</p>
 <h3 id="exceptions">Exceptions</h3>
-<p>Three modules are held to lower numbers. Each is a case where 85% is only
+<p>Two modules are held to lower numbers. Each is a case where 85% is only
 reachable through filler assertions, or through a change that would make the
 suite worse than the gap it closes. The thresholds are set at or just under
 the measured value, so they are regression guards — a <strong>drop</strong> still fails
@@ -187,11 +187,6 @@ the build.</p>
 <td><code>scripts/docs/build_docs.js</code></td>
 <td>95 / 50 / 90 / 95</td>
 <td>Branch gap only. The uncovered branches are CLI default-param bindings; exercising them requires letting a test write to the real, tracked <code>docs/</code> tree.</td>
-</tr>
-<tr>
-<td><code>scripts/ci/detectPipelineScope.js</code></td>
-<td>96 / 83 / 100 / 95</td>
-<td>Branch gap only. The one uncovered branch is the <code>require.main === module</code> CLI guard, which cannot be exercised in-process — running the file as a child process is not instrumented. It fell below the group threshold only when the file shrank (see <a href="09-decisions/ADR-009-retire-code-reference.html">ADR-009</a>); the same single branch simply became a larger share of a smaller total.</td>
 </tr>
 </tbody></table>
 <p>Three files are excluded from collection outright, on the same principle:
