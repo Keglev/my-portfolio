@@ -1,17 +1,18 @@
-// =============================================================================
-// my-portfolio Docs — Runtime
-// Theme toggle, active-link marking, and the runtime EN/DE language switch.
-// Loaded on every generated docs page via footer.html.
-// =============================================================================
+/**
+ * @file docs.js
+ * @module docs/_theme/js/docs
+ * @summary Runtime of the docs site: theme toggle, active-link marking and
+ * the EN/DE language switch.
+ * @enterprise A classic script (footer.html loads it on every generated page
+ * without type="module"), so it uses var and IIFEs. Done at runtime so the
+ * build needs no per-page logic.
+ */
 
-// Single source of truth for the site's gh-pages path prefix -- kept as the
-// one occurrence of this string in the theme (see ROBOT PROMPT P9 amendment:
-// "make it ONE constant, not scattered").
+// The site's gh-pages path prefix; the only place the theme spells it out.
 var DOCS_BASE_PATH = "/my-portfolio";
 
-// Storage key is intentionally distinct from src/context/ThemeContext.js's
-// "portfolio-theme" (the live app's own key) so toggling theme on the docs
-// site never reads or overwrites the app's stored preference.
+// Distinct from the app's "portfolio-theme" key (src/context/ThemeContext.jsx),
+// so the docs toggle never reads or overwrites the app's stored preference.
 var THEME_STORAGE_KEY = "portfolio-docs-theme";
 
 // Theme toggle flips the attribute tokens.css keys off and persists the choice.
@@ -36,13 +37,9 @@ if (toggle) {
   });
 })();
 
-// Language switch: point EN/DE at the current page's translated twin when one
-// exists. Three pages are translated today -- the landing, the documentation
-// index, and ch01 (01-introduction-and-goals). On every other page DE is
-// shown disabled rather than pointed anywhere: sending a reader who asked for
-// German to an unrelated English page (or to the landing, losing their place)
-// is worse than telling them plainly that this page has no German version.
-// Done at runtime to avoid wiring a per-page twin URL through the build.
+// Language switch: EN/DE point at the page's translated twin (landing, docs
+// index, chapter 01). Elsewhere DE is disabled, not redirected: a reader who
+// asked for German should not lose their place on an unrelated page.
 (function () {
   var links = document.querySelectorAll(".lang-switch a");
   if (links.length < 2) return;
@@ -86,11 +83,8 @@ if (toggle) {
     enableBoth();
     en.href = dir + "01-introduction-and-goals.html"; de.href = path; current(de);
   } else {
-    // English-only page: there is no German twin, so EN stays active and DE
-    // is shown disabled -- greyed, inert, and explaining itself on hover
-    // (see .lang-switch a[aria-disabled] in components.css). Removing the
-    // href is what actually blocks navigation; aria-disabled is what tells
-    // assistive tech, and neither alone is enough.
+    // No German twin: removing href blocks navigation, aria-disabled tells
+    // assistive tech; both are needed. Styled in components.css.
     en.href = path;
     en.removeAttribute("aria-disabled");
     en.removeAttribute("title");

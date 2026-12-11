@@ -1,4 +1,13 @@
-/* ─── Layout Shell ───────────────────────────────── */
+/*
+ * File: App.css
+ * Module: App.css
+ * Summary: Page shell: the sidebar beside the scrolling main column
+ *   (stacked below 768px) and the section wrapper.
+ * Enterprise: .main-content (#scroll-container) scrolls, not the window;
+ *   react-scroll's links and spy target it, so it owns overflow-y.
+ */
+
+/* Layout shell */
 
 .container {
   display: flex;
@@ -11,7 +20,7 @@
   }
 }
 
-/* ─── Main Content ───────────────────────────────── */
+/* Main content */
 
 .main-content {
   flex: 1;
@@ -28,13 +37,12 @@
   }
 }
 
-/* ─── Section ────────────────────────────────────── */
+/* Section */
 
 .section {
   padding: 1.25rem 0;
   min-height: auto; /* Sections are as tall as their content — no artificial gaps */
-  /* The sidebar is static on mobile (no fixed top bar), so we only need a
-     small buffer to stop slightly before the heading, not scroll past it */
+  /* Small buffer: the sidebar is static on mobile, so nothing covers the heading */
   scroll-margin-top: 10px;
   /* Constrained reading measure: a full-width column next to the sidebar reads
      as empty; ~1100px reads as intentional and keeps line lengths comfortable. */

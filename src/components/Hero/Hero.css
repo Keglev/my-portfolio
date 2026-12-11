@@ -7,7 +7,7 @@
  *   deliberately (see the WHY comment below), not accidental duplication.
  */
 
-/* --- Hero --- */
+/* Hero */
 
 .hero {
   display: flex;
@@ -79,10 +79,9 @@
   transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* Shared "outline" button recipe -- kept in sync with .contact-clear and
-   .contact-submit in Contact.css. A pale/page-level border reads as
-   near-invisible in light mode, so all three use the accent color at rest,
-   not just on hover, and fill solid on hover/focus for a clear pressed state. */
+/* Outline button recipe shared with .contact-submit and .contact-clear
+   (Contact.css); keep in sync. Accent border at rest, because a page-level
+   border is near-invisible in the light theme; solid fill on hover and focus. */
 .hero-btn.ghost {
   background: transparent;
   color: var(--color-text);
@@ -96,7 +95,7 @@
   color: var(--color-accent-contrast);
 }
 
-/* --- Responsive --- */
+/* Responsive */
 
 @media (max-width: 768px) {
   .hero {

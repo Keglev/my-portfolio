@@ -20,7 +20,7 @@ import path from 'node:path';
 import { assembleLanding, concatCss, run } from '../../../../scripts/docs/build_docs.js';
 
 const CSS_PARTS = [
-  'tokens.css', 'base.css', 'layout.css', 'components.css', 'content.css', 'landing.css',
+  'tokens.css', 'base.css', 'layout.css', 'components.css', 'mermaid.css', 'content.css', 'landing.css',
 ];
 
 let tmpRoot;

@@ -4,7 +4,7 @@
  * Summary: Typography for rendered markdown content inside .article --
  *   prose, headings, tables, inline code, code blocks, block quotes.
  *   Scoped to .article so it never reaches the surrounding chrome.
- * Enterprise: Fifth of seven files concatenated into
+ * Enterprise: Sixth of seven files concatenated into
  *   docs/_theme/css/styles.css (see tokens.css's header); .article is kept
  *   (not renamed to the reference's .doc-body) because scripts/docs/lib and
  *   page.html's TOC-highlight script already select on it.
@@ -58,7 +58,7 @@
 .article li > ul,
 .article li > ol { margin-top: 0.3rem; margin-bottom: 0.1rem; }
 
-/* --- Tables --- */
+/* Tables */
 .article table {
   width: 100%;
   border-collapse: collapse;
@@ -84,7 +84,7 @@
 }
 .article tr:nth-child(even) td { background: var(--surface-2); }
 
-/* --- Inline code --- */
+/* Inline code */
 .article code {
   font-family: var(--font-mono);
   font-size: 0.85em;
@@ -95,7 +95,7 @@
   color: var(--link);
 }
 
-/* --- Code blocks --- */
+/* Code blocks */
 .article pre {
   background: var(--code-bg);
   border: 1px solid var(--code-border);
@@ -115,7 +115,7 @@
   color: var(--text);
 }
 
-/* --- Block quotes --- */
+/* Block quotes */
 .article blockquote {
   border-left: 4px solid var(--accent);
   padding: 0.5rem 1.25rem;
