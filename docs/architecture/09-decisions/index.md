@@ -24,6 +24,7 @@ is the fastest way to understand *why* the project is structured the way it is.
 | [ADR-011](ADR-011-claimant-gate-and-tested-commit-deploys.md) | Claimant Gates and Tested-Commit Deploys | Accepted |
 | [ADR-012](ADR-012-eslint-10-plugin-replacement.md) | ESLint 10 with @eslint-react and jsx-a11y-x | Accepted |
 | [ADR-013](ADR-013-native-anchor-navigation.md) | Native Anchor Navigation instead of react-scroll | Accepted |
+| [ADR-014](ADR-014-build-time-pre-rendering.md) | Build-Time Pre-Rendering of the German Page | Accepted |
 
 ## How to read an ADR
 

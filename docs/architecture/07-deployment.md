@@ -111,7 +111,7 @@ The skip lists are allow-lists of what may be skipped: a path not on a list publ
 
 1. Pull the production settings with the pinned Vercel CLI (`vercel pull --environment=production`).
 2. Take the Web3Forms key from the GitHub secret `VITE_WEB3FORMS_KEY`. Vercel stores the key as Sensitive and never hands its value to the CLI, so the `[SENSITIVE]` placeholder is removed; an empty secret stops the run.
-3. `vercel build --prod`, which runs `vite build` and writes `.vercel/output/` with the redirects and headers from `vercel.json`.
+3. `vercel build --prod`, which runs `npm run build` (client build and pre-render) and writes `.vercel/output/` with the redirects and headers from `vercel.json`.
 4. Verify that the key is in the built bundle (prints a file count, never the value).
 5. `vercel deploy --prebuilt --prod`.
 6. Smoke-test `https://carloskeglevich.de` (three attempts, HTTP 200 required). The custom domain is tested, not the `*.vercel.app` URL: a healthy build behind a broken domain assignment must fail the deploy.
