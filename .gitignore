@@ -6,8 +6,9 @@
 # testing
 /coverage
 
-# production build (Vite)
+# production build (Vite): the client bundle and the build-time renderer
 /dist
+/dist-ssr
 
 # misc
 .env

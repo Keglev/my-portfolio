@@ -97,15 +97,20 @@ function describeGaps({ unassigned, overlapping, emptyGroups }) {
   ];
 }
 
+// The environment Vitest passes to a function-form config when it runs tests.
+const VITEST_CONFIG_ENV = { command: 'serve', mode: 'test', isSsrBuild: false, isPreview: false };
+
 /**
- * Loads the Vite config the way Vitest does: as an ES module.
+ * Loads the Vite config the way Vitest does: as an ES module, calling it
+ * with Vitest's environment when it exports a function.
  *
  * @param {string} configPath - absolute path
  * @returns {Promise<Object>}
  */
 async function loadConfig(configPath) {
   const module = await import(pathToFileURL(configPath).href);
-  return module.default;
+  const config = module.default;
+  return typeof config === 'function' ? config(VITEST_CONFIG_ENV) : config;
 }
 
 /**

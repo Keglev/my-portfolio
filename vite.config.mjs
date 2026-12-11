@@ -10,7 +10,7 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   // JSX transform + Fast Refresh; the automatic runtime needs no `import React`.
   plugins: [react()],
 
@@ -32,6 +32,17 @@ export default defineConfig({
     // portfolio whose source is already on GitHub -- there is nothing to
     // conceal, and readable stack traces are worth more than the bytes.
     sourcemap: true,
+
+    // The second build (`vite build --ssr src/entry-server.jsx`) produces the
+    // renderer scripts/prerender.js runs at build time. It goes to its own
+    // folder, so it is never deployed, and as .mjs, because package.json has
+    // no "type": "module" and Node would otherwise load it as CommonJS.
+    ...(isSsrBuild && {
+      outDir: 'dist-ssr',
+      sourcemap: false,
+      copyPublicDir: false,
+      rolldownOptions: { output: { entryFileNames: '[name].mjs' } },
+    }),
   },
 
   server: {
@@ -139,7 +150,8 @@ export default defineConfig({
           statements: 85, branches: 85, functions: 85, lines: 85,
           perFile: true,
         },
-        '**/scripts/*.js': {
+        // Carve-out: prerender.js has its own entry further down.
+        '**/scripts/!(prerender).js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
           perFile: true,
         },
@@ -159,6 +171,14 @@ export default defineConfig({
           perFile: true,
         },
 
+        // Uncovered branch: the require.main guard that runs the script from
+        // the command line; covering it means running it as a child process,
+        // which istanbul does not measure.
+        '**/scripts/prerender.js': {
+          statements: 95, branches: 83, functions: 100, lines: 95,
+          perFile: true,
+        },
+
         // Uncovered branches: CLI default parameters that point at the real,
         // tracked docs/ tree; a test would have to write into it.
         '**/scripts/docs/build_docs.js': {
@@ -169,4 +189,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

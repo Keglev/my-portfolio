@@ -2,7 +2,7 @@
   "git": {
     "deploymentEnabled": { "main": false }
   },
-  "buildCommand": "vite build",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
     { "source": "/Carlos_Keglevich_Lebenslauf_DE.pdf", "destination": "/Carlos_Keglevich_Java_Entwickler.pdf", "permanent": true },

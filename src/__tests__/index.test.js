@@ -2,66 +2,54 @@
  * @file index.test.js
  * @module src/__tests__/index
  * @testing index.jsx
- * @description Contract tests for the entry point: it calls
- * ReactDOM.createRoot on the #root element, calls render exactly once
- * with a React element, and roots that tree in React.StrictMode.
+ * @description Contract tests for the browser entry point: it hydrates the
+ * pre-rendered #root when the page carries markup (production build) and
+ * renders from scratch when #root is empty (dev server), in both cases with
+ * the shared Root tree.
  *
- * Note: createRoot/render calls are tracked via a plain array in the mock
- * factory closure rather than vi.fn(). The array is read back through the
- * mocked module's own `__renders` export, which guarantees the assertions
- * inspect the same instance index.jsx wrote to -- importing the entry point
- * dynamically means module identity, not closure scope, is what ties them
- * together.
+ * Note: index.jsx runs at import, so each test resets the module registry,
+ * prepares #root and imports it again. Calls are recorded in a plain array
+ * read back through the mocked module's own `__calls` export, which ties the
+ * assertions to the instance index.jsx used.
  */
-import React from 'react';
-
-vi.mock('../App', () => ({ default: function App() { return null; } }));
-
-vi.mock('../components/ErrorBoundary/ErrorBoundary', () => ({
-  default: function ErrorBoundary({ children }) { return children || null; },
-}));
+vi.mock('../Root', () => ({ default: function Root() { return null; } }));
 
 vi.mock('react-dom/client', () => {
-  const renders = [];
+  const calls = [];
   const createRoot = (container) => ({
-    render(element) { renders.push({ container, element }); },
+    render(element) { calls.push({ kind: 'render', container, element }); },
   });
-  return { default: { createRoot }, createRoot, __renders: renders };
+  const hydrateRoot = (container, element) => { calls.push({ kind: 'hydrate', container, element }); };
+  return { default: { createRoot, hydrateRoot }, createRoot, hydrateRoot, __calls: calls };
 });
 
+async function loadEntry(rootHtml) {
+  vi.resetModules();
+  // The mocked module keeps its array across resets; empty it first.
+  const { __calls } = await import('react-dom/client');
+  __calls.length = 0;
+  document.body.innerHTML = `<div id="root">${rootHtml}</div>`;
+  await import('../index.jsx');
+  const { default: Root } = await import('../Root');
+  return { calls: __calls, Root };
+}
+
 describe('index', () => {
-  let renders;
+  it('should hydrate the Root tree into #root when the page was pre-rendered', async () => {
+    const { calls, Root } = await loadEntry('<main>pre-rendered</main>');
 
-  beforeAll(async () => {
-    document.body.innerHTML = '<div id="root"></div>';
-
-    // Importing the entry point is what executes it -- index.jsx runs its
-    // createRoot/render at module scope, so the import IS the act phase for
-    // every test below.
-    await import('../index.jsx');
-    ({ __renders: renders } = await import('react-dom/client'));
+    expect(calls).toHaveLength(1);
+    expect(calls[0].kind).toBe('hydrate');
+    expect(calls[0].container).toBe(document.getElementById('root'));
+    expect(calls[0].element.type).toBe(Root);
   });
 
-  it('should call createRoot with the #root DOM element when index.jsx runs', () => {
-    expect(renders).toHaveLength(1);
-    expect(renders[0].container).toBe(document.getElementById('root'));
-  });
+  it('should render the Root tree into #root when the page was not pre-rendered', async () => {
+    const { calls, Root } = await loadEntry('');
 
-  it('should call root.render exactly once when index.jsx runs', () => {
-    expect(renders).toHaveLength(1);
-  });
-
-  it('should pass a React element (JSX tree) to render when index.jsx runs', () => {
-    const jsx = renders[0].element;
-
-    expect(jsx).toBeDefined();
-    expect(typeof jsx).toBe('object');
-    expect(jsx.props).toBeDefined();
-  });
-
-  it('should root the render tree in React.StrictMode when index.jsx runs', () => {
-    const jsx = renders[0].element;
-
-    expect(jsx.type).toBe(React.StrictMode);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].kind).toBe('render');
+    expect(calls[0].container).toBe(document.getElementById('root'));
+    expect(calls[0].element.type).toBe(Root);
   });
 });
