@@ -77,6 +77,12 @@ jobs:
       - name: Run tests with coverage
         run: npm run test:coverage
 
+      # Coverage thresholds are set per group of files. A file in no group is
+      # never gated and a group matching no file gates nothing; Vitest reports
+      # neither, so this step does.
+      - name: Check the coverage threshold groups
+        run: node scripts/ci/checkCoveragePartition.js
+
       # Proves the bundle builds. The deploy builds again with Vercel's project
       # settings and secrets; this build ships nowhere.
       - name: Build
