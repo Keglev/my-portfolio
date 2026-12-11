@@ -2,12 +2,15 @@
  * @file projectsUtils.test.js
  * @module src/__tests__/components/projectsUtils
  * @testing components/Projects/projectsUtils.js
- * @description Contract tests for generatePlaceholderSVGDataUrl: it
- * produces a data URI whose payload is well-formed SVG with valid colours,
- * escapes XML special characters in the title, and falls back to "Project"
- * as the title when none is given.
+ * @description Contract tests for the project card helpers:
+ * - generatePlaceholderSVGDataUrl produces a data URI whose payload is
+ *   well-formed SVG with valid colours, escapes XML special characters in the
+ *   title, and falls back to "Project" as the title when none is given;
+ * - projectTitle picks the name for the active language;
+ * - resolveImageSrc follows the fallback order theme + language, theme +
+ *   English, dark + English, placeholder.
  */
-import { generatePlaceholderSVGDataUrl } from '../../components/Projects/projectsUtils';
+import { generatePlaceholderSVGDataUrl, projectTitle, resolveImageSrc } from '../../components/Projects/projectsUtils';
 
 const PREFIX = 'data:image/svg+xml;charset=UTF-8,';
 
@@ -43,10 +46,49 @@ describe('projectsUtils', () => {
     expect(doc.documentElement.textContent).toContain(`R&D "Tool" it's`);
   });
 
-  it('should give every fill a hex colour after the single decode a browser performs', () => {
+  it('should give every fill a hex colour when the URI is decoded once, as a browser does', () => {
     const doc = parseSvg(generatePlaceholderSVGDataUrl('StockEase'));
     const fills = [...doc.querySelectorAll('[fill]')].map((el) => el.getAttribute('fill'));
 
     expect(fills).toEqual(['#0f2238', '#9ec7ef', '#7aa7d9']);
+  });
+
+  describe('projectTitle', () => {
+    it('should return the German name when the locale is de and the English name otherwise', () => {
+      const project = { displayNameEn: 'Maintenance Assistant', displayNameDe: 'Wartungsassistent' };
+
+      expect(projectTitle(project, 'de')).toBe('Wartungsassistent');
+      expect(projectTitle(project, 'en')).toBe('Maintenance Assistant');
+    });
+  });
+
+  describe('resolveImageSrc', () => {
+    const project = {
+      displayNameEn: 'Demo',
+      displayNameDe: 'Demo-DE',
+      images: { dark: { en: '/d-en.webp', de: '/d-de.webp' }, light: { en: '/l-en.webp' } },
+    };
+
+    it('should return the image for the theme and language when it exists', () => {
+      expect(resolveImageSrc(project, 'dark', 'de')).toBe('/d-de.webp');
+    });
+
+    it('should fall back to the English image of the theme when the language has none', () => {
+      expect(resolveImageSrc(project, 'light', 'de')).toBe('/l-en.webp');
+    });
+
+    it('should fall back to the dark English image when the theme has no images', () => {
+      const darkOnly = { ...project, images: { dark: project.images.dark } };
+
+      expect(resolveImageSrc(darkOnly, 'light', 'en')).toBe('/d-en.webp');
+    });
+
+    // The placeholder carries the localized title, so the German name proves
+    // the language reached the last step of the chain.
+    it('should return the placeholder with the localized title when no image is configured', () => {
+      const src = resolveImageSrc({ displayNameEn: 'Demo', displayNameDe: 'Demo-DE' }, 'dark', 'de');
+
+      expect(src).toBe(generatePlaceholderSVGDataUrl('Demo-DE'));
+    });
   });
 });

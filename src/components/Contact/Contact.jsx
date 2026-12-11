@@ -1,12 +1,11 @@
 /**
- * @file Contact.js
+ * @file Contact.jsx
  * @module components/Contact/Contact
  * @summary Contact section with a Web3Forms-backed form and social links.
  * @enterprise Web3Forms is static-site friendly (no own backend needed);
  * the public access key comes from the VITE_WEB3FORMS_KEY environment
  * variable, injected at build time by the deploy workflow. Includes a
- * required DSGVO
- * consent checkbox (submit stays disabled until checked) and a hidden
+ * required DSGVO consent checkbox (submit stays disabled until checked) and a hidden
  * honeypot field ("botcheck") that Web3Forms uses for spam filtering. The
  * social links (GitHub/LinkedIn/Xing/email) are a direct-contact fallback
  * for visitors who skip the form entirely.
@@ -65,11 +64,9 @@ const Contact = () => {
     }
   };
 
-  // Name/email/message are uncontrolled and reset natively via the button's own
-  // type="reset" default action; consent and the status message are React state,
-  // so they're cleared here. Wired to onClick (not the form's onReset) because
-  // handleSubmit also calls form.reset() imperatively on success, and that must
-  // not clear the just-set success status.
+  // The text fields reset natively (type="reset"); consent and status are state.
+  // onClick, not the form's onReset: handleSubmit calls form.reset() on success,
+  // and that must not clear the success status it has just set.
   const handleClear = () => {
     setConsent(false);
     setStatus('idle');
@@ -80,10 +77,8 @@ const Contact = () => {
       <h2>{t('contactSection.heading')}</h2>
       <p className="contact-lead">{t('contactSection.lead')}</p>
 
-      {/* aria-label gives the form an accessible name, which promotes it to a
-          named `form` landmark for screen readers instead of an anonymous
-          group. It is also what lets tests address the form by role rather
-          than reaching into the DOM. */}
+      {/* The accessible name makes the form a named landmark for screen
+          readers, and lets tests find it by role instead of DOM queries. */}
       <form
         className="contact-form"
         aria-label={t('contactSection.title')}

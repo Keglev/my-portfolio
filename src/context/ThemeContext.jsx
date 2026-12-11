@@ -1,11 +1,11 @@
 /**
- * @file ThemeContext.js
+ * @file ThemeContext.jsx
  * @module context/ThemeContext
  * @summary Provides light/dark theme state and a toggle to the component tree.
  * @enterprise Single source of truth for theme state, consumed by Sidebar
  * (toggle UI) and ProjectCard (theme-specific screenshot selection). Mirrors
  * state to the <html data-theme> attribute so index.css's CSS variable
- * overrides apply without prop-drilling into every styled component.
+ * overrides apply without passing the theme down as a prop.
  * Persists the choice in localStorage; getInitialTheme() falls back to dark
  * (the site's default identity) if storage throws, which keeps SSR,
  * private-mode, and test environments working without a special case.

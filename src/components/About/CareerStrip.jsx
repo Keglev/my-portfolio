@@ -1,9 +1,8 @@
 /**
- * @file CareerStrip.js
+ * @file CareerStrip.jsx
  * @module components/About/CareerStrip
  * @summary Condensed career and education strip: one line per station, two columns.
- * @enterprise Replaces the former full Experience and Education sections.
- * The wrapper id "Career" is the scroll target of the Hero "Experience"
+ * @enterprise The wrapper id "Career" is the scroll target of the Hero "Experience"
  * CTA. Rendered as About's final section, not standalone.
  */
 import { useTranslation } from 'react-i18next';
