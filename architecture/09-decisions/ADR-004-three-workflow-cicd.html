@@ -13,7 +13,7 @@
   <title>ADR-004: Three-Workflow CI/CD Architecture — my-portfolio docs</title>
 
   <!-- Set the theme before paint to avoid a flash. Dark is the fallback
-       default, mirroring src/context/ThemeContext.js's own no-storage
+       default, mirroring src/context/ThemeContext.jsx's own no-storage
        fallback -- see docs/_theme/js/docs.js for the storage key. -->
   <script>
     (function () {
@@ -105,7 +105,7 @@
 <li><a href="#references">References</a></li>
 </ul>
 <h2 id="status">Status</h2>
-<p>Accepted — topology since evolved to four workflows with parallel docs dispatch; see <a href="#update-2026-07-17">Update</a> below. The site this workflow publishes was later renamed from &quot;API docs&quot; to the Code Reference, and its dispatch input from <code>apiDocs</code> to <code>codeRef</code> — see <a href="ADR-008-code-reference.html">ADR-008</a>. That site was then retired altogether and the workflow reduced to publishing coverage, as <code>coverage.yml</code>; see <a href="ADR-009-retire-code-reference.html">ADR-009</a>. This section describes the original decision as made and is left unedited.</p>
+<p>Accepted (superseded by <a href="ADR-010-four-workflow-dispatch-topology.html">ADR-010</a>, itself superseded by <a href="ADR-011-claimant-gate-and-tested-commit-deploys.html">ADR-011</a>) — topology since evolved to four workflows with parallel docs dispatch; see <a href="#update-2026-07-17">Update</a> below. The site this workflow publishes was later renamed from &quot;API docs&quot; to the Code Reference, and its dispatch input from <code>apiDocs</code> to <code>codeRef</code> — see <a href="ADR-008-code-reference.html">ADR-008</a>. That site was then retired altogether and the workflow reduced to publishing coverage, as <code>coverage.yml</code>; see <a href="ADR-009-retire-code-reference.html">ADR-009</a>. This section describes the original decision as made and is left unedited.</p>
 <h2 id="context">Context</h2>
 <p>An initial single-workflow approach covering lint, test, build, fetch, and
 deploy became difficult to maintain. It also caused unnecessary full re-runs
