@@ -1,19 +1,13 @@
 /**
- * @file eslint.config.js
+ * @file eslint.config.mjs
  * @module eslint.config
- * @summary ESLint 10 flat configuration, replacing the CRA `react-app` preset.
- * @enterprise eslint-config-react-app shipped inside react-scripts and died
- * with it. It was also pinned to ESLint 8, so removing CRA is what unblocked
- * flat config. Rule parity against the old preset is documented per-block
- * below -- see ADR-007 for the migration record.
- *
- * React rules come from @eslint-react and accessibility rules from
- * eslint-plugin-jsx-a11y-x, because eslint-plugin-react and
- * eslint-plugin-jsx-a11y do not support ESLint 10.
- *
- * Flat config replaces .eslintrc.json AND the package.json "eslintConfig"
- * block, both of which were deleted; having had the same preset declared in
- * two places was itself a latent drift risk.
+ * @summary ESLint 10 flat configuration for the whole repository.
+ * @enterprise One block per file family (app, tests, Node scripts, root
+ * configs, docs theme script), because each runs in a different environment
+ * and needs its own globals. React rules come from @eslint-react and
+ * accessibility rules from eslint-plugin-jsx-a11y-x, because
+ * eslint-plugin-react and eslint-plugin-jsx-a11y do not support ESLint 10
+ * (ADR-012). `npm run lint` is expected at 0 errors and 0 warnings.
  */
 import js from '@eslint/js';
 import globals from 'globals';
@@ -25,15 +19,11 @@ import testingLibrary from 'eslint-plugin-testing-library';
 
 export default [
   {
-    // Generated and vendored output. Flat config has no .eslintignore, so
-    // ignores live here. docs/jsdoc and docs/coverage are generated HTML with
-    // bundled scripts; docs/_theme/vendor is the Mermaid copy build_docs.js
-    // takes from node_modules; dist/ and coverage/ are build artifacts.
-    ignores: ['dist/**', 'build/**', 'coverage/**', 'docs/jsdoc/**', 'docs/coverage/**', 'docs/_theme/vendor/**', 'node_modules/**'],
+    // Generated and vendored output: build and coverage artifacts, the
+    // published coverage copy, and the Mermaid bundle build_docs.js vendors.
+    ignores: ['dist/**', 'coverage/**', 'docs/coverage/**', 'docs/_theme/vendor/**', 'node_modules/**'],
   },
 
-  // Baseline correctness rules. react-app was itself built on top of
-  // eslint:recommended, so this is the closest direct equivalent.
   js.configs.recommended,
 
   {
@@ -44,14 +34,9 @@ export default [
       ecmaVersion: 2022,
       sourceType: 'module',
       globals: {
-        // Browser globals (window, document, fetch, localStorage...). react-app
-        // supplied these via its env config; flat config requires them to be
-        // declared explicitly.
         ...globals.browser,
       },
       parserOptions: {
-        // Enables JSX parsing without a separate parser. The automatic runtime
-        // means no `import React` is needed, matching vite.config.mjs.
         ecmaFeatures: { jsx: true },
       },
     },
@@ -61,11 +46,6 @@ export default [
       'jsx-a11y-x': jsxA11y,
     },
     rules: {
-      // --- Parity with react-app ---------------------------------------
-      // react-app needed eslint-plugin-react's jsx-uses-vars so that a
-      // component rendered as <Component /> did not count as unused. ESLint
-      // 10 tracks JSX references itself, so no plugin rule is needed.
-
       // ESLint 9 changed the no-unused-vars default for caught errors from
       // 'none' to 'all', which newly flags this codebase's deliberate
       // `catch (e) { /* ignore */ }` guards. Pinned back to the ESLint 8
@@ -74,30 +54,16 @@ export default [
       // catch binding (`catch {`) is a clean follow-up, not build work.
       'no-unused-vars': ['error', { caughtErrors: 'none' }],
 
-      // react-app enabled rules-of-hooks as an error and exhaustive-deps as a
-      // warning. Both are preserved at the same severity so this migration
-      // does not silently change what fails the build.
       ...reactHooks.configs.recommended.rules,
       'react-hooks/exhaustive-deps': 'warn',
 
-      // react-app included a subset of jsx-a11y as warnings. Kept rather than
-      // dropped: accessibility regressions should stay visible in a
-      // public-facing portfolio. The -x fork keeps the same recommended rule
-      // set under its own rule prefix.
+      // The -x fork keeps jsx-a11y's recommended set under its own prefix.
       ...jsxA11y.configs.recommended.rules,
 
-      // --- Deliberately NOT carried over -------------------------------
-      // react-app also bundled eslint-plugin-import and eslint-plugin-flowtype.
-      // flowtype is dead (no Flow here), and import resolution is now Vite's
-      // job -- a bad import fails the build loudly rather than needing a lint
-      // rule.
+      // No import plugin: Vite fails the build on a bad import.
 
-      // --- New, not present under react-app ----------------------------
-      // Vite's Fast Refresh only updates a module cleanly when it exports
-      // components and nothing else. CRA's refresh plugin tolerated mixed
-      // exports and silently full-reloaded instead; this surfaces it.
-      // allowConstantExport covers the `export const X = ...` constants that
-      // sit alongside components in this codebase.
+      // Fast Refresh hot-swaps only modules that export components alone;
+      // allowConstantExport permits the constants exported beside them.
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
@@ -126,16 +92,11 @@ export default [
   },
 
   {
-    // Test and mock files. Replaces the `react-app/jest` half of the old
-    // preset, which supplied the test globals. Without this block every
-    // `describe`/`it`/`expect`/`vi` in the suite reports as no-undef.
+    // Test and mock files: Vitest runs with `globals: true`.
     files: ['src/__tests__/**/*.{js,jsx}', '__mocks__/**/*.{js,jsx}'],
     languageOptions: {
       globals: {
-        // Vitest runs with `globals: true`, and its global names are the Jest
-        // ones -- describe/it/expect/beforeEach/afterEach/beforeAll/afterAll.
-        // The `globals` package ships no vitest set, and reusing the jest set
-        // is accurate rather than lazy: these are the same identifiers.
+        // The `globals` package has no vitest set; Vitest uses the Jest names.
         ...globals.jest,
         // The one name Vitest does NOT share with Jest.
         vi: 'readonly',
@@ -146,10 +107,7 @@ export default [
       'testing-library': testingLibrary,
     },
     rules: {
-      // react-app's jest half also bundled eslint-plugin-testing-library.
-      // Kept: the component suite is entirely React Testing Library, and
-      // existing `eslint-disable testing-library/*` directives in the tests
-      // are only meaningful while the plugin is loaded.
+      // The component suite is written with React Testing Library.
       ...testingLibrary.configs['flat/react'].rules,
 
       // Fast Refresh has no meaning in a test file.
@@ -190,11 +148,9 @@ export default [
   },
 
   {
-    // Tests for scripts/ exercise Node modules and never touch React Testing
-    // Library. The plugin's heuristics key on call-site NAMES, so any local
-    // helper starting with "render" (renderHeading, renderPages) is mistaken
-    // for RTL's render() and its result is required to be named `view` or
-    // `utils` -- nonsense for a function returning an HTML string.
+    // The plugin keys on call-site names: a script helper such as renderPages
+    // is mistaken for RTL's render() and its HTML string would have to be
+    // named `view`. Tests for scripts/ never use React Testing Library.
     files: ['src/__tests__/scripts/**/*.{js,jsx}'],
     rules: {
       'testing-library/render-result-naming-convention': 'off',
