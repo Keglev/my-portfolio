@@ -1,8 +1,8 @@
 /*
  * File: About.css
  * Module: components/About/About.css
- * Summary: Layout and styling for the About section (photo header,
- *   storytelling blocks, career/education strip).
+ * Summary: Layout and styling for the About section (photo header and
+ *   storytelling blocks).
  * Enterprise: Colors reference CSS custom properties (--color-*) so
  *   ThemeContext's <html data-theme> toggle recolors this section without
  *   any JS involvement. Grid layouts collapse to a single column under the
@@ -91,43 +91,10 @@
   line-height: 1.55;
 }
 
-/* Career Strip */
-
-.career-strip {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.career-card h3 {
-  color: var(--color-card-text);
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin: 0 0 0.75rem;
-}
-
-.career-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.career-card li {
-  font-size: 0.85rem;
-  color: var(--color-card-text-muted);
-  line-height: 1.5;
-  margin-bottom: 0.5rem;
-}
-
 /* Responsive */
 
 @media (max-width: 900px) {
-  .about-blocks,
-  .career-strip {
+  .about-blocks {
     grid-template-columns: 1fr;
   }
 }

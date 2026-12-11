@@ -1,18 +1,16 @@
 /**
  * @file About.jsx
  * @module components/About/About
- * @summary About section: profile photo, four storytelling blocks, and a
- * condensed career/education strip.
+ * @summary About section: profile photo and four storytelling blocks.
  * @enterprise Storytelling blocks are the career-changer pitch, in a fixed
  * order (BLOCKS) matching aboutSection.<key> in the locale files. The photo
  * is a single bundled asset (src/assets), so Vite fingerprints it and a
- * missing file fails the build instead of the page. Renders CareerStrip as
- * its final section.
+ * missing file fails the build instead of the page. Career and education
+ * are sections of their own (Timeline), not part of About.
  */
 import './About.css';
 import profilePic from '../../assets/profile-pic.jpg';
 import { useTranslation } from 'react-i18next';
-import CareerStrip from './CareerStrip';
 
 // Render order of the four storytelling blocks; keys map to aboutSection.<key> in the locales
 const BLOCKS = ['block1', 'block2', 'block3', 'block4'];
@@ -46,7 +44,6 @@ const About = () => {
           </article>
         ))}
       </div>
-      <CareerStrip />
     </div>
   );
 };

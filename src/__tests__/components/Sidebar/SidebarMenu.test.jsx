@@ -60,6 +60,8 @@ describe('SidebarMenu', () => {
     expect(screen.getByRole('link', { name: /^about$/i })).toHaveAttribute('href', '#About');
     expect(screen.getByRole('link', { name: /^skills$/i })).toHaveAttribute('href', '#Skills');
     expect(screen.getByRole('link', { name: /^projects$/i })).toHaveAttribute('href', '#Projects');
+    expect(screen.getByRole('link', { name: /^career$/i })).toHaveAttribute('href', '#Career');
+    expect(screen.getByRole('link', { name: /^education$/i })).toHaveAttribute('href', '#Education');
     expect(screen.getByRole('link', { name: /^contact$/i })).toHaveAttribute('href', '#Contact');
   });
 

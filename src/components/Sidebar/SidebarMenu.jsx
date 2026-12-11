@@ -22,10 +22,12 @@ import { isGerman } from '../../i18n/language';
 import useActiveSection from './useActiveSection';
 
 const NAV_ITEMS = [
-  { id: 'About',    key: 'about' },
-  { id: 'Projects', key: 'projects' },
-  { id: 'Skills',   key: 'skills' },
-  { id: 'Contact',  key: 'contact' },
+  { id: 'About',     key: 'about' },
+  { id: 'Projects',  key: 'projects' },
+  { id: 'Skills',    key: 'skills' },
+  { id: 'Career',    key: 'career' },
+  { id: 'Education', key: 'education' },
+  { id: 'Contact',   key: 'contact' },
 ];
 
 const SECTION_IDS = NAV_ITEMS.map(({ id }) => id);

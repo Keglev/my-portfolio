@@ -123,9 +123,10 @@ Section components each have their own `.css` file co-located in the component d
 |------|--------|
 | `src/App.css` | Page shell: the sidebar beside the scrolling main column (stacked below 768px) and the section wrapper |
 | `src/components/Hero/Hero.css` | Eyebrow, headline, lead paragraph and the call-to-action buttons |
-| `src/components/About/About.css` | Photo header, storytelling blocks and the career/education strip |
+| `src/components/About/About.css` | Photo header and storytelling blocks |
 | `src/components/Projects/Projects.css` | Project grid, cards and the portfolio-meta strip; its container, grid and card classes are reused by `Legal.css` |
 | `src/components/Skills/Skills.css` | Single-column stacked skill cards |
+| `src/components/Timeline/Timeline.css` | Career and education cards and the +/− disclosure toggle |
 | `src/components/Contact/Contact.css` | Contact form and social links; the form buttons share their look with the ghost buttons in `Hero.css` |
 | `src/components/Legal/Legal.css` | Impressum and Datenschutz sections |
 | `src/components/Sidebar/Sidebar.css` | See [Sidebar CSS](#sidebar-css) |

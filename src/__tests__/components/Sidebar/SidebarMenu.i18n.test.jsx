@@ -39,6 +39,21 @@ describe('SidebarMenu (real i18n)', () => {
     // use role/name queries to avoid ambiguous matches (e.g. "Projects Documentation")
     expect(screen.getByRole('link', { name: /^projects$/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /about/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^career$/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^education$/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^contact$/i })).toBeInTheDocument();
+  });
+
+  it('should render the career and education links with their German labels when the language is German', () => {
+    i18n.changeLanguage('de');
+
+    render(
+      <I18nextProvider i18n={i18n}>
+        <SidebarMenu />
+      </I18nextProvider>
+    );
+
+    expect(screen.getByRole('link', { name: 'Werdegang' })).toHaveAttribute('href', '#Career');
+    expect(screen.getByRole('link', { name: 'Bildung' })).toHaveAttribute('href', '#Education');
   });
 });

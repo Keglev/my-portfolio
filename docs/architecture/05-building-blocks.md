@@ -25,7 +25,7 @@ graph TD
     SidebarMenu["SidebarMenu"]
     Hero["Hero"]
     About["About"]
-    CareerStrip["CareerStrip"]
+    Timeline["Timeline (×2: career, education)"]
     Skills["Skills"]
     Projects["Projects"]
     ProjectCard["ProjectCard (×N)"]
@@ -39,9 +39,9 @@ graph TD
     Sidebar --> SidebarMenu
     MainContent --> Hero
     MainContent --> About
-    About --> CareerStrip
     MainContent --> Projects
     MainContent --> Skills
+    MainContent --> Timeline
     Projects --> ProjectCard
     ProjectCard --> ProjectSummary
     ProjectCard --> ProjectLinks
@@ -50,8 +50,8 @@ graph TD
 
     class App l1
     class Sidebar,MainContent l2
-    class SidebarMenu,Hero,About,Skills,Projects,Contact,Legal l3
-    class CareerStrip,ProjectCard,ProjectSummary,ProjectLinks l4
+    class SidebarMenu,Hero,About,Skills,Projects,Timeline,Contact,Legal l3
+    class ProjectCard,ProjectSummary,ProjectLinks l4
 ```
 
 ## Entry Point
@@ -70,15 +70,15 @@ The `Sidebar` component is fixed to the left of the viewport for the entire user
 
 ## Section Components
 
-The main content area renders six section components in source order, each wrapped in a `div.section` with an `id` matching the anchor target used by `SidebarMenu`.
+The main content area renders eight sections in source order, from seven components (`Timeline` renders two of them), each wrapped in a `div.section` with an `id` matching the anchor target used by `SidebarMenu`.
 
 | Section | Responsibility |
 |---------|---------------|
-| `Hero` | First-viewport introduction: eyebrow line, headline, lead paragraph, and three CTAs (jump to Projects, download CV, jump to the career strip) |
-| `About` | Profile photo and four fixed-order storytelling blocks; renders `CareerStrip` as its final child |
-| `CareerStrip` | Condensed two-column career/education strip — replaces what were previously full standalone Education and Experience sections |
+| `Hero` | First-viewport introduction: eyebrow line, headline, lead paragraph, and three CTAs (jump to Projects, download CV, jump to the career section) |
+| `About` | Profile photo and four fixed-order storytelling blocks |
 | `Projects` | Project grid sourced from the static `data/projects.config` (no runtime or build-time fetch); placed before `Skills` so recruiters see the live systems first |
 | `Skills` | Single-column stack of skill groups sourced from `data/skills.config`; deliberately not a grid, so a recruiter can scan it without horizontal eye movement |
+| `Timeline` | Rendered twice, as the career section (`#Career`) and the education section (`#Education`): one card per entry, details collapsed in a native `<details>` element |
 | `Contact` | Web3Forms-backed contact form (DSGVO consent checkbox, honeypot spam field) plus a row of direct social/email links |
 | `Legal` | Impressum and Datenschutz (privacy policy) content rendered from i18n HTML strings |
 

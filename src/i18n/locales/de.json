@@ -21,25 +21,7 @@
     "block4": {
       "title": "Wohin ich will",
       "text": "Ich gehe in der Softwareentwicklung aus einem Grund immer tiefer: Ich will komplexe Systeme einfacher, sicherer und verlässlicher machen. Dafür entwickle ich — Software, die ein Unternehmen am schlechtesten Tag am Laufen hält und am besten Tag wachsen lässt."
-    },
-    "careerHeading": "Werdegang im Überblick",
-    "educationHeading": "Bildung & Zertifizierung",
-    "career": [
-      "11.2024 – heute · Eigenständige Praxisprojekte — Wartungsassistent, StockEase, SmartSupplyPro (Java/Spring Boot, Angular, React)",
-      "04.2023 – 11.2025 · duagon Germany GmbH, Nürnberg — Operator Selective Soldering, Elektronikfertigung",
-      "10.2022 – 03.2023 · Umzug nach Deutschland, Deutsch-Intensivkurs",
-      "03.2019 – 09.2022 · K&K Brands (USA/Brasilien) — Einkäufer & Datenanalyst",
-      "02.2018 – 12.2018 · Alcon-Novartis (USA) — Produktionsmitarbeiter, Medizintechnikfertigung",
-      "03.2015 – 11.2017 · Thriftshopper (USA) — Datenanalyst & Einkaufsassistent",
-      "10.2005 – 03.2015 · Polizei, Goiânia (Brasilien) — Kriminalfallermittler"
-    ],
-    "educationItems": [
-      "AWS Certified Developer – Associate (DVA-C03) — Zertifikat in Vorbereitung (IBB, 2026)",
-      "Oracle Java SE (OCA/OCP) — Zertifikat in Vorbereitung (2026)",
-      "Anwendungs- und Datenbankentwicklung — Comcave College, Fürth (12.2025 – 05.2026, Note 1,0)",
-      "Full-Stack-Entwicklung (Bootcamp) — Digital Innovation One (2024)",
-      "B.A. Betriebswirtschaftslehre (BWL) — PUCRS, Brasilien · KMK-anerkannt in Deutschland"
-    ]
+    }
   },
   "viewOnGithub": "Auf GitHub ansehen",
   "viewOnGithubFrontend": "Frontend auf GitHub",
@@ -68,6 +50,8 @@
     "dark": "Dunkles Design"
   },
   "skills": "Technologien",
+  "career": "Werdegang",
+  "education": "Bildung",
   "contact": "Kontakt",
   "skillsSection": {
     "backend": "Backend",
@@ -82,6 +66,71 @@
     "databasesDesc": "PostgreSQL mit pgvector und Oracle Autonomous DB im Produktivbetrieb; SQL aus Jahren der Datenanalyse.",
     "cloud": "AWS – DVA-C03 in Vorbereitung",
     "cloudDesc": "Zertifizierungsvorbereitung AWS Certified Developer – Associate: serverlose Architekturen, Speicher, Identitätsmanagement und Monitoring in der AWS-Cloud sowie KI-Integration mit Amazon Bedrock und KI-gestützte Entwicklung mit Kiro."
+  },
+  "careerSection": {
+    "heading": "Werdegang im Überblick",
+    "items": [
+      {
+        "line": "11.2024 – heute · Eigenständige Praxisprojekte — Wartungsassistent, StockEase, SmartSupplyPro (Java/Spring Boot, Angular, React)"
+      },
+      {
+        "line": "04.2023 – 11.2025 · duagon Germany GmbH, Nürnberg — Operator Selective Soldering, Elektronikfertigung",
+        "details": [
+          "Zunächst über add-on Personal & Lösungen, ab 08.2023 direkte Übernahme",
+          "Bedienung, Rüsten und Einrichten von Selektivlötanlagen inkl. grafisch unterstützter Programmerstellung — Reduktion der Fehlerquote um 30 % durch Korrektur der grafischen Lötprogrammierung",
+          "SAP MM: Buchen, Prüfen und technischer Abschluss von Fertigungsaufträgen; Materialbeschaffung und -anforderung sowie Freigabe gefertigter Produkte; Prozessanalysen zur Optimierung der Lötabläufe"
+        ]
+      },
+      {
+        "line": "10.2022 – 03.2023 · Umzug nach Deutschland, Deutsch-Intensivkurs"
+      },
+      {
+        "line": "03.2019 – 09.2022 · K&K Brands (USA/Brasilien) — Einkäufer & Datenanalyst",
+        "details": [
+          "Daten- und Marktanalysen (Excel, SQL, BI-Reports) zu Preisen, Margen und Produktperformance; Entwicklung von KPIs für Einkaufsentscheidungen und Controlling",
+          "Verhandlung von Preisen und Lieferkonditionen mit Lieferanten; Senkung der Beschaffungskosten bei gleichzeitiger Steigerung der Marge um 25 % — kombiniert mit Nachfrageanalyse"
+        ]
+      },
+      {
+        "line": "02.2018 – 12.2018 · Alcon-Novartis (USA) — Produktionsmitarbeiter, Medizintechnikfertigung",
+        "details": [
+          "Softwaregestützte Ursachenanalyse von Störungen in der Rohmaterialzufuhr (Unterstützung von Linie 12, einer der leistungsstärksten Linien des Werks); Qualitätsüberwachung in der Medizintechnikfertigung, SAP für Materialbeschaffung und Erfassung von Produktionsdaten"
+        ]
+      },
+      {
+        "line": "03.2015 – 11.2017 · Thriftshopper (USA) — Datenanalyst & Einkaufsassistent",
+        "details": [
+          "Preis-, Wettbewerbs- und Nachfrageanalysen für eine marktgerechte Preisgestaltung auf Online-Plattformen"
+        ]
+      },
+      {
+        "line": "10.2005 – 03.2015 · Polizei, Goiânia (Brasilien) — Kriminalfallermittler",
+        "details": [
+          "Auswertung und Kombination verteilter Informationsquellen zur Festnahme hochrangiger Täter; Ermittlung, Vernehmung, Mediation und sorgfältiger Umgang mit vertraulichen Daten",
+          "Identifikation von Schwachstellen fachfremd entwickelter Systeme (Zugriffsrechte, Datenschutz, Benutzerfreundlichkeit) im operativen Einsatz"
+        ]
+      }
+    ]
+  },
+  "educationSection": {
+    "heading": "Bildung & Zertifizierung",
+    "items": [
+      {
+        "line": "AWS Certified Developer – Associate (DVA-C03) — Zertifikat in Vorbereitung (IBB, 2026)"
+      },
+      {
+        "line": "Oracle Java SE (OCA/OCP) — Zertifikat in Vorbereitung (2026)"
+      },
+      {
+        "line": "Anwendungs- und Datenbankentwicklung — Comcave College, Fürth (12.2025 – 05.2026, Note 1,0)"
+      },
+      {
+        "line": "Full-Stack-Entwicklung (Bootcamp) — Digital Innovation One (2024)"
+      },
+      {
+        "line": "B.A. Betriebswirtschaftslehre (BWL) — PUCRS, Brasilien · KMK-anerkannt in Deutschland"
+      }
+    ]
   },
   "contactSection": {
     "heading": "Kontakt",

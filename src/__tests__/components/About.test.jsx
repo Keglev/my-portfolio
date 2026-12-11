@@ -1,21 +1,20 @@
 /**
  * @file About.test.jsx
  * @module src/__tests__/components/About
- * @testing components/About/About.jsx, components/About/CareerStrip.jsx
+ * @testing components/About/About.jsx
  * @description Contract tests for the About section: the four
- * storytelling blocks, the career/education strip lists, and the profile
- * image's bundled src and intrinsic width/height.
+ * storytelling blocks and the profile image's bundled src and intrinsic
+ * width/height.
  *
- * Out of scope: CareerStrip's own i18n list-resource guard against a
- * missing/malformed translation resource (not exercised here; this mock
- * always returns well-formed arrays).
+ * Out of scope: career and education, which are sections of their own
+ * (Timeline.test.jsx).
  */
 import { render, screen } from '@testing-library/react';
 import About from '../../components/About/About';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key, opts) => {
+    t: (key) => {
       const map = {
         'aboutSection.heading': 'About me',
         'aboutSection.block1.title': 'Block one title',
@@ -26,13 +25,7 @@ vi.mock('react-i18next', () => ({
         'aboutSection.block3.text': 'Block three text',
         'aboutSection.block4.title': 'Block four title',
         'aboutSection.block4.text': 'Block four text',
-        'aboutSection.careerHeading': 'Career at a glance',
-        'aboutSection.educationHeading': 'Education & certification',
       };
-      if (opts && opts.returnObjects) {
-        if (key === 'aboutSection.career') return ['Career line A', 'Career line B'];
-        if (key === 'aboutSection.educationItems') return ['Education line A'];
-      }
       return map[key] || key;
     },
   }),
@@ -47,16 +40,6 @@ describe('About', () => {
       expect(screen.getByText(`Block ${n} title`)).toBeInTheDocument();
       expect(screen.getByText(`Block ${n} text`)).toBeInTheDocument();
     });
-  });
-
-  it('should render the career strip with both career and education entries when About mounts', () => {
-    render(<About />);
-
-    expect(screen.getByText('Career at a glance')).toBeInTheDocument();
-    expect(screen.getByText('Education & certification')).toBeInTheDocument();
-    expect(screen.getByText('Career line A')).toBeInTheDocument();
-    expect(screen.getByText('Career line B')).toBeInTheDocument();
-    expect(screen.getByText('Education line A')).toBeInTheDocument();
   });
 
   it('should render the bundled profile photo with its intrinsic size when the section loads', () => {

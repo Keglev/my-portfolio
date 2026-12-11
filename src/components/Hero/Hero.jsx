@@ -4,7 +4,7 @@
  * @summary Hero section: the first thing a recruiter sees.
  * @enterprise A short eyebrow line (stack + location), a value-proposition
  * headline with an accented key phrase, a one-paragraph lead, and three
- * CTAs (projects, CV download, career strip). All copy is locale-driven;
+ * CTAs (projects, CV download, career section). All copy is locale-driven;
  * the CV link's file comes from data/cvAssets.config, the same single
  * source of truth SidebarMenu uses.
  */

@@ -21,25 +21,7 @@
     "block4": {
       "title": "Where I'm heading",
       "text": "I go deeper into software engineering for one reason: I want to make complex systems simpler, safer, and more reliable. That's what I build for — software that keeps a business running on its worst day and lets it grow on its best."
-    },
-    "careerHeading": "Career at a glance",
-    "educationHeading": "Education & certification",
-    "career": [
-      "11.2024 – present · Independent projects — Maintenance Assistant, StockEase, SmartSupplyPro (Java/Spring Boot, Angular, React)",
-      "04.2023 – 11.2025 · duagon Germany GmbH, Nuremberg — Selective Soldering Operator, electronics manufacturing",
-      "10.2022 – 03.2023 · Relocation to Germany, intensive German course",
-      "03.2019 – 09.2022 · K&K Brands (USA/Brazil) — Buyer & Data Analyst",
-      "02.2018 – 12.2018 · Alcon-Novartis (USA) — Production Associate, medical-device manufacturing",
-      "03.2015 – 11.2017 · Thriftshopper (USA) — Data Analyst & Purchasing Assistant",
-      "10.2005 – 03.2015 · Civil Police, Goiânia (Brazil) — Criminal Investigator"
-    ],
-    "educationItems": [
-      "AWS Certified Developer – Associate (DVA-C03) — certificate in preparation (IBB, 2026)",
-      "Oracle Java SE (OCA/OCP) — certificate in preparation (2026)",
-      "Application and Database Development — Comcave College, Fürth (12.2025 – 05.2026, grade 1.0)",
-      "Full-Stack Development (bootcamp) — Digital Innovation One (2024)",
-      "B.A. Business Administration — PUCRS, Brazil · recognized in Germany (KMK)"
-    ]
+    }
   },
   "viewOnGithub": "View on GitHub",
   "viewOnGithubFrontend": "Frontend on GitHub",
@@ -68,6 +50,8 @@
     "dark": "Dark theme"
   },
   "skills": "Technologies",
+  "career": "Career",
+  "education": "Education",
   "contact": "Contact",
   "skillsSection": {
     "backend": "Backend",
@@ -82,6 +66,71 @@
     "databasesDesc": "PostgreSQL with pgvector and Oracle Autonomous DB in production; SQL from years of data analysis.",
     "cloud": "AWS – DVA-C03 in preparation",
     "cloudDesc": "Preparing for AWS Certified Developer – Associate: serverless architectures, storage, identity management, and monitoring on AWS, plus AI integration with Amazon Bedrock and AI-assisted development with Kiro."
+  },
+  "careerSection": {
+    "heading": "Career at a glance",
+    "items": [
+      {
+        "line": "11.2024 – present · Independent projects — Maintenance Assistant, StockEase, SmartSupplyPro (Java/Spring Boot, Angular, React)"
+      },
+      {
+        "line": "04.2023 – 11.2025 · duagon Germany GmbH, Nuremberg — Selective Soldering Operator, electronics manufacturing",
+        "details": [
+          "Initially via add-on Personal & Lösungen, hired directly from 08.2023",
+          "Operating, setting up and configuring selective soldering systems, including graphically assisted program creation — 30 % lower defect rate by correcting the graphical soldering programs",
+          "SAP MM: posting, checking and technical completion of production orders; material procurement and requisition, release of finished products; process analyses to optimize the soldering workflow"
+        ]
+      },
+      {
+        "line": "10.2022 – 03.2023 · Relocation to Germany, intensive German course"
+      },
+      {
+        "line": "03.2019 – 09.2022 · K&K Brands (USA/Brazil) — Buyer & Data Analyst",
+        "details": [
+          "Data and market analyses (Excel, SQL, BI reports) of prices, margins and product performance; KPIs for purchasing decisions and controlling",
+          "Negotiated prices and delivery terms with suppliers; lowered procurement costs while raising the margin by 25 % — combined with demand analysis"
+        ]
+      },
+      {
+        "line": "02.2018 – 12.2018 · Alcon-Novartis (USA) — Production Associate, medical-device manufacturing",
+        "details": [
+          "Software-assisted root-cause analysis of raw-material feed failures (supported line 12, one of the plant's top performers); quality monitoring in medical-device manufacturing, SAP for material procurement and production data capture"
+        ]
+      },
+      {
+        "line": "03.2015 – 11.2017 · Thriftshopper (USA) — Data Analyst & Purchasing Assistant",
+        "details": [
+          "Price, competitor and demand analyses for market-based pricing on online platforms"
+        ]
+      },
+      {
+        "line": "10.2005 – 03.2015 · Civil Police, Goiânia (Brazil) — Criminal Investigator",
+        "details": [
+          "Analyzed and combined scattered information sources leading to the arrest of high-ranking offenders; investigation, interviewing, mediation and careful handling of confidential data",
+          "Identified weaknesses in systems built by non-specialists (access rights, data protection, usability) in day-to-day operations"
+        ]
+      }
+    ]
+  },
+  "educationSection": {
+    "heading": "Education & certification",
+    "items": [
+      {
+        "line": "AWS Certified Developer – Associate (DVA-C03) — certificate in preparation (IBB, 2026)"
+      },
+      {
+        "line": "Oracle Java SE (OCA/OCP) — certificate in preparation (2026)"
+      },
+      {
+        "line": "Application and Database Development — Comcave College, Fürth (12.2025 – 05.2026, grade 1.0)"
+      },
+      {
+        "line": "Full-Stack Development (bootcamp) — Digital Innovation One (2024)"
+      },
+      {
+        "line": "B.A. Business Administration — PUCRS, Brazil · recognized in Germany (KMK)"
+      }
+    ]
   },
   "contactSection": {
     "heading": "Contact",
