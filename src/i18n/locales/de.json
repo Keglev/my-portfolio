@@ -54,6 +54,8 @@
   "education": "Bildung",
   "contact": "Kontakt",
   "skillsSection": {
+    "languages": "Programmiersprachen",
+    "languagesDesc": "Java ist meine Hauptsprache; TypeScript und JavaScript in allen drei Frontends, SQL aus Jahren der Datenanalyse, Python-Grundlagen aus der AWS-Weiterbildung.",
     "backend": "Backend",
     "ai": "KI / AI",
     "frontend": "Frontend",
@@ -64,8 +66,10 @@
     "frontendDesc": "Zwei Angular-22-Apps ausgeliefert, dazu React für dieses Portfolio und SmartSupplyPro — zweisprachige Oberflächen mit Sprachwechsel zur Laufzeit.",
     "devopsDesc": "Mehrstufige CI/CD-Pipelines mit Coverage- und Audit-Gates, Docker-Deployments und End-to-End-Tests mit Playwright — selbst aufgebaut, nicht kopiert.",
     "databasesDesc": "PostgreSQL mit pgvector und Oracle Autonomous DB im Produktivbetrieb; SQL aus Jahren der Datenanalyse.",
-    "cloud": "AWS – DVA-C03 in Vorbereitung",
-    "cloudDesc": "Zertifizierungsvorbereitung AWS Certified Developer – Associate: serverlose Architekturen, Speicher, Identitätsmanagement und Monitoring in der AWS-Cloud sowie KI-Integration mit Amazon Bedrock und KI-gestützte Entwicklung mit Kiro."
+    "cloud": "AWS – Weiterbildung (IBB), DVA-C03 in Vorbereitung",
+    "cloudDesc": "Vollzeit-Weiterbildung AWS DevOps Associate bei IBB (600 UE) und Vorbereitung auf AWS Certified Developer – Associate: cloud-native Entwicklung, Integration und Konfiguration von AWS-Diensten.",
+    "methods": "Methodik, Dokumentation & SAP",
+    "methodsDesc": "Architektur nach arc42 mit ADRs dokumentiert, ticketbasiert mit Feature-Branches und Pull-Request-Reviews entwickelt; SAP MM auf Anwenderebene aus der Fertigung."
   },
   "careerSection": {
     "heading": "Werdegang im Überblick",
@@ -116,10 +120,13 @@
     "heading": "Bildung & Zertifizierung",
     "items": [
       {
-        "line": "AWS Certified Developer – Associate (DVA-C03) — Zertifikat in Vorbereitung (IBB, 2026)"
+        "line": "AWS Certified Developer – Associate (DVA-C03) — Zertifikat in Vorbereitung"
       },
       {
         "line": "Oracle Java SE (OCA/OCP) — Zertifikat in Vorbereitung (2026)"
+      },
+      {
+        "line": "AWS DevOps Associate – Developing on AWS (Weiterbildung) — IBB, Nürnberg (08.2026 – 11.2026, Vollzeit, 600 UE)"
       },
       {
         "line": "Anwendungs- und Datenbankentwicklung — Comcave College, Fürth (12.2025 – 05.2026, Note 1,0)"
@@ -129,6 +136,9 @@
       },
       {
         "line": "B.A. Betriebswirtschaftslehre (BWL) — PUCRS, Brasilien · KMK-anerkannt in Deutschland"
+      },
+      {
+        "line": "Sprachen: Portugiesisch (Muttersprache) · Englisch (fließend) · Deutsch (fließend) · Spanisch (Mittelstufe)"
       }
     ]
   },
