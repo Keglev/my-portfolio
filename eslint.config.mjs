@@ -66,14 +66,6 @@ export default [
       // component rendered as <Component /> did not count as unused. ESLint
       // 10 tracks JSX references itself, so no plugin rule is needed.
 
-      // ESLint 9 changed the no-unused-vars default for caught errors from
-      // 'none' to 'all', which newly flags this codebase's deliberate
-      // `catch (e) { /* ignore */ }` guards. Pinned back to the ESLint 8
-      // behaviour so this migration does not smuggle in a source-code change
-      // disguised as a tooling change. Converting those guards to optional
-      // catch binding (`catch {`) is a clean follow-up, not build work.
-      'no-unused-vars': ['error', { caughtErrors: 'none' }],
-
       // react-app enabled rules-of-hooks as an error and exhaustive-deps as a
       // warning. Both are preserved at the same severity so this migration
       // does not silently change what fails the build.
