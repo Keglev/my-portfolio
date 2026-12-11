@@ -72,16 +72,30 @@ function adjustTemplate(template, depth) {
 }
 
 /**
+ * Output base name for a markdown file. docs/index.md becomes docs-index,
+ * because index.html in the docs root is the assembled landing page.
+ *
+ * @param {string} fileName - Markdown file name
+ * @param {number} depth - Levels below the docs root
+ * @returns {string}
+ */
+function outputName(fileName, depth) {
+  if (depth === 0 && fileName === 'index.md') return 'docs-index';
+  return path.basename(fileName, '.md');
+}
+
+/**
  * Recursively walks `dir`, converting every .md file to .html next to its
  * source and skipping SKIP_DIRS entirely.
  *
- * @param {string} dir - Directory to walk (starts at docsDir, depth 0)
- * @param {number} depth - Levels below docsDir, used to adjust relative hrefs
+ * @param {string} dir - Directory to walk
  * @param {string} template - Assembled page template (pre-adjustTemplate)
- * @param {string} docsDir - Root docs/ directory, used only for relative
- *   logging output
+ * @param {object} [position] - Set by the recursion; callers omit it
+ * @param {number} [position.depth] - Levels below the docs root, used to
+ *   adjust relative hrefs
+ * @param {string} [position.docsDir] - Docs root, used only for log paths
  */
-function processDir(dir, depth, template, docsDir) {
+function processDir(dir, template, { depth = 0, docsDir = dir } = {}) {
   const adjusted = adjustTemplate(template, depth);
   let entries;
   try {
@@ -94,18 +108,14 @@ function processDir(dir, depth, template, docsDir) {
   for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) processDir(fullPath, depth + 1, template, docsDir);
+      if (!SKIP_DIRS.has(entry.name)) processDir(fullPath, template, { depth: depth + 1, docsDir });
     } else if (entry.name.endsWith('.md')) {
-      // docs/index.md must not overwrite index.html — the assembled landing page owns that slot
-      const baseName = (depth === 0 && entry.name === 'index.md')
-        ? 'docs-index'
-        : path.basename(entry.name, '.md');
-      const out = path.join(dir, baseName + '.html');
+      const out = path.join(dir, outputName(entry.name, depth) + '.html');
       try {
         fs.writeFileSync(out, convertMd(fullPath, adjusted), 'utf8');
         const relIn  = path.relative(docsDir, fullPath);
         const relOut = path.relative(docsDir, out);
-        console.log(`[build_docs]  ${relIn} → ${relOut}`);
+        console.log(`[build_docs]  ${relIn} -> ${relOut}`);
       } catch (err) {
         console.error(`[build_docs]  FAIL ${path.relative(docsDir, fullPath)}: ${err.message}`);
       }

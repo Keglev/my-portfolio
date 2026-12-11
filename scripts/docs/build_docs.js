@@ -60,14 +60,15 @@ function concatCss(parts, read = (filePath) => fs.readFileSync(filePath, 'utf8')
  * Assembles a landing page from the shared header/footer and a language
  * specific body, substituting the page title into the header.
  *
- * @param {string} headerTmpl
- * @param {string} bodyTmpl
- * @param {string} footerTmpl
- * @param {string} title
+ * @param {object} parts
+ * @param {string} parts.header - Shared header template with a {{TITLE}} slot
+ * @param {string} parts.body - Language-specific landing body
+ * @param {string} parts.footer - Shared footer template
+ * @param {string} parts.title - Page title for the header
  * @returns {string}
  */
-function assembleLanding(headerTmpl, bodyTmpl, footerTmpl, title) {
-  return headerTmpl.replace('{{TITLE}}', title) + '\n' + bodyTmpl + '\n' + footerTmpl;
+function assembleLanding({ header, body, footer, title }) {
+  return header.replace('{{TITLE}}', title) + '\n' + body + '\n' + footer;
 }
 
 /**
@@ -107,7 +108,7 @@ function run({ docsDir = DOCS_DIR, tmplDir = TMPL_DIR, cssDir = CSS_DIR } = {}) 
 
   // Assemble the full doc-page template from its three parts
   const pageTemplate = headerTmpl + '\n' + pageBodyTmpl + '\n' + footerTmpl;
-  processDir(docsDir, 0, pageTemplate, docsDir);
+  processDir(docsDir, pageTemplate);
 
   // Self-hosted fonts and Mermaid; the @font-face rules lead the bundle and
   // reach the font files relative to styles.css (_theme/css -> _theme/fonts)
@@ -122,23 +123,22 @@ function run({ docsDir = DOCS_DIR, tmplDir = TMPL_DIR, cssDir = CSS_DIR } = {}) 
   console.log('[build_docs]  _theme/css/{tokens,base,layout,components,content,landing}.css → docs/_theme/css/styles.css');
 
   // Assemble the bilingual landing pages and write them directly to docs/
-  const landingEnHtml = assembleLanding(
-    headerTmpl, landingEnTmpl, footerTmpl, 'my-portfolio — Documentation'
-  );
+  const landingEnHtml = assembleLanding({
+    header: headerTmpl, body: landingEnTmpl, footer: footerTmpl, title: 'my-portfolio — Documentation',
+  });
   fs.writeFileSync(path.join(docsDir, 'index.html'), landingEnHtml, 'utf8');
 
-  const landingDeHtml = assembleLanding(
-    headerTmpl, landingDeTmpl, footerTmpl, 'my-portfolio — Dokumentation'
-  );
+  const landingDeHtml = assembleLanding({
+    header: headerTmpl, body: landingDeTmpl, footer: footerTmpl, title: 'my-portfolio — Dokumentation',
+  });
   fs.writeFileSync(path.join(docsDir, 'index-de.html'), landingDeHtml, 'utf8');
-  console.log('[build_docs]  landing assembled → index.html, index-de.html');
+  console.log('[build_docs]  landing assembled -> index.html, index-de.html');
 
   console.log('[build_docs] Done.');
 }
 
-// CLI guard: running the file builds the docs, importing it does not. Same
-// pattern as scripts/ci/detectPipelineScope.js -- without it, merely importing
-// this module for a unit test would rewrite every file under docs/.
+// CLI guard: running the file builds the docs, importing it does not;
+// otherwise importing this module in a test would rewrite every file in docs/.
 if (require.main === module) {
   run();
 }
