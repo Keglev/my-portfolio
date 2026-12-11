@@ -6,7 +6,7 @@
  * NAV_ITEMS key resolution.
  *
  * Every other SidebarMenu test mocks react-i18next (see
- * SidebarMenu.test.js) -- this file deliberately does not. SidebarMenu.js
+ * SidebarMenu.test.jsx) -- this file deliberately does not. SidebarMenu.jsx
  * renders its nav labels via t(key) where `key` comes from the NAV_ITEMS
  * array, not a literal string in source (unlike most other components,
  * which call t('some.key') directly). A mocked identity translation

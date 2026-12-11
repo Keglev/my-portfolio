@@ -9,7 +9,7 @@
  * frontend, DevOps, and databases.
  * Labels are technology names (not translated); group titles and
  * descriptions resolve through i18n keys so the same data drives both
- * locales. Consumed exclusively by src/components/Skills/Skills.js.
+ * locales. Consumed exclusively by src/components/Skills/Skills.jsx.
  *
  * @typedef {Object} SkillGroup
  * @property {string} id        Stable id.

@@ -8,7 +8,7 @@
  * inherited -- bugs included -- from README drift. Copy is aligned to the
  * CV (EN + DE) so the portfolio and CV tell the same story. Summaries are
  * plain text only -- no Markdown, no leading section labels. Consumed
- * exclusively by src/components/Projects/Projects.js.
+ * exclusively by src/components/Projects/Projects.jsx.
  *
  * Image convention:
  *   Put curated PNGs in `public/projects/` and reference them by absolute
