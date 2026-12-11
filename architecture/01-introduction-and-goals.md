@@ -2,7 +2,7 @@
 
 [← Architecture index](index.md)
 
-This personal portfolio is a single-page React application built with Vite. It presents a hero introduction, an about section with a condensed career/education strip, a skills overview, a project showcase, a contact form, and legal notices — in both English and German. Project data is hand-curated as static code in `src/data/projects.config.js`, bundled directly into the JavaScript build; there is no GitHub API call, at build time or at runtime. The built app is deployed to Vercel; generated documentation and test coverage reports are published separately to GitHub Pages.
+This personal portfolio is a single-page React application built with Vite. It presents a hero introduction, an about section, a project showcase, a skills overview, career and education sections, a contact form, and legal notices — in both English and German. Project data is hand-curated as static code in `src/data/projects.config.js`, bundled directly into the JavaScript build; there is no GitHub API call, at build time or at runtime. The built app is deployed to Vercel; generated documentation and test coverage reports are published separately to GitHub Pages.
 
 ## Table of Contents
 

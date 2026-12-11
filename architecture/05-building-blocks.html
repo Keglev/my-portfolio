@@ -112,7 +112,7 @@
     SidebarMenu[&quot;SidebarMenu&quot;]
     Hero[&quot;Hero&quot;]
     About[&quot;About&quot;]
-    CareerStrip[&quot;CareerStrip&quot;]
+    Timeline[&quot;Timeline (×2: career, education)&quot;]
     Skills[&quot;Skills&quot;]
     Projects[&quot;Projects&quot;]
     ProjectCard[&quot;ProjectCard (×N)&quot;]
@@ -126,9 +126,9 @@
     Sidebar --&gt; SidebarMenu
     MainContent --&gt; Hero
     MainContent --&gt; About
-    About --&gt; CareerStrip
     MainContent --&gt; Projects
     MainContent --&gt; Skills
+    MainContent --&gt; Timeline
     Projects --&gt; ProjectCard
     ProjectCard --&gt; ProjectSummary
     ProjectCard --&gt; ProjectLinks
@@ -137,8 +137,8 @@
 
     class App l1
     class Sidebar,MainContent l2
-    class SidebarMenu,Hero,About,Skills,Projects,Contact,Legal l3
-    class CareerStrip,ProjectCard,ProjectSummary,ProjectLinks l4
+    class SidebarMenu,Hero,About,Skills,Projects,Timeline,Contact,Legal l3
+    class ProjectCard,ProjectSummary,ProjectLinks l4
 </pre></div>
 <h2 id="entry-point">Entry Point</h2>
 <p><code>src/index.jsx</code> mounts the tree as <code>&lt;React.StrictMode&gt;&lt;ErrorBoundary&gt;&lt;App /&gt;&lt;/ErrorBoundary&gt;&lt;/React.StrictMode&gt;</code> — <code>StrictMode</code> is the outermost wrapper, <code>ErrorBoundary</code> sits inside it, one level above <code>App</code>. <code>App</code> itself wraps its own render in <code>ThemeProvider</code> (see <a href="08e-concepts-theming.html#theme-system">Theme System</a>), so every descendant can read the active theme via <code>useTheme()</code>.</p>
@@ -158,7 +158,7 @@
 </tr>
 </tbody></table>
 <h2 id="section-components">Section Components</h2>
-<p>The main content area renders six section components in source order, each wrapped in a <code>div.section</code> with an <code>id</code> matching the anchor target used by <code>SidebarMenu</code>.</p>
+<p>The main content area renders eight sections in source order, from seven components (<code>Timeline</code> renders two of them), each wrapped in a <code>div.section</code> with an <code>id</code> matching the anchor target used by <code>SidebarMenu</code>.</p>
 <table>
 <thead>
 <tr>
@@ -168,15 +168,11 @@
 </thead>
 <tbody><tr>
 <td><code>Hero</code></td>
-<td>First-viewport introduction: eyebrow line, headline, lead paragraph, and three CTAs (jump to Projects, download CV, jump to the career strip)</td>
+<td>First-viewport introduction: eyebrow line, headline, lead paragraph, and three CTAs (jump to Projects, download CV, jump to the career section)</td>
 </tr>
 <tr>
 <td><code>About</code></td>
-<td>Profile photo and four fixed-order storytelling blocks; renders <code>CareerStrip</code> as its final child</td>
-</tr>
-<tr>
-<td><code>CareerStrip</code></td>
-<td>Condensed two-column career/education strip — replaces what were previously full standalone Education and Experience sections</td>
+<td>Profile photo and four fixed-order storytelling blocks</td>
 </tr>
 <tr>
 <td><code>Projects</code></td>
@@ -185,6 +181,10 @@
 <tr>
 <td><code>Skills</code></td>
 <td>Single-column stack of skill groups sourced from <code>data/skills.config</code>; deliberately not a grid, so a recruiter can scan it without horizontal eye movement</td>
+</tr>
+<tr>
+<td><code>Timeline</code></td>
+<td>Rendered twice, as the career section (<code>#Career</code>) and the education section (<code>#Education</code>): one card per entry, details collapsed in a native <code>&lt;details&gt;</code> element</td>
 </tr>
 <tr>
 <td><code>Contact</code></td>

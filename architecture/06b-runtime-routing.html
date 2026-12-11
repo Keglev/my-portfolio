@@ -140,6 +140,18 @@
 <td>In <code>NAV_ITEMS</code></td>
 </tr>
 <tr>
+<td><code>Career</code></td>
+<td><code>career</code></td>
+<td><code>div.section#Career</code></td>
+<td>In <code>NAV_ITEMS</code>; also the target of the Hero &quot;Experience&quot; button</td>
+</tr>
+<tr>
+<td><code>Education</code></td>
+<td><code>education</code></td>
+<td><code>div.section#Education</code></td>
+<td>In <code>NAV_ITEMS</code>; the menu label is short (&quot;Bildung&quot;), the section heading carries the full name</td>
+</tr>
+<tr>
 <td><code>Contact</code></td>
 <td><code>contact</code></td>
 <td><code>div.section#Contact</code></td>
@@ -180,7 +192,7 @@
     Observer--&gt;&gt;User: &quot;Projects&quot; link gets aria-current=&quot;location&quot;
 </pre></div>
 <h2 id="active-section-highlight">Active Section Highlight</h2>
-<p>The highlight comes from the <code>useActiveSection</code> hook (<code>src/components/Sidebar/useActiveSection.js</code>). It creates one IntersectionObserver with <code>div#scroll-container</code> as root and a band covering the upper fifth of the container, and observes the four <code>NAV_ITEMS</code> sections. On every crossing it keeps the set of sections that reach into the band and reports the last of them in page order. &quot;Last&quot;, not &quot;first&quot;: after an anchor jump, the 10 px scroll margin leaves a strip of the previous section inside the band.</p>
+<p>The highlight comes from the <code>useActiveSection</code> hook (<code>src/components/Sidebar/useActiveSection.js</code>). It creates one IntersectionObserver with <code>div#scroll-container</code> as root and a band covering the upper fifth of the container, and observes the six <code>NAV_ITEMS</code> sections. On every crossing it keeps the set of sections that reach into the band and reports the last of them in page order. &quot;Last&quot;, not &quot;first&quot;: after an anchor jump, the 10 px scroll margin leaves a strip of the previous section inside the band.</p>
 <p><code>SidebarMenu</code> sets <code>aria-current=&quot;location&quot;</code> on the link of the reported section, and <code>Sidebar.css</code> styles <code>.sidebar-link[aria-current=&#39;location&#39;]</code>, so the visual highlight and the screen-reader announcement come from one value.</p>
 <p>The root matters: the page itself never scrolls in this layout, only <code>div#scroll-container</code> does, so an observer rooted at the viewport would measure the wrong box. While the visitor is still in <code>Hero</code>, which has no nav link, no link is highlighted; the same holds in the <code>Legal</code> section below <code>Contact</code>.</p>
 <h2 id="references">References</h2>
