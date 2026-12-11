@@ -3,13 +3,17 @@
   File: index.html
   Summary: Vite build entry and page shell: meta tags for search and link
     previews, the #root mount node and the module script that loads the app.
+  Enterprise: The production build writes the pre-rendered German page into
+    #root (scripts/prerender.js), so the empty div below must stay exactly
+    as it is: the script looks for it. theme-init.js is a classic script in
+    the head because it must set the theme before the first paint.
 -->
 <html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="Backend-oriented Full-Stack Developer based in Germany, specializing in Java Spring Boot and React/TypeScript. Passionate about building secure, scalable enterprise applications with strong architecture, CI/CD, and modern design." />
+    <meta name="description" content="Java-Entwickler (Backend &amp; Full-Stack) in Fürth/Nürnberg: Spring Boot, Angular, React. Drei produktive Projekte mit Live-Demo, automatisierten Tests und CI/CD." />
 
     <link rel="canonical" href="https://carloskeglevich.de/" />
 
@@ -22,9 +26,10 @@
 
     <!-- No favicon, touch icon or manifest: the site build ships none. -->
     <title>Carlos Keglevichs Portfolio</title>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Alle Inhalte sind ohne JavaScript lesbar. Sprachwechsel, Designwechsel und das Kontaktformular benötigen JavaScript.</noscript>
     <div id="root"></div>
     <!-- Vite resolves the app from this tag; it injects no entry script itself. -->
     <script type="module" src="/src/index.jsx"></script>

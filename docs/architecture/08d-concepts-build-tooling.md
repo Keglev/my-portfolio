@@ -18,8 +18,15 @@ These scripts are executed directly by `npm run` commands or GitHub Actions work
 |--------|---------|-----------|------------|
 | `audit-check.js` | Runs `npm audit --json`; fails the process if any high or critical vulnerabilities are found outside its allowlist | npm audit JSON output | Exit code 0 (pass) / 1 (vulns found) / 2 (audit failed) |
 | `ci/injectBackLink.js` | Adds one idempotent "back to the docs" link to the coverage report before it is published | `coverage/index.html` | The same file with the link |
+| `prerender.js` | Last step of `npm run build`: renders the page with the SSR build and writes it into the empty `#root`; fails the build if `#root` is missing, duplicated or the render is empty | `dist/index.html`, `dist-ssr/entry-server.mjs` | `dist/index.html` with the German page inside `#root` |
 
-The Vercel output (`.vercel/output/`) is written by `vercel build` itself; no script in this repository assembles it. The shell scripts that gate and publish the pipeline live in `.github/scripts/` and are described in [CI/CD Pipeline](07-deployment.md).
+The Vercel output (`.vercel/output/`) is written by `vercel build` itself; no script in this repository assembles it.
+
+## Pre-rendering
+
+`npm run build` runs three steps: `vite build` (the client bundle in `dist/`), `vite build --ssr src/entry-server.jsx` (a Node module in `dist-ssr/`, built with the same plugins, so asset URLs such as the profile photo match the client build), and `node scripts/prerender.js`. The deployed `index.html` therefore already contains the German page: a crawler or a link preview without JavaScript sees the name, the projects, the skills and the career. Only German is pre-rendered, because it is the default language; English stays a switch at runtime. The reasons and the alternatives are recorded in [ADR-014](09-decisions/ADR-014-build-time-pre-rendering.md).
+
+The browser then hydrates the markup. Hydration requires the first client render to match the HTML, so nothing in that render may depend on the visitor: the theme starts as the dark default and switches to a stored light theme right after hydration (see [Theme System](08e-concepts-theming.md#theme-system)), and i18next starts in German. The shell scripts that gate and publish the pipeline live in `.github/scripts/` and are described in [CI/CD Pipeline](07-deployment.md).
 
 ## Documentation Generation Scripts
 

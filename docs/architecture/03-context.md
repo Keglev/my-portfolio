@@ -67,8 +67,8 @@ The table below lists every intermediate and final artifact produced by the depl
 
 | Artifact | Produced by | Stage | Destination |
 |----------|------------|-------|-------------|
-| `dist/` | `npm run build` (Vite) | CI (`frontend-ci.yml`) | Proves the bundle builds; ships nowhere |
-| `.vercel/output/` | `vercel build --prod` (runs `vite build`) | `frontend-deploy.yml` | Deployed to Vercel CDN with `vercel deploy --prebuilt` |
+| `dist/` | `npm run build` (Vite client build, then the build-time pre-render) | CI (`frontend-ci.yml`) | Proves the bundle builds; ships nowhere |
+| `.vercel/output/` | `vercel build --prod` (runs `npm run build`) | `frontend-deploy.yml` | Deployed to Vercel CDN with `vercel deploy --prebuilt` |
 | `coverage/` | Vitest (`npm run test:coverage`) | `frontend-ci.yml` on `main` | `coverage-report` artifact; published to `gh-pages/coverage/` by `docs-deploy.yml` |
 | `sbom.cdx.json` | `npm sbom` (CycloneDX, runtime dependencies) | `frontend-ci.yml` on `main` | `sbom` artifact; published to `gh-pages/sbom/` by `docs-deploy.yml` |
 | `docs/**/*.html` | `scripts/docs/build_docs.js` | `docs-deploy.yml` | Published to the `gh-pages` root |

@@ -21,7 +21,7 @@ export default [
   {
     // Generated and vendored output: build and coverage artifacts, the
     // published coverage copy, and the Mermaid bundle build_docs.js vendors.
-    ignores: ['dist/**', 'coverage/**', 'docs/coverage/**', 'docs/_theme/vendor/**', 'node_modules/**'],
+    ignores: ['dist/**', 'dist-ssr/**', 'coverage/**', 'docs/coverage/**', 'docs/_theme/vendor/**', 'node_modules/**'],
   },
 
   js.configs.recommended,
@@ -123,6 +123,17 @@ export default [
       ecmaVersion: 2022,
       sourceType: 'module',
       globals: { ...globals.node },
+    },
+  },
+
+  {
+    // Classic script index.html loads before the first paint; served from
+    // public/ as is, never bundled.
+    files: ['public/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: { ...globals.browser },
     },
   },
 

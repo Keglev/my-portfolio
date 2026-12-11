@@ -33,7 +33,7 @@ The application has no backend of its own. Project data is hand-curated code bun
 - **Internationalisation as structure, not string swapping.** i18next with German configured as the default and English as the fallback. Section content lives in translation catalogues rather than in components, so switching language re-renders from data and no component holds a hard-coded sentence.
 - **A two-theme design token system.** Every colour, spacing, and shadow value is a CSS custom property declared twice — once for dark, once under `[data-theme='light']`. Components reference token *names*, so no component needs to know which theme is active. Card-scoped tokens deliberately invert, keeping cards dark on a light page.
 - **CI/CD that deploys exactly what it tested.** Two CI workflows each own one required check and decide from the diff whether their work is needed; deployment and documentation publishing start from the successful CI run and build that same commit. A documentation edit never rebuilds the app; a source change never waits on docs.
-- **A documentation site, generated and published.** Twelve arc42 chapters and thirteen architecture decision records, built from Markdown by the project's own scripts and deployed to GitHub Pages with a bilingual landing page.
+- **A documentation site, generated and published.** Twelve arc42 chapters and fourteen architecture decision records, built from Markdown by the project's own scripts and deployed to GitHub Pages with a bilingual landing page.
 - **Coverage enforced per file, not in aggregate.** Every measured module carries its own 85% threshold, with a short list of documented exceptions that each name the uncovered mechanism and the cost of covering it. An aggregate percentage would let a well-covered module hide an untested one.
 
 ---
@@ -58,7 +58,7 @@ The documentation site is the source of truth; this README links into it rather 
 
 - [Documentation site](https://keglev.github.io/my-portfolio/) — bilingual landing page
 - [Architecture (arc42)](https://keglev.github.io/my-portfolio/architecture/index.html) — twelve chapters, from goals and constraints through building blocks, runtime, deployment, and glossary
-- [Architecture decision records](https://keglev.github.io/my-portfolio/architecture/09-decisions/index.html) — thirteen ADRs, including the migration off Create React App and the test-runner consolidation
+- [Architecture decision records](https://keglev.github.io/my-portfolio/architecture/09-decisions/index.html) — fourteen ADRs, including the migration off Create React App and the test-runner consolidation
 - [Test coverage report](https://keglev.github.io/my-portfolio/coverage/index.html) — regenerated on every CI run and republished automatically
 - [Software Bill of Materials](https://keglev.github.io/my-portfolio/sbom/sbom.cdx.json) — CycloneDX list of the runtime dependencies the site ships, regenerated with every build published from `main`
 
@@ -90,7 +90,7 @@ npm ci
 
 npm run dev      # development server on http://localhost:3000
 npm test         # full test suite
-npm run build    # production build into dist/
+npm run build    # production build into dist/, with the German page pre-rendered
 ```
 
 The contact form needs a Web3Forms access key to deliver anything; the rest of the site runs without one. Copy `.env.example` to `.env` and set `VITE_WEB3FORMS_KEY`. The `VITE_` prefix is required — Vite exposes only prefixed variables to client code.

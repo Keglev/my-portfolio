@@ -5,8 +5,9 @@
  * @description Contract tests for the i18next configuration: it
  * initializes on import, defaults to German with English as fallback,
  * ships both resource bundles, disables React-redundant escaping, keeps
- * <html lang> in step with the active language, and resolves a known
- * translation key to a real string.
+ * <html lang> in step with the active language (and leaves it alone where
+ * there is no document, as in the build-time pre-render), and resolves a
+ * known translation key to a real string.
  */
 import i18n from '../i18n';
 // Prevent react-i18next from running browser-specific plugin setup
@@ -52,6 +53,17 @@ describe('i18n', () => {
 
     await i18n.changeLanguage('de');
     expect(document.documentElement.getAttribute('lang')).toBe('de');
+  });
+
+  it('should switch language without touching a document when there is none', async () => {
+    // The build-time pre-render runs in Node, where document does not exist.
+    vi.stubGlobal('document', undefined);
+
+    await expect(i18n.changeLanguage('en')).resolves.toBeDefined();
+    expect(i18n.language).toBe('en');
+
+    vi.unstubAllGlobals();
+    await i18n.changeLanguage('de');
   });
 
   it('should return a non-empty translation string when a known key is requested', () => {
