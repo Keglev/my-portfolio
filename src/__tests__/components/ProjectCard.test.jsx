@@ -1,14 +1,14 @@
 /**
- * @file ProjectCard.test.js
+ * @file ProjectCard.test.jsx
  * @module src/__tests__/components/ProjectCard
- * @testing components/Projects/ProjectCard.js
+ * @testing components/Projects/ProjectCard.jsx
  * @description Contract tests for a single project card: language-variant
- * summary and preview-image selection, tech tag rendering, the locked
- * link order (live, docs, repo, secondary repo, API), the doc-links-row's
- * per-language titles, and the single-step image placeholder fallback.
+ * title, summary and preview-image selection as the visitor sees them, tech
+ * tag rendering, the single-step image placeholder fallback and the load
+ * tracking the grid relies on.
  *
- * Out of scope: ProjectSummary's own rendering (covered by its own test
- * file); this only verifies ProjectCard passes it the right props.
+ * Out of scope: the link order and doc-link titles (ProjectLinks.test.jsx)
+ * and the fallback order in isolation (projectsUtils.test.js).
  */
 import { render, screen, fireEvent } from '@testing-library/react';
 import ProjectCard from '../../components/Projects/ProjectCard';
@@ -81,7 +81,7 @@ describe('ProjectCard', () => {
     expect(screen.getByAltText('projectCard.preview')).toHaveAttribute('src', '/projects/demo-dark-de.png');
   });
 
-  it('should give the preview image its intrinsic width and height to prevent layout shift', () => {
+  it('should give the preview image its intrinsic width and height when rendered, to prevent layout shift', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 
     render(<ProjectCard project={baseProject} index={0} />);
@@ -91,62 +91,12 @@ describe('ProjectCard', () => {
     expect(img).toHaveAttribute('height', '860');
   });
 
-  it('should render only the repo link when no optional links are present', () => {
+  it('should render the link rows below the summary when the card is shown', () => {
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
 
     render(<ProjectCard project={baseProject} index={0} />);
-    const links = screen.getAllByRole('link');
 
-    expect(links).toHaveLength(1);
-    expect(links[0]).toHaveAttribute('href', 'https://github.com/Keglev/demo');
-  });
-
-  it('should render live, docs, repo, secondary-repo, and API links in the locked order when all optional links are present', () => {
-    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
-    const project = {
-      ...baseProject,
-      repoUrlSecondary: 'https://github.com/Keglev/demo-frontend',
-      liveUrl: 'https://demo.example.com',
-      docsUrl: 'https://keglev.github.io/demo/',
-      apiUrl: 'https://keglev.github.io/demo/api/index.html',
-    };
-
-    render(<ProjectCard project={project} index={0} />);
-    const links = screen.getAllByRole('link');
-    const hrefs = links.map((a) => a.getAttribute('href'));
-
-    expect(hrefs).toEqual([
-      'https://demo.example.com',
-      'https://keglev.github.io/demo/',
-      'https://github.com/Keglev/demo',
-      'https://github.com/Keglev/demo-frontend',
-      'https://keglev.github.io/demo/api/index.html',
-    ]);
-    expect(links[1]).toHaveTextContent('viewDocs');
-    expect(links[4]).toHaveTextContent('apiRefLabel');
-  });
-
-  it('should render doc-links-row titles in English or German depending on the active language', () => {
-    const project = {
-      ...baseProject,
-      docLinks: [
-        { titleEn: 'Architecture overview', titleDe: 'Architektur-Überblick', url: 'https://keglev.github.io/demo/architecture.html' },
-        { titleEn: 'Test coverage', titleDe: 'Testabdeckung', url: 'https://keglev.github.io/demo/coverage.html' },
-      ],
-    };
-    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
-
-    const { rerender } = render(<ProjectCard project={project} index={0} />);
-
-    expect(screen.getByRole('list')).toHaveClass('doc-links-row');
-    expect(screen.getByText('Architecture overview')).toBeInTheDocument();
-    expect(screen.getByText('Test coverage')).toBeInTheDocument();
-
-    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'de' } });
-    rerender(<ProjectCard project={project} index={0} />);
-
-    expect(screen.getByText('Architektur-Überblick')).toBeInTheDocument();
-    expect(screen.getByText('Testabdeckung')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'viewOnGithub' })).toHaveAttribute('href', 'https://github.com/Keglev/demo');
   });
 
   it('should fall back to an inline SVG placeholder once when the image errors, and not loop on a second error', () => {
@@ -265,7 +215,7 @@ describe('ProjectCard', () => {
       expect(imageOf()).toBe('/projects/demo-dark-en.png');
     });
 
-    it('should mark its own slot as loaded so the grid can fade the card in', () => {
+    it('should mark its own slot as loaded when the screenshot loads, so the grid can fade the card in', () => {
       // The grid keeps one shared loaded-map for every card and uses it to add
       // the .visible/.loaded classes. Each card must record itself under its
       // OWN index without disturbing its siblings' entries.
@@ -277,6 +227,20 @@ describe('ProjectCard', () => {
       fireEvent.load(screen.getByAltText('projectCard.preview'));
 
       expect(tracked).toEqual({ 0: true, 3: true });
+    });
+
+    it('should show the card and its image when the grid reports its slot as loaded', () => {
+      useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en' } });
+
+      const { rerender } = render(<ProjectCard project={baseProject} index={2} loadedImages={{}} />);
+
+      expect(screen.getByRole('article')).not.toHaveClass('visible');
+      expect(screen.getByAltText('projectCard.preview')).not.toHaveClass('loaded');
+
+      rerender(<ProjectCard project={baseProject} index={2} loadedImages={{ 2: true }} />);
+
+      expect(screen.getByRole('article')).toHaveClass('visible');
+      expect(screen.getByAltText('projectCard.preview')).toHaveClass('loaded');
     });
 
     it('should still mark its slot as loaded when the screenshot fails and the placeholder is shown', () => {
@@ -292,7 +256,7 @@ describe('ProjectCard', () => {
       expect(tracked).toEqual({ 1: true });
     });
 
-    it('should render standalone, without the grid supplying load-tracking props', () => {
+    it('should render when the grid supplies no load-tracking props', () => {
       // project and index are the only required props; the load-tracking pair
       // defaults to a no-op so the card can be rendered outside the Projects
       // grid without wiring up state it does not own.
