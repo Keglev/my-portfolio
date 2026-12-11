@@ -127,6 +127,17 @@ export default [
   },
 
   {
+    // Classic script index.html loads before the first paint; served from
+    // public/ as is, never bundled.
+    files: ['public/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: { ...globals.browser },
+    },
+  },
+
+  {
     // Plain browser script published with every docs page (footer.html loads
     // it without type="module"), so it is linted as a classic script.
     files: ['docs/_theme/js/**/*.js'],

@@ -3,12 +3,17 @@
  * @module src/__tests__/context/ThemeContext
  * @testing context/ThemeContext.jsx, context/useTheme.js
  * @description Contract tests for the theme provider: it defaults to
- * dark and syncs the <html data-theme> attribute, toggles to light and
- * persists the choice to localStorage, restores a persisted theme on
- * mount, and falls back to dark (with a no-op toggle) when rendered without
- * a provider.
+ * dark, toggles to light and updates the <html data-theme> attribute and
+ * localStorage, restores a persisted theme in the browser, renders the dark
+ * default on the server (the build-time pre-render) whatever is stored,
+ * and falls back to dark (with a no-op toggle) when rendered without a
+ * provider.
+ *
+ * Out of scope: the attribute on page load, which public/theme-init.js sets
+ * before React runs.
  */
 import { render, screen, fireEvent } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { ThemeProvider } from '../../context/ThemeContext';
 import { useTheme } from '../../context/useTheme';
 
@@ -28,11 +33,21 @@ describe('ThemeContext', () => {
     document.documentElement.removeAttribute('data-theme');
   });
 
-  it('should default to dark and sync the data-theme attribute when no theme is persisted', () => {
+  it('should default to dark when no theme is persisted', () => {
     render(<ThemeProvider><Probe /></ThemeProvider>);
 
     expect(screen.getByTestId('theme')).toHaveTextContent('dark');
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  });
+
+  it('should render the dark default on the server when a light theme is persisted', () => {
+    // The pre-rendered HTML must not depend on the build machine's storage,
+    // and the browser's first render must match it.
+    window.localStorage.setItem('portfolio-theme', 'light');
+
+    const view = renderToString(<ThemeProvider><Probe /></ThemeProvider>);
+
+    expect(view).toContain('>dark<');
+    expect(view).not.toContain('>light<');
   });
 
   it('should toggle to light, update the attribute, and persist the choice when toggleTheme is called', () => {
