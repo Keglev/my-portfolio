@@ -3,19 +3,15 @@
  * @module scripts/ci/injectBackLink
  * @summary Injects a fixed-position "Back to docs" link into the generated
  * coverage report, a page the docs theme does not own and cannot template.
- * @enterprise Both reports are third-party generator output published to
- * gh-pages beside the docs site. A reader who follows a card from the docs
- * landing into either one has no way back except the browser button: the
- * generators emit their own shell, so the theme's header never appears.
- * Rewriting the generators' templates would mean forking them; injecting one
- * anchor post-generation would not.
+ * @enterprise The coverage report is third-party generator output published
+ * to gh-pages beside the docs site, with its own page shell, so the theme's
+ * header never appears on it. Injecting one anchor after generation avoids
+ * forking the generator's templates.
  *
- * This is a script with tests rather than a sed line in api-docs.yml
- * because the behaviour that matters is conditional -- the injection must be
- * idempotent (gh-pages is not rebuilt from scratch, so a republished page
- * can already carry the link) and must tolerate a missing file (the coverage
- * download is continue-on-error, and the very first run has no artifact at
- * all). Neither condition is assertable in inline YAML.
+ * A script with tests rather than a sed line in docs-deploy.yml, because the
+ * behaviour that matters is conditional: the injection is idempotent (a page
+ * that already carries the link is left alone) and a missing file is
+ * reported, not fatal. Neither is assertable in inline YAML.
  *
  * Usage (from repo root):
  *   node scripts/ci/injectBackLink.js docs/coverage/index.html
@@ -105,9 +101,9 @@ function injectIntoFile(filePath, href = DEFAULT_HREF, fileSystem = fs) {
 /**
  * CLI entry: injects into every path given, reporting one line per file.
  *
- * Exits 0 for every outcome except "no file argument". A missing report is
- * expected (coverage may not have been downloaded this run), and a page with
- * no <body> is worth reporting but is not worth failing a publish over.
+ * Exits 0 for every outcome except "no file argument". The workflow's
+ * download step already fails when the report artifact is absent; a missing
+ * file or a page without <body> is reported here, not failed a second time.
  *
  * @param {string[]} argv - process.argv-shaped array
  * @param {(msg: string) => void} [log]

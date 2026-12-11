@@ -56,7 +56,7 @@ function scaffold({ omitTemplate } = {}) {
 
 describe('build_docs', () => {
   describe('concatCss', () => {
-    it('should join the sources in the order given, since the cascade depends on it', () => {
+    it('should join the sources in the order given when concatenating, since the cascade depends on it', () => {
       // tokens must precede anything referencing them, and landing.css must
       // come last so it can override shared component rules.
       const read = (name) => `/* ${name} */`;
@@ -66,7 +66,7 @@ describe('build_docs', () => {
       expect(css).toBe('/* tokens */\n/* base */\n/* landing */');
     });
 
-    it('should separate each source with a newline so a trailing comment cannot swallow the next file', () => {
+    it('should separate the sources with a newline when a file ends in a comment, so it cannot swallow the next file', () => {
       const read = (name) => (name === 'a' ? '/* unterminated-looking' : '.x{}');
 
       const css = concatCss(['a', 'b'], read);
@@ -80,7 +80,7 @@ describe('build_docs', () => {
       expect(css).toBe('');
     });
 
-    it('should propagate a read failure rather than emitting a partial stylesheet', () => {
+    it('should throw instead of emitting a partial stylesheet when a source cannot be read', () => {
       // A half-written stylesheet would deploy silently broken styling; the
       // build must fail loudly instead.
       const read = (name) => {
@@ -94,14 +94,14 @@ describe('build_docs', () => {
 
   describe('assembleLanding', () => {
     it('should substitute the title into the header when assembling', () => {
-      const html = assembleLanding('<title>{{TITLE}}</title>', '<main>', '</footer>', 'My Title');
+      const html = assembleLanding({ header: '<title>{{TITLE}}</title>', body: '<main>', footer: '</footer>', title: 'My Title' });
 
       expect(html).toContain('<title>My Title</title>');
       expect(html).not.toContain('{{TITLE}}');
     });
 
-    it('should order the output as header, body, then footer', () => {
-      const html = assembleLanding('HEAD{{TITLE}}', 'BODY', 'FOOT', 'T');
+    it('should order the output as header, body, then footer when assembling a landing', () => {
+      const html = assembleLanding({ header: 'HEAD{{TITLE}}', body: 'BODY', footer: 'FOOT', title: 'T' });
 
       expect(html.indexOf('HEAD')).toBeLessThan(html.indexOf('BODY'));
       expect(html.indexOf('BODY')).toBeLessThan(html.indexOf('FOOT'));
@@ -110,8 +110,8 @@ describe('build_docs', () => {
     it('should keep the two language variants distinct when given different bodies and titles', () => {
       // The EN and DE landings share a header and footer; only the body and
       // title differ, and mixing them up ships the wrong language.
-      const en = assembleLanding('<title>{{TITLE}}</title>', 'EN-BODY', 'F', 'Documentation');
-      const de = assembleLanding('<title>{{TITLE}}</title>', 'DE-BODY', 'F', 'Dokumentation');
+      const en = assembleLanding({ header: '<title>{{TITLE}}</title>', body: 'EN-BODY', footer: 'F', title: 'Documentation' });
+      const de = assembleLanding({ header: '<title>{{TITLE}}</title>', body: 'DE-BODY', footer: 'F', title: 'Dokumentation' });
 
       expect(en).toContain('Documentation');
       expect(en).toContain('EN-BODY');
@@ -124,7 +124,7 @@ describe('build_docs', () => {
       // Guards the documented single-replace behaviour of String.replace with
       // a string pattern -- an og:title placeholder must not silently absorb
       // the page title too.
-      const html = assembleLanding('{{TITLE}}|{{TITLE}}', 'B', 'F', 'X');
+      const html = assembleLanding({ header: '{{TITLE}}|{{TITLE}}', body: 'B', footer: 'F', title: 'X' });
 
       expect(html).toContain('X|{{TITLE}}');
     });
@@ -149,7 +149,7 @@ describe('build_docs', () => {
       expect(fs.existsSync(path.join(docsDir, 'guide.html'))).toBe(true);
     });
 
-    it('should write the font faces first, then the theme parts in cascade order', () => {
+    it('should write the font faces first, then the theme parts in cascade order when the site is built', () => {
       scaffold();
 
       run({ docsDir, tmplDir, cssDir });
@@ -160,7 +160,7 @@ describe('build_docs', () => {
       expect(css.indexOf('@font-face')).toBeLessThan(css.indexOf('/* tokens.css */'));
     });
 
-    it('should vendor the fonts and Mermaid next to the stylesheet', () => {
+    it('should vendor the fonts and Mermaid next to the stylesheet when the site is built', () => {
       scaffold();
 
       run({ docsDir, tmplDir, cssDir });
@@ -170,7 +170,7 @@ describe('build_docs', () => {
       expect(fs.existsSync(path.join(themeDir, 'vendor', 'mermaid', 'mermaid.esm.min.mjs'))).toBe(true);
     });
 
-    it('should write both language landings with their own titles and bodies', () => {
+    it('should write both language landings with their own titles and bodies when the site is built', () => {
       scaffold();
 
       run({ docsDir, tmplDir, cssDir });
@@ -183,7 +183,7 @@ describe('build_docs', () => {
       expect(de).toContain('DE LANDING');
     });
 
-    it('should not let a converted index.md overwrite the assembled landing page', () => {
+    it('should keep the assembled landing page when the docs root also holds an index.md', () => {
       // The landing owns docs/index.html; index.md becomes docs-index.html.
       // Getting this wrong destroys the documentation hub on every build.
       scaffold();

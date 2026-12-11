@@ -64,7 +64,7 @@ describe('renderPages', () => {
       expect(html).toContain('<title>no-heading — my-portfolio docs</title>');
     });
 
-    it('should render the markdown body into the content placeholder', () => {
+    it('should render the markdown body into the content placeholder when a page is converted', () => {
       const md = writeMd('page.md', '# T\n\nHello **world**.');
 
       const html = convertMd(md, TEMPLATE);
@@ -73,7 +73,7 @@ describe('renderPages', () => {
       expect(html).not.toContain('{{CONTENT}}');
     });
 
-    it('should apply the mermaid wrapper transform to fenced mermaid blocks', () => {
+    it('should wrap fenced mermaid blocks when the markdown contains a diagram', () => {
       const md = writeMd('diagram.md', '# D\n\n```mermaid\nflowchart LR\n```\n');
 
       const html = convertMd(md, TEMPLATE);
@@ -81,7 +81,7 @@ describe('renderPages', () => {
       expect(html).toContain('class="mermaid-wrapper"');
     });
 
-    it('should rewrite internal .md cross-links to .html', () => {
+    it('should rewrite internal .md cross-links to .html when a page links to another page', () => {
       const md = writeMd('page.md', '# T\n\n[Other](other.md)');
 
       const html = convertMd(md, TEMPLATE);
@@ -108,7 +108,7 @@ describe('renderPages', () => {
   });
 
   describe('adjustTemplate', () => {
-    it('should return the template unchanged at depth 0', () => {
+    it('should return the template unchanged when the page is at depth 0', () => {
       const tmpl = '<link href="_theme/css/styles.css"><a href="index.html">';
 
       const out = adjustTemplate(tmpl, 0);
@@ -116,7 +116,7 @@ describe('renderPages', () => {
       expect(out).toBe(tmpl);
     });
 
-    it('should prefix the stylesheet, script, and hub link with one level at depth 1', () => {
+    it('should prefix the stylesheet, script and hub link with one level when the page is at depth 1', () => {
       const tmpl =
         '<link href="_theme/css/styles.css"><script src="_theme/js/docs.js"></script>' +
         '<a href="index.html">Home</a>';
@@ -128,7 +128,7 @@ describe('renderPages', () => {
       expect(out).toContain('href="../index.html"');
     });
 
-    it('should prefix the Mermaid import so nested pages load the vendored copy', () => {
+    it('should prefix the Mermaid import when the page is nested, so it loads the vendored copy', () => {
       // A dynamic import resolves against the page URL, so './_theme/...'
       // from docs/architecture/ would look in docs/architecture/_theme/.
       const tmpl = "await import('./_theme/vendor/mermaid/mermaid.esm.min.mjs')";
@@ -138,7 +138,7 @@ describe('renderPages', () => {
       expect(out).toBe("await import('../../_theme/vendor/mermaid/mermaid.esm.min.mjs')");
     });
 
-    it('should prefix every landing href, not just the first, in both languages', () => {
+    it('should prefix every landing href in both languages when the template repeats them', () => {
       // header.html carries index.html twice (breadcrumb + the EN half of the
       // language switch) and index-de.html once. Rewriting only the first
       // match left the language switch pointing at whatever index.html sat in
@@ -165,29 +165,29 @@ describe('renderPages', () => {
   });
 
   describe('processDir', () => {
-    it('should write an .html file next to each .md source', () => {
+    it('should write an .html file next to each .md source when the tree is walked', () => {
       writeMd('guide.md', '# Guide');
 
-      processDir(tmpDir, 0, TEMPLATE, tmpDir);
+      processDir(tmpDir, TEMPLATE);
 
       expect(fs.existsSync(path.join(tmpDir, 'guide.html'))).toBe(true);
     });
 
-    it('should rename docs/index.md to docs-index.html so it cannot overwrite the landing page', () => {
+    it('should write docs-index.html when the root holds index.md, so the landing page is not overwritten', () => {
       // index.html at depth 0 belongs to the assembled bilingual landing;
       // converting index.md into it would destroy the hub.
       writeMd('index.md', '# Docs Index');
 
-      processDir(tmpDir, 0, TEMPLATE, tmpDir);
+      processDir(tmpDir, TEMPLATE);
 
       expect(fs.existsSync(path.join(tmpDir, 'docs-index.html'))).toBe(true);
       expect(fs.existsSync(path.join(tmpDir, 'index.html'))).toBe(false);
     });
 
-    it('should keep the index name for a nested index.md, which owns its own directory slot', () => {
+    it('should keep the index name when index.md sits in a subdirectory', () => {
       writeMd('architecture/index.md', '# Architecture');
 
-      processDir(tmpDir, 0, TEMPLATE, tmpDir);
+      processDir(tmpDir, TEMPLATE);
 
       expect(fs.existsSync(path.join(tmpDir, 'architecture', 'index.html'))).toBe(true);
     });
@@ -195,7 +195,7 @@ describe('renderPages', () => {
     it('should recurse into subdirectories when converting', () => {
       writeMd('architecture/09-decisions/ADR-001.md', '# ADR 1');
 
-      processDir(tmpDir, 0, TEMPLATE, tmpDir);
+      processDir(tmpDir, TEMPLATE);
 
       expect(
         fs.existsSync(path.join(tmpDir, 'architecture', '09-decisions', 'ADR-001.html'))
@@ -207,7 +207,7 @@ describe('renderPages', () => {
       (skipped) => {
         writeMd(path.join(skipped, 'should-not-convert.md'), '# Generated');
 
-        processDir(tmpDir, 0, TEMPLATE, tmpDir);
+        processDir(tmpDir, TEMPLATE);
 
         expect(
           fs.existsSync(path.join(tmpDir, skipped, 'should-not-convert.html'))
@@ -215,10 +215,10 @@ describe('renderPages', () => {
       }
     );
 
-    it('should apply the depth prefix to pages in subdirectories', () => {
+    it('should apply the depth prefix when a page sits in a subdirectory', () => {
       writeMd('architecture/chapter.md', '# Chapter');
 
-      processDir(tmpDir, 0, '<link href="_theme/css/styles.css">{{TITLE}}{{TOC}}{{CONTENT}}', tmpDir);
+      processDir(tmpDir, '<link href="_theme/css/styles.css">{{TITLE}}{{TOC}}{{CONTENT}}');
       const html = fs.readFileSync(path.join(tmpDir, 'architecture', 'chapter.html'), 'utf8');
 
       expect(html).toContain('href="../_theme/css/styles.css"');
@@ -227,7 +227,7 @@ describe('renderPages', () => {
     it('should ignore non-markdown files when walking', () => {
       fs.writeFileSync(path.join(tmpDir, 'notes.txt'), 'not markdown', 'utf8');
 
-      processDir(tmpDir, 0, TEMPLATE, tmpDir);
+      processDir(tmpDir, TEMPLATE);
 
       expect(fs.existsSync(path.join(tmpDir, 'notes.html'))).toBe(false);
     });
@@ -236,7 +236,7 @@ describe('renderPages', () => {
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
       const missing = path.join(tmpDir, 'does-not-exist');
 
-      expect(() => processDir(missing, 0, TEMPLATE, tmpDir)).not.toThrow();
+      expect(() => processDir(missing, TEMPLATE)).not.toThrow();
       expect(consoleError).toHaveBeenCalledWith(expect.stringContaining('Cannot read'));
     });
 
@@ -252,7 +252,7 @@ describe('renderPages', () => {
         return realWrite(target, ...rest);
       });
 
-      processDir(tmpDir, 0, TEMPLATE, tmpDir);
+      processDir(tmpDir, TEMPLATE);
 
       expect(consoleError).toHaveBeenCalledWith(expect.stringContaining('FAIL'));
       expect(fs.existsSync(path.join(tmpDir, 'fine.html'))).toBe(true);

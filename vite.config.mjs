@@ -90,8 +90,6 @@ export default defineConfig({
         'src/__tests__/**',
         '__mocks__/**',
         'config/vitest/**',
-        // Standalone operator script, run by hand, not part of the app.
-        'scripts/audit-check.js',
         // Data, not code: the locale catalogues and the two config arrays of
         // hand-written copy. Only filler assertions on their contents would
         // cover them. cvAssets.config.js stays measured: getCvFile() is code.
@@ -117,7 +115,7 @@ export default defineConfig({
 
         // The groups partition the measured tree; a file in no group is
         // ungated, a file in two is checked against both, hence the `!(name)`
-        // carve-outs. Partition check 2026-12-11: 27 files, one group each.
+        // carve-outs. Partition check 2026-12-11: 29 files, one group each.
 
         // BUCKET: partition-completeness meta-test for coverage globs (CB-P10-01)
 
@@ -137,6 +135,10 @@ export default defineConfig({
         },
         '**/scripts/ci/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+        },
+        '**/scripts/*.js': {
+          statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         // Carve-out: markedConfig.js has its own entry further down.
         '**/scripts/docs/lib/!(markedConfig).js': {
