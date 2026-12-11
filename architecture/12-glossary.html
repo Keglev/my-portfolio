@@ -102,16 +102,16 @@
 <td>A template for structuring software architecture documentation into 12 standard chapters, used for this documentation set.</td>
 </tr>
 <tr>
+<td>Claimant</td>
+<td>One of the two CI workflows (<code>frontend-ci.yml</code>, <code>docs-pr-check.yml</code>) that owns a required check and decides from the pull request&#39;s diff whether its work is needed. See <a href="07-deployment.html#pull-requests-claimants-and-required-checks">CI/CD Pipeline</a>.</td>
+</tr>
+<tr>
 <td>Concurrency group</td>
-<td>A GitHub Actions mechanism that serializes or cancels workflow runs sharing the same group name, used here to prevent <code>gh-pages</code> publishes from racing each other. See <a href="07-deployment.html">Deployment</a>.</td>
+<td>A GitHub Actions mechanism that serializes or cancels workflow runs sharing the same group name, used here so that deploys and <code>gh-pages</code> publishes run one at a time and are never cancelled. See <a href="07-deployment.html#concurrency">CI/CD Pipeline</a>.</td>
 </tr>
 <tr>
 <td>CRA</td>
 <td>Create React App — the zero-config build tooling this app was originally built with. Deprecated by the React team in February 2025 and replaced by Vite; the term survives only in historical records such as <a href="09-decisions/ADR-001-react.html">ADR-001</a> and <a href="09-decisions/ADR-007-vite-migration.html">ADR-007</a>.</td>
-</tr>
-<tr>
-<td>destination_dir / keep_files</td>
-<td>Options of the <code>peaceiris/actions-gh-pages</code> GitHub Action controlling whether a publish is scoped to one subdirectory (<code>destination_dir</code>) and whether files outside the publish are preserved (<code>keep_files</code>). See <a href="07-deployment.html">Deployment</a>.</td>
 </tr>
 <tr>
 <td>ErrorBoundary</td>
@@ -135,7 +135,15 @@
 </tr>
 <tr>
 <td>Prebuilt artifact deployment</td>
-<td>Deploying a fully built application to Vercel via <code>vercel --prebuilt</code>, skipping Vercel&#39;s own build step. See <a href="09-decisions/ADR-005-vercel-hosting.html">ADR-005</a>.</td>
+<td>Building the application on the CI runner (<code>vercel build</code>) and uploading the result with <code>vercel deploy --prebuilt</code>, so Vercel&#39;s servers never build production. See <a href="09-decisions/ADR-005-vercel-hosting.html">ADR-005</a>.</td>
+</tr>
+<tr>
+<td>Publish gate</td>
+<td>A job at the start of a deploy or publish workflow that reads the merge&#39;s changed paths and skips the deploy when nothing in them can change what would be published. See <a href="07-deployment.html#main-tested-commit-deploys-and-publish-gates">CI/CD Pipeline</a>.</td>
+</tr>
+<tr>
+<td>SBOM</td>
+<td>Software Bill of Materials — a machine-readable list of the components a product ships. Here a CycloneDX file of the runtime dependencies, published with every build from <code>main</code>.</td>
 </tr>
 <tr>
 <td>SPA</td>
@@ -146,7 +154,6 @@
 <td>Vercel&#39;s zero-config Core Web Vitals tracking, used here for performance monitoring without cookies.</td>
 </tr>
 </tbody></table>
-<p><em>Additional terms will be added as later B3 chapters (03, 07, 08b) surface project-specific vocabulary not yet covered here.</em></p>
 
     </article>
 

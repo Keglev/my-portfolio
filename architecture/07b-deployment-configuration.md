@@ -19,67 +19,53 @@ This project deploys the React app to Vercel (live site). The Projects section i
 
 | Target | URL | Trigger | Branch |
 |--------|-----|---------|--------|
-| Vercel (live site) | https://carloskeglevich.de | Push to main | main |
-| GitHub Pages (docs site) | https://keglev.github.io/my-portfolio/ | Workflow dispatch | gh-pages |
+| Vercel (live site) | https://carloskeglevich.de | `frontend-deploy.yml`, after CI passes on `main` | main |
+| Vercel (preview) | generated per pull request | Vercel's Git integration | pull request branch |
+| GitHub Pages (docs site, coverage, SBOM) | https://keglev.github.io/my-portfolio/ | `docs-deploy.yml`, after CI passes on `main` or on a docs push | gh-pages |
 
-`carloskeglevich.de` is the site. The apex redirects (308) to the `www` host, and Vercel's generated `*.vercel.app` deployment URL still resolves — both are hosting details, not addresses to publish. `deploy.yml`'s smoke test follows the redirect and checks the custom domain, so a healthy build behind broken DNS fails the deploy instead of passing it.
+`carloskeglevich.de` (the apex) is the site. The `www` host redirects (308) to it, and Vercel's generated `*.vercel.app` deployment URL still resolves — both are hosting details, not addresses to publish. The smoke test in `frontend-deploy.yml` follows redirects and checks the custom domain, so a healthy build behind broken DNS fails the deploy instead of passing it.
 
 ## Environment variables
 
-The build consumes exactly one application secret: `VITE_WEB3FORMS_KEY`, the Web3Forms access key for the contact form. It is read at build time as `import.meta.env.VITE_WEB3FORMS_KEY` and baked into the bundle, so it must be present in the GitHub Actions environment before `npm run build` — `deploy.yml` fails fast if it is unset rather than shipping a form that silently delivers nothing. The `VITE_` prefix is required: Vite exposes only prefixed variables to client code.
+The build consumes exactly one application secret: `VITE_WEB3FORMS_KEY`, the Web3Forms access key for the contact form. It is read at build time as `import.meta.env.VITE_WEB3FORMS_KEY` and baked into the bundle, so it must be present when the production build runs. Vercel stores the key as a Sensitive variable and never hands its value to the CLI, so `frontend-deploy.yml` takes it from the GitHub secret of the same name, fails fast if that secret is empty, and checks after the build that the key is in the bundle — rather than shipping a form that silently delivers nothing. Preview deployments read the copy stored in Vercel. The `VITE_` prefix is required: Vite exposes only prefixed variables to client code.
 
 "Public access key" is accurate rather than careless. Web3Forms keys are designed to be visible in client-side bundles; this one lives in Actions secrets to keep it out of git history, not because exposure would be a breach.
 
-Separately, the `VERCEL_TOKEN`/`VERCEL_ORG_ID`/`VERCEL_PROJECT_ID` triple is deploy-time only — used by the Vercel CLI to upload the prebuilt artifact, never read by the build. See [Context](03-context.md) for the full input table, including the GitHub personal access token that this pipeline no longer uses at all.
+Separately, the `VERCEL_TOKEN`/`VERCEL_ORG_ID`/`VERCEL_PROJECT_ID` triple is deploy-time only — used by the pinned Vercel CLI to pull the project settings and upload the prebuilt output, never read by the application code. See [Context](03-context.md) for the full input table, including the GitHub personal access token that this pipeline no longer uses at all.
 
 ## Deploying to Vercel
 
-Deployment runs through GitHub Actions using a prebuilt artifact. Vercel does not run the build itself — GitHub Actions builds the app and hands Vercel a ready-to-serve `.vercel/output/` directory.
+Production deployment runs through GitHub Actions using a prebuilt artifact. Vercel's servers do not build production — the pinned Vercel CLI builds the tested commit on the runner and uploads a ready-to-serve `.vercel/output/` directory.
 
-`vercel.json` in the project root holds four settings. `git.deploymentEnabled.main: false` stops Vercel's Git integration from deploying `main`, so Vercel builds preview deployments only and production always comes from the tested commit via `frontend-deploy.yml` ([ADR-011](09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md)). `buildCommand` and `outputDirectory` tell those preview builds how to build the app. `redirects` keeps the old CV file names working. `headers` sets the security response headers for every path; see [Security](#security).
+`vercel.json` in the project root holds five settings. `git.deploymentEnabled.main: false` stops Vercel's Git integration from deploying `main`, so Vercel builds preview deployments only and production always comes from the tested commit via `frontend-deploy.yml` ([ADR-011](09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md)). `buildCommand` and `outputDirectory` tell those preview builds how to build the app. `redirects` keeps the old CV file names working. `headers` sets the security response headers for every path; see [Security](#security).
 
-1. Connect the GitHub repository to a Vercel project and record `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` as GitHub Actions secrets (first-time setup only).
-2. Push to `main` — `ci.yml` detects the push, runs linting and tests, then dispatches `deploy.yml`.
-3. `deploy.yml` runs `npm run build` and assembles the prebuilt artifact in `.vercel/output/static/` via `scripts/prepareVercelOutput.sh`.
-4. GitHub Actions deploys the prebuilt artifact to Vercel via `vercel --prod --prebuilt`.
+1. Connect the GitHub repository to a Vercel project and record `VERCEL_TOKEN` (team-scoped), `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` and `VITE_WEB3FORMS_KEY` as GitHub Actions secrets (first-time setup only).
+2. Merge a pull request — `frontend-ci.yml` runs on `main`; when it succeeds, `frontend-deploy.yml` starts for the commit it tested.
+3. The gate skips the deploy when the merge changed only tests, CI files or docs; production keeps the previous build.
+4. Otherwise `vercel pull` and `vercel build --prod` build the commit, and `vercel deploy --prebuilt --prod` uploads `.vercel/output/`.
+5. The custom domain and its security headers are checked on the live site.
 
 ```mermaid
 flowchart LR
-    A[Push to main] --> B[ci.yml passes]
-    B --> C[deploy.yml\nnpm run build]
-    C --> D[prepareVercelOutput.sh\n.vercel/output/static/]
-    D --> E[vercel --prod --prebuilt\nVercel CDN]
+    A[Merge to main] --> B[frontend-ci.yml passes]
+    B --> C[frontend-deploy.yml\npublish gate]
+    C --> D[vercel build --prod\n.vercel/output/]
+    D --> E[vercel deploy --prebuilt --prod\nVercel CDN]
+    E --> F[smoke test + header check\ncarloskeglevich.de]
 ```
+
+Step-by-step details of every workflow are in [CI/CD Pipeline](07-deployment.md).
 
 ## Running locally
 
-Use these steps to preview a prebuilt Vercel output before committing or deploying.
-
-1. Run the React build:
+Build and serve the production bundle on `http://localhost:4173`:
 
 ```powershell
 npm run build
+npm run preview
 ```
 
-2. Optionally prepare and deploy a prebuilt Vercel output:
-
-```powershell
-Remove-Item -Recurse -Force .vercel\output -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force .vercel\output\static | Out-Null
-Copy-Item -Path dist\* -Destination .vercel\output\static -Recurse -Force
-
-@"
-{
-  "version": 3,
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
-}
-"@ | Out-File -FilePath .vercel\output\config.json -Encoding utf8
-
-npx vercel --prebuilt . --token $env:VERCEL_TOKEN --yes
-```
+A manual production deploy is not done from a workstation: run `frontend-deploy.yml` by hand (`workflow_dispatch`) instead, so the same pinned CLI, secrets and checks apply.
 
 ## Build artifacts
 
@@ -99,12 +85,14 @@ npx vercel --prebuilt . --token $env:VERCEL_TOKEN --yes
 | `Permissions-Policy` | Camera, microphone, geolocation, payment and USB disabled |
 | `Cross-Origin-Opener-Policy` | `same-origin` |
 
-- `frontend-deploy.yml` checks after every production deploy that the live site still sends these headers, and fails the run if one is missing.
+- `frontend-deploy.yml` checks after every production deploy that the live site still sends the first five of these headers, and fails the run if one is missing.
 - Changing what the site loads (a new third-party script, font or API) requires a matching CSP change, otherwise the browser blocks it.
 
 ## Troubleshooting
 
-- **Missing `index.html` in prebuilt output** — confirm `npm run build` completed successfully before `prepareVercelOutput.sh` runs.
+- **The deploy stops at the key check** — the GitHub secret `VITE_WEB3FORMS_KEY` is empty or not available to the workflow.
+- **The token check fails on a pull request** — the Vercel token was revoked or is not team-scoped; the pinned CLI cannot read project settings with a personal legacy token.
+- **The smoke test fails but Vercel shows the deployment** — check the domain assignment in the Vercel project; the generated URL can be healthy while the custom domain is not.
 
 ## References
 

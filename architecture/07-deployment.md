@@ -2,135 +2,152 @@
 
 [← Architecture index](index.md)
 
-The portfolio uses four GitHub Actions workflows. `ci.yml` runs first (lint, test, coverage) and, on a successful push to `main`, dispatches `deploy.yml` and `coverage.yml` in parallel — deploy runs unless the push is docs-only; coverage only runs when a `src/**` change could have altered the report. `architecture-docs.yml` is independent of that chain: it triggers directly on `docs/**` or `scripts/docs/**` pushes. Each of the four workflows has its own concurrency group (see [Concurrency Strategy](#concurrency-strategy)), so `deploy.yml` and `coverage.yml` can genuinely run at the same time instead of queuing behind each other.
+Six GitHub Actions workflows build, check and publish the portfolio. Two of them are CI claimants: each owns one required check and decides from the pull request's diff whether its work is needed. Two publish from `main`, and they start only after CI has passed on that commit: they build and ship the commit that CI tested, never "whatever `main` is now". The remaining two are reusable building blocks. The reasoning is recorded in [ADR-011](09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md); this chapter describes how the pipeline works today.
 
-`deploy.yml` does not fetch project data — the Projects section renders from the static, hand-curated `src/data/projects.config.js`. The workflow only builds and deploys.
+The Projects section renders from the hand-curated `src/data/projects.config.js`, so no workflow fetches project data. The pipeline only checks, builds and publishes.
 
 ## Table of Contents
 
 - [Pipeline Diagram](#pipeline-diagram)
 - [Workflow Files](#workflow-files)
-- [Step Details](#step-details)
-- [Concurrency Strategy](#concurrency-strategy)
+- [Pull Requests: Claimants and Required Checks](#pull-requests-claimants-and-required-checks)
+- [Main: Tested-Commit Deploys and Publish Gates](#main-tested-commit-deploys-and-publish-gates)
+- [Concurrency](#concurrency)
+- [Supply Chain](#supply-chain)
 - [Repository Layout: why the root files are at the root](#repository-layout-why-the-root-files-are-at-the-root)
-- [Live Verification](#live-verification-2026-07-17)
 - [References](#references)
 
 ## Pipeline Diagram
 
 ```mermaid
 flowchart TD
-    Push["Push to main"]
+    PR["Pull request to main"]
+    Merge["Squash merge to main"]
+    DocsPush["Push to main touching docs/"]
 
-    subgraph CI["ci.yml"]
-        Lint["Lint"]
-        Test["Test + Coverage"]
-        Artifact["Upload coverage artifact"]
-        Scope["Resolve pipeline scope\n(scripts/ci/runPipelineScope.js)"]
-        Lint --> Test --> Artifact --> Scope
+    subgraph CI["frontend-ci.yml"]
+        Gate1["claimant gate: frontend"]
+        Frontend["lint, audit, tests + coverage,\nbuild, SBOM"]
+        Token["Vercel token check"]
+        Check1["build-and-test-frontend"]
+        Gate1 --> Frontend --> Check1
+        Gate1 --> Token --> Check1
     end
 
-    subgraph DP["deploy.yml"]
-        BuildReact["Build React app"]
-        VercelDeploy["Deploy to Vercel"]
-        BuildReact --> VercelDeploy
+    subgraph DPR["docs-pr-check.yml"]
+        Gate2["claimant gate: docs"]
+        DocsBuild["lint docs scripts,\nbuild architecture site"]
+        Check2["build-and-test-docs"]
+        Gate2 --> DocsBuild --> Check2
     end
 
-    subgraph AD["coverage.yml"]
-        Coverage["Download coverage artifact"]
-        BackLink["Inject back-to-docs link"]
-        GHPagesAPI["Publish coverage/\nto gh-pages"]
-        Coverage --> BackLink --> GHPagesAPI
+    subgraph FD["frontend-deploy.yml"]
+        SiteGate["publish gate: site"]
+        Deploy["vercel build + deploy --prebuilt,\nsmoke test, header check"]
+        SiteGate --> Deploy
     end
 
-    subgraph AR["architecture-docs.yml"]
-        Templates["Apply doc templates"]
-        GHPagesArch["Publish staged docs/\nto gh-pages"]
-        Templates --> GHPagesArch
+    subgraph DD["docs-deploy.yml"]
+        DocsGate["publish gates:\nreports + architecture"]
+        Publish["one gh-pages commit,\nwait for the Pages build"]
+        DocsGate --> Publish
     end
 
-    DocsPush["Push to docs/** or scripts/docs/**"]
+    PR --> Gate1
+    PR --> Gate2
+    Merge --> Gate1
+    Check1 -->|"workflow_run, success"| SiteGate
+    Check1 -->|"workflow_run, success"| DocsGate
+    DocsPush --> DocsGate
 
-    Push --> Lint
-    Scope -->|"workflow_dispatch, if deploy"| BuildReact
-    Scope -->|"workflow_dispatch, if coverage"| Coverage
-    DocsPush --> Templates
-
-    class Push,DocsPush l1
-    class Lint,Test,Artifact,Scope l2
-    class BuildReact,VercelDeploy l3
-    class Coverage,BackLink,GHPagesAPI,Templates,GHPagesArch l4
+    class PR,Merge,DocsPush l1
+    class Gate1,Frontend,Token,Check1,Gate2,DocsBuild,Check2 l2
+    class SiteGate,Deploy l3
+    class DocsGate,Publish l4
 ```
 
 ## Workflow Files
 
 | File | Trigger | Responsibility |
-|------|---------|---------------|
-| `.github/workflows/ci.yml` | Push to `main` (`src/**`, `scripts/**`, `config/**`, `package.json`, `package-lock.json`, `vite.config.mjs`, `index.html`, `.github/workflows/**`), PRs to `main` | Lint, run full test suite, upload coverage artifact; on push, resolve scope and dispatch `deploy.yml` (when the `deploy` flag is true) and `coverage.yml` (when the `coverage` flag is true) in parallel |
-| `.github/workflows/deploy.yml` | Dispatched by `ci.yml`; manual `workflow_dispatch` | Build React app, deploy prebuilt output to Vercel. Does not dispatch anything else. |
-| `.github/workflows/coverage.yml` | Dispatched by `ci.yml` when the `coverage` scope flag is true; manual `workflow_dispatch` | Download the coverage artifact from the latest CI run, inject the back-to-docs link into it, and publish it to `gh-pages` under `destination_dir: coverage`. Takes no inputs — dispatching it is the instruction |
-| `.github/workflows/architecture-docs.yml` | Push to `docs/**` or `scripts/docs/**`; manual `workflow_dispatch` | Apply HTML templates to Markdown, publish a staged copy of `docs/` (excluding `coverage/`) to `gh-pages` |
-| `.github/actions/node-setup/` | Composite action used by all four workflows | Sets up Node.js 24, restores the npm cache, and runs `npm ci`; called after `actions/checkout@v7` in each workflow |
+|------|---------|----------------|
+| `.github/workflows/frontend-ci.yml` | Every pull request to `main`; pushes to `main` outside `docs/`; manual | Lint the whole tree, dependency audit, tests with coverage, production build, CycloneDX SBOM, Vercel token check. Reports the required check `build-and-test-frontend`. On `main` it uploads the `coverage-report` and `sbom` artifacts |
+| `.github/workflows/docs-pr-check.yml` | Every pull request to `main`; manual | Lint the docs theme script and the docs build scripts, build the architecture site. Reports the required check `build-and-test-docs`. Publishes nothing |
+| `.github/workflows/frontend-deploy.yml` | `workflow_run` after a successful `frontend-ci.yml` push run on `main`; manual | Build the tested commit with the pinned Vercel CLI and deploy it to production; smoke-test the custom domain and the security headers |
+| `.github/workflows/docs-deploy.yml` | `workflow_run` as above; pushes to `main` that touch `docs/` or `scripts/docs/`; manual | Publish the coverage report, the SBOM and the architecture site to `gh-pages` in one commit |
+| `.github/workflows/claimant-gate.yml` | Called by both CI claimants as their first job | Decide whether the pull request touches the caller's family (`.github/scripts/claimant-gate.sh`) |
+| `.github/workflows/yaml-lint.yml` | Called by both CI claimants; manual | Check every YAML file when a pull request changes one (`.github/scripts/check-yaml.sh`, pinned `js-yaml`) |
+| `.github/actions/node-setup/` | Composite action used by the jobs that need dependencies | Node 24 with the npm cache, then `npm ci` |
 
-## Step Details
+Every rule that decides whether a job runs lives in a shell script under `.github/scripts/`, not in the workflow YAML, so there is one place to read and change it.
 
-### ci.yml
+## Pull Requests: Claimants and Required Checks
 
-Job `lint-and-test`:
-1. Checkout the repository
-2. Run the `node-setup` composite action
-3. Run `npm run lint` — fails fast before any test runs
-4. Run `npm run test:coverage` — all runner configuration lives in `vite.config.mjs`, so the workflow step carries no flags of its own and cannot drift from a local run
-5. Upload `coverage/` as the `coverage-report` artifact (7-day retention)
+A required check must report on every pull request. A workflow left out by a path filter never reports, and the merge stays blocked; a job skipped by `if:` reports success. So both claimants run on every pull request, and their first job, the claimant gate, does the path filtering:
 
-Job `start-deploy-stage` (push to `main` only; skipped on pull requests):
-1. Checkout with `fetch-depth: 0` (full history, required to diff `before`..`sha`)
-2. Run `scripts/ci/runPipelineScope.js "$before" "$sha"` — resolves `coverage`/`deploy` flags from the changed-file list. If the diff range can't be resolved (new branch, force-push), every flag defaults to `true` rather than skipping work.
-3. Dispatch `deploy.yml` only when the `deploy` flag is `true` — the flag is false exactly when every changed path is under `docs/**` or `scripts/docs/**`
-4. Dispatch `coverage.yml` (no inputs) only when the `coverage` flag is `true` — dispatched immediately after step 3, not waiting for `deploy.yml` to finish, so build/deploy and docs generation run in parallel
+- **docs** owns `docs/`, `scripts/docs/` and the `docs-*` workflows.
+- **frontend** owns everything outside `docs/`. `scripts/docs/` belongs to both on purpose: the docs build runs it, and its unit tests run in the frontend suite.
 
-### deploy.yml
+When the gate answers "not mine", the claimant's work jobs are skipped and its aggregator job (`build-and-test-frontend` or `build-and-test-docs`) passes. When it answers "mine", the aggregator requires the work job to succeed, and the token check and the YAML lint to succeed or skip. A documentation-only pull request therefore never waits on the test suite, and a source change never waits on the docs build.
 
-1. Checkout and `node-setup`
-2. Run `npm run build` — production Vite build
-3. Run `scripts/prepareVercelOutput.sh` — assemble `.vercel/output/static/`
-4. Verify prebuilt static artifacts — confirms `index.html` is present in `.vercel/output/static/`; fails the workflow if missing
-5. Deploy with `vercel --prod --prebuilt`
-6. Smoke-test the Vercel URL (HTTP 200 required)
+The frontend job runs, in this order: `npm run lint` over the whole repository, `npm run audit:ci` (fails on a high or critical advisory outside the allowlist in `scripts/audit-check.js`), `npm run test:coverage` (all settings in `vite.config.mjs`, so CI and a local run cannot drift), `npm run build`, and `npm sbom` for the runtime dependencies, checked with `jq` to be a non-empty CycloneDX document.
 
-### coverage.yml
+The Vercel token check calls the Vercel API and runs `vercel pull` with the pinned CLI against the preview settings. A deploy credential that stopped working fails a pull request instead of a production deploy. Fork and Dependabot pull requests get no secrets, so the check is skipped for them.
 
-1. Checkout and `node-setup`
-2. Locate the latest successful `ci.yml` run via the `gh` CLI. If none exists (no CI history yet), both the download below and the publish are skipped (gated on the same `run-id` condition), leaving `gh-pages/coverage/` untouched
-3. Download the `coverage-report` artifact from that run into `docs/coverage/`. A download failure fails the run — there is no `continue-on-error`, so an outage surfaces as a clean, re-runnable failure rather than crashing the publish downstream on a missing directory
-4. Inject the back-to-docs link via `scripts/ci/injectBackLink.js` — idempotent, and a no-op when the download produced nothing
-5. Publish `docs/coverage/` to `gh-pages` under `destination_dir: coverage`
-6. Smoke-test `https://keglev.github.io/my-portfolio/coverage/index.html` (warning-only)
+## Main: Tested-Commit Deploys and Publish Gates
 
-### architecture-docs.yml
+After a squash merge, `frontend-ci.yml` runs again on `main` (unless the merge touched only `docs/`). When it succeeds, GitHub starts `frontend-deploy.yml` and `docs-deploy.yml` through `workflow_run`. Both check out `workflow_run.head_sha`, the commit CI tested, and both accept only a successful `push` run from this repository.
 
-1. Checkout and `node-setup`
-2. Apply doc templates via `scripts/docs/build_docs.js`
-3. Stage `docs/` into a temp directory excluding `coverage/` (coverage.yml's territory). A `jsdoc/` exclusion stood beside it until the code reference was retired (ADR-009); nothing generates that directory now
-4. Deploy the staged copy to the `gh-pages` branch via `peaceiris/actions-gh-pages@v4` with `keep_files: true`
-5. Smoke-test `https://keglev.github.io/my-portfolio` (warning-only)
+Each starts with a gate job that reads the merge's changed paths (`git diff HEAD^ HEAD`; every merge is one squash commit):
 
-## Concurrency Strategy
+| Gate | Script | Publishes when |
+|------|--------|----------------|
+| site | `publish-gate.sh site` | any changed path can reach the bundle. Skips CI files, docs, lint and editor config, tests and their mocks, and the `scripts/` tools |
+| reports | `publish-gate.sh reports` | any changed path can change the coverage report or the runtime dependencies. Skips CI files, docs, lint and editor config, static assets and site-only config |
+| architecture | `architecture-gate.sh` | the merge touches `docs/` or `scripts/docs/`, published by exactly one of the two `docs-deploy.yml` runs (below) |
 
-Four separate concurrency groups are in play, deliberately **not** one shared group:
+The skip lists are allow-lists of what may be skipped: a path not on a list publishes, so a new kind of file defaults to a publish, never to a silent skip. A manual run always publishes.
 
-| Group | Scope | Why not shared |
-|-------|-------|-----------------|
-| `portfolio-pipeline` | `ci.yml` only | — |
-| `deploy-pipeline` | `deploy.yml` only | — |
-| `coverage-pipeline` | `coverage.yml` only | — |
-| `docs-only` | `architecture-docs.yml`'s direct `docs/**` push trigger | — |
+### frontend-deploy.yml
 
-`ci.yml`'s `start-deploy-stage` job dispatches `deploy.yml` and `coverage.yml` back to back, while `ci.yml`'s own run is still holding `portfolio-pipeline`. GitHub Actions only protects an **already in-progress** run from cancellation when `cancel-in-progress: false` — a run that is still **queued** is not protected, and is silently cancelled if a second run joins the same group's queue before the first one starts. An earlier version of this pipeline put `deploy.yml` and the coverage workflow (then `api-docs.yml`) in the shared `portfolio-pipeline` group; in practice this meant the docs workflow's queued run cancelled `deploy.yml`'s queued run on every push, so builds silently never reached Vercel. Giving each workflow its own group (`deploy-pipeline`, `coverage-pipeline`) removes the race and lets them run in parallel, at the cost of `ci.yml` runs no longer queuing behind `deploy.yml`/`coverage.yml` runs — accepted deliberately, since `ci.yml` never touches Vercel or `gh-pages` and each of the other two workflows still self-serializes within its own group.
+1. Pull the production settings with the pinned Vercel CLI (`vercel pull --environment=production`).
+2. Take the Web3Forms key from the GitHub secret `VITE_WEB3FORMS_KEY`. Vercel stores the key as Sensitive and never hands its value to the CLI, so the `[SENSITIVE]` placeholder is removed; an empty secret stops the run.
+3. `vercel build --prod`, which runs `vite build` and writes `.vercel/output/` with the redirects and headers from `vercel.json`.
+4. Verify that the key is in the built bundle (prints a file count, never the value).
+5. `vercel deploy --prebuilt --prod`.
+6. Smoke-test `https://carloskeglevich.de` (three attempts, HTTP 200 required). The custom domain is tested, not the `*.vercel.app` URL: a healthy build behind a broken domain assignment must fail the deploy.
+7. Check that the live response carries the five security headers set in `vercel.json` ([Security](07b-deployment-configuration.md#security)).
 
-Docs-only pushes — changes to `docs/**` or `scripts/docs/**` — trigger `architecture-docs.yml` directly using the separate `docs-only` concurrency group, so small documentation edits don't queue behind any of the portfolio-pipeline/deploy-pipeline/coverage-pipeline lineage.
+Any failure leaves the previous production deployment live.
 
-`coverage.yml` and `architecture-docs.yml` publish to the same `gh-pages` branch from independent trigger paths and could in principle run concurrently. Both declare a job-level `gh-pages-deploy` concurrency group (matched by name across workflows), which serializes just their publish jobs without changing either workflow's top-level trigger concurrency.
+### docs-deploy.yml
+
+A merge that changes `docs/` and something else starts two `docs-deploy.yml` runs: one from the push, one from `workflow_run`. GitHub Pages builds every `gh-pages` commit and cancels a build that a newer commit overtakes, so each merge must reach `gh-pages` as one commit. `architecture-gate.sh` decides which run publishes:
+
+- **push run**: publishes only when every changed path is under `docs/`. Then `frontend-ci.yml` does not run, and no `workflow_run` run follows.
+- **workflow_run run**: publishes the architecture site when a path is under `docs/` or `scripts/docs/`, together with the coverage report and the SBOM of that same CI run.
+
+The publish job builds the site (`npm run docs:build`), downloads the two artifacts by run id (so they match the tested commit), adds the back-to-docs link to the coverage report (`scripts/ci/injectBackLink.js`), writes a `vercel.json` that turns off Vercel builds of `gh-pages`, and hands the staged tree to `.github/scripts/publish-gh-pages.sh`. The script lays it over `gh-pages` in one commit: `coverage/` and `sbom/` are replaced whole, other files overwrite their namesakes, `.nojekyll` is always kept. It then waits up to five minutes for that commit's "pages build and deployment" run and fails the job if the build fails, is cancelled or does not finish.
+
+Pages removed from `docs/` stay on `gh-pages` until they are deleted there by hand.
+
+## Concurrency
+
+| Group | Where | Behaviour |
+|-------|-------|-----------|
+| `frontend-ci-<PR number or ref>` | `frontend-ci.yml` | Pull requests cancel their superseded runs; runs on `main` never cancel each other, because each may start a deploy |
+| `docs-pr-check-<PR number or ref>` | `docs-pr-check.yml` | Superseded runs are cancelled |
+| `frontend-deploy` | `frontend-deploy.yml` | One deploy at a time, `queue: max` |
+| `gh-pages-deploy` | publish job of `docs-deploy.yml` | One publish at a time, `queue: max` |
+
+`queue: max` matters for the two publishing groups. Without it GitHub keeps one pending run per group and cancels it when a newer one arrives, which leaves a commit undeployed. With it every run waits its turn and none is cancelled. The `gh-pages-deploy` group is held while `publish-gh-pages.sh` waits for the Pages build, so a publish seconds later cannot overtake a running build.
+
+## Supply Chain
+
+- Every action is pinned to a commit SHA with its version in a comment. Dependabot proposes action and npm updates monthly, grouped, and only once a release is seven days old; npm majors are upgraded by hand.
+- Every checkout sets `persist-credentials: false`, so the job token is not left in `.git/config` for later steps.
+- Secrets are passed to the steps that use them, never to the job environment (where `npm ci` install scripts could read them) and never on a command line.
+- The Vercel CLI is pinned (`vercel@68.2.0`) in both workflows that run it; telemetry is off.
+- The SBOM (CycloneDX, runtime dependencies only) is built on every CI run and published from `main` to `https://keglev.github.io/my-portfolio/sbom/sbom.cdx.json`.
 
 ## Repository Layout: why the root files are at the root
 
@@ -169,26 +186,11 @@ question is not reopened from scratch:
 - **`.vercelignore` — removed.** It excluded files from a CLI source upload, and `--prebuilt` deploys upload only `.vercel/output/`, so it governed a payload that no longer exists.
 - **`jsconfig.json` — kept.** No build step reads it, but editors do: it is what gives `src`, `scripts`, and `config` working completions and cross-file navigation.
 
-## Live Verification (2026-07-17)
-
-The four-workflow topology above was verified live against production, not just read from the workflow files.
-
-| # | Scenario | Expected | Result |
-|---|----------|----------|--------|
-| 1 | src-only push | `lint-and-test` → `deploy.yml` + `coverage.yml` in parallel; `architecture-docs.yml` skipped | Pass |
-| 2 | test-only push | `deploy.yml` + coverage publish; `architecture-docs.yml` skipped | Pass |
-| 3 | `docs/**`-only push | Only `architecture-docs.yml` runs; `ci.yml` doesn't trigger | Pass |
-| 4 | gh-pages content | `/coverage/`, architecture pages, and root all reachable | Pass |
-
-Two bugs were found and fixed during this verification, both now on `main`:
-
-- Shared `portfolio-pipeline` concurrency group across `ci.yml`, `deploy.yml`, and the docs workflow (then `api-docs.yml`, now `coverage.yml`) caused `deploy.yml`'s queued run to be silently cancelled on every push — no Vercel deploy actually went out until this was fixed (see [Concurrency Strategy](#concurrency-strategy) above for the root cause).
-- An edit that expanded `deploy.yml`'s concurrency-group header comment accidentally deleted its `name:` and `on:` keys, leaving the workflow with no trigger.
-
 ## References
 
-- [GitHub Actions documentation](https://docs.github.com/en/actions)
+- [ADR-011: Claimant Gates and Tested-Commit Deploys](09-decisions/ADR-011-claimant-gate-and-tested-commit-deploys.md) — why the pipeline has this shape
+- [Deployment configuration](07b-deployment-configuration.md) — Vercel settings, secrets and security headers
+- [Testing concepts](08c-concepts-testing.md) — test runner configuration and coverage thresholds
+- [GitHub Actions: concurrency](https://docs.github.com/en/actions/using-jobs/using-concurrency)
+- [GitHub Actions: workflow_run](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#workflow_run)
 - [Vercel CLI documentation](https://vercel.com/docs/cli)
-- [peaceiris/actions-gh-pages](https://github.com/peaceiris/actions-gh-pages)
-- [DEPLOY.md](07b-deployment-configuration.md) — Vercel environment variables and deployment details
-- [TESTS.md](08c-concepts-testing.md) — test runner configuration and coverage thresholds

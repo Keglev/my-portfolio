@@ -141,35 +141,35 @@
 <tbody><tr>
 <td><code>VERCEL_TOKEN</code>, <code>VERCEL_ORG_ID</code>, <code>VERCEL_PROJECT_ID</code></td>
 <td>GitHub repository secrets</td>
-<td>Vercel CLI deploy step</td>
+<td>Vercel CLI in <code>frontend-deploy.yml</code>; token check in <code>frontend-ci.yml</code></td>
 <td>Yes</td>
 </tr>
 <tr>
 <td><code>VITE_WEB3FORMS_KEY</code></td>
-<td>GitHub repository secret</td>
-<td><code>npm run build</code> — baked into the bundle for the contact form</td>
+<td>GitHub repository secret (production); Vercel project variable (previews)</td>
+<td><code>vercel build --prod</code> in <code>frontend-deploy.yml</code> — baked into the bundle for the contact form</td>
 <td>Yes</td>
 </tr>
 <tr>
 <td><code>GITHUB_TOKEN</code></td>
 <td>Automatically injected by Actions</td>
-<td><code>gh</code> CLI calls in <code>ci.yml</code>, <code>coverage.yml</code>, <code>architecture-docs.yml</code></td>
+<td><code>docs-deploy.yml</code>: artifact download, the <code>gh-pages</code> push and the Pages build check</td>
 <td>Yes (automatic)</td>
 </tr>
 </tbody></table>
-<p><code>VITE_WEB3FORMS_KEY</code> is the only application secret the build consumes. It is a Web3Forms <em>public</em> access key: the value is deliberately visible in the deployed JavaScript, and it lives in Actions secrets to keep it out of git history, not because exposure would be a breach. <code>deploy.yml</code> fails fast when it is unset, because a build that silently ships an empty key produces a contact form that accepts submissions and delivers nothing.</p>
-<p>One secret that used to be here is gone. A GitHub personal access token was once required at build time, to read repository READMEs and pinned-project data for the Projects section. That fetch was retired along with <code>scripts/fetchProjects.js</code> (see <a href="09-decisions/ADR-006-build-time-github-data-fetch.html">ADR-006</a>); project copy is now hand-curated in <code>src/data/projects.config.js</code>. No personal access token is used anywhere in this pipeline. The <code>GITHUB_TOKEN</code> in the table above is a different thing entirely — the ephemeral, per-run token Actions injects for <code>gh</code> CLI calls against this repository.</p>
+<p><code>VITE_WEB3FORMS_KEY</code> is the only application secret the build consumes. It is a Web3Forms <em>public</em> access key: the value is deliberately visible in the deployed JavaScript, and it lives in Actions secrets to keep it out of git history, not because exposure would be a breach. <code>frontend-deploy.yml</code> fails fast when it is unset, because a build that silently ships an empty key produces a contact form that accepts submissions and delivers nothing.</p>
+<p>One secret that used to be here is gone. A GitHub personal access token was once required at build time, to read repository READMEs and pinned-project data for the Projects section. That fetch was retired along with <code>scripts/fetchProjects.js</code> (see <a href="09-decisions/ADR-006-build-time-github-data-fetch.html">ADR-006</a>); project copy is now hand-curated in <code>src/data/projects.config.js</code>. No personal access token is used anywhere in this pipeline. The <code>GITHUB_TOKEN</code> in the table above is a different thing entirely — the ephemeral, per-run token Actions injects for calls against this repository.</p>
 <h2 id="technical-context-documentation-and-coverage-flow">Technical Context: Documentation and Coverage Flow</h2>
-<p>The diagram below shows how documentation sources and the test coverage report flow into GitHub Pages independently of the Vercel deployment.</p>
+<p>The diagram below shows how documentation sources, the test coverage report and the SBOM flow into GitHub Pages independently of the Vercel deployment.</p>
 <div class="mermaid-wrapper"><pre class="mermaid">flowchart TD
-    CIJob[&quot;CI workflow\n(vitest run --coverage)&quot;]
-    CoverageArtifact[&quot;GitHub Actions artifact\ncoverage-report (7-day retention)&quot;]
+    CIJob[&quot;frontend-ci.yml on main\n(tests with coverage, npm sbom)&quot;]
+    CoverageArtifact[&quot;GitHub Actions artifacts\ncoverage-report, sbom (7-day retention)&quot;]
     MarkdownDocs[&quot;docs/*.md\n(authored documentation)&quot;]
     BuildDocs[&quot;scripts/docs/build_docs.js\n(Markdown → HTML via templates)&quot;]
     GHPages[&quot;GitHub Pages\nkeglev.github.io/my-portfolio&quot;]
 
     CIJob --&gt;|&quot;actions/upload-artifact&quot;| CoverageArtifact
-    CoverageArtifact --&gt;|&quot;gh run download in coverage.yml&quot;| GHPages
+    CoverageArtifact --&gt;|&quot;downloaded by run id in docs-deploy.yml&quot;| GHPages
     MarkdownDocs --&gt;|&quot;converted to HTML&quot;| BuildDocs
     BuildDocs --&gt;|&quot;docs/*.html&quot;| GHPages
 
@@ -177,7 +177,7 @@
     class CoverageArtifact,BuildDocs l2
     class GHPages l3
 </pre></div>
-<p>The right side of this diagram is split across two workflows. <code>coverage.yml</code> handles the coverage branch — it is dispatched by <code>ci.yml</code> in parallel with <code>deploy.yml</code> (not after it), and only when a <code>src/**</code> change could have altered the report. <code>architecture-docs.yml</code> handles the Markdown-to-HTML branch — it triggers directly on pushes to <code>docs/**</code> or <code>scripts/docs/**</code>, independently of the deploy chain, which lets small documentation edits publish without running the full pipeline.</p>
+<p>Both branches of this diagram end in <code>docs-deploy.yml</code>, which writes them to <code>gh-pages</code> in a single commit. The reports come from the CI run that tested the merged commit, and are skipped when the merge cannot have changed them. The architecture site is rebuilt when the merge touches <code>docs/</code> or <code>scripts/docs/</code>; a merge that touches only <code>docs/</code> publishes without a CI run at all. See <a href="07-deployment.html#docs-deployyml">CI/CD Pipeline</a>.</p>
 <h2 id="technical-context-artifact-summary">Technical Context: Artifact Summary</h2>
 <p>The table below lists every intermediate and final artifact produced by the deployment system, where it originates, and where it lands.</p>
 <table>
@@ -192,38 +192,44 @@
 <tbody><tr>
 <td><code>dist/</code></td>
 <td><code>npm run build</code> (Vite)</td>
-<td>Build-time</td>
-<td>Merged into <code>.vercel/output/static/</code></td>
+<td>CI (<code>frontend-ci.yml</code>)</td>
+<td>Proves the bundle builds; ships nowhere</td>
 </tr>
 <tr>
-<td><code>.vercel/output/static/</code></td>
-<td><code>scripts/prepareVercelOutput.sh</code></td>
-<td>Pre-deploy</td>
-<td>Deployed to Vercel CDN</td>
+<td><code>.vercel/output/</code></td>
+<td><code>vercel build --prod</code> (runs <code>vite build</code>)</td>
+<td><code>frontend-deploy.yml</code></td>
+<td>Deployed to Vercel CDN with <code>vercel deploy --prebuilt</code></td>
 </tr>
 <tr>
 <td><code>coverage/</code></td>
-<td>Vitest (<code>npm run test:coverage</code> in CI)</td>
-<td>CI</td>
-<td>Uploaded as <code>coverage-report</code> artifact; later downloaded into <code>docs/coverage/</code> by coverage.yml</td>
+<td>Vitest (<code>npm run test:coverage</code>)</td>
+<td><code>frontend-ci.yml</code> on <code>main</code></td>
+<td><code>coverage-report</code> artifact; published to <code>gh-pages/coverage/</code> by <code>docs-deploy.yml</code></td>
 </tr>
 <tr>
-<td><code>docs/*.html</code></td>
+<td><code>sbom.cdx.json</code></td>
+<td><code>npm sbom</code> (CycloneDX, runtime dependencies)</td>
+<td><code>frontend-ci.yml</code> on <code>main</code></td>
+<td><code>sbom</code> artifact; published to <code>gh-pages/sbom/</code> by <code>docs-deploy.yml</code></td>
+</tr>
+<tr>
+<td><code>docs/**/*.html</code></td>
 <td><code>scripts/docs/build_docs.js</code></td>
-<td>architecture-docs.yml</td>
-<td>Published to <code>gh-pages</code> branch (staged copy excluding <code>coverage/</code>)</td>
+<td><code>docs-deploy.yml</code></td>
+<td>Published to the <code>gh-pages</code> root</td>
 </tr>
 <tr>
-<td><code>docs/_theme/css/styles.css</code></td>
-<td><code>scripts/docs/build_docs.js</code> (concatenated from <code>docs/_theme/css/*.css</code>)</td>
-<td>architecture-docs.yml</td>
-<td>Published to <code>gh-pages</code> branch alongside <code>docs/*.html</code></td>
+<td><code>docs/_theme/css/styles.css</code>, fonts, Mermaid</td>
+<td><code>scripts/docs/build_docs.js</code> (CSS concatenated from <code>docs/_theme/css/*.css</code>; fonts and Mermaid copied from <code>node_modules</code>)</td>
+<td><code>docs-deploy.yml</code></td>
+<td>Published to <code>gh-pages</code> alongside the pages</td>
 </tr>
 </tbody></table>
 <h2 id="references">References</h2>
 <ul>
 <li><a href="07b-deployment-configuration.html">DEPLOY.md</a> — environment variables, manual deployment commands, and security notes</li>
-<li><a href="07-deployment.html">architecture/ci-cd-pipeline.md</a> — workflow trigger chain and step details</li>
+<li><a href="07-deployment.html">CI/CD Pipeline</a> — workflow trigger chain and step details</li>
 <li><a href="02-constraints.html">Constraints</a> — the no-backend, static-hosting-only constraints this context reflects</li>
 </ul>
 

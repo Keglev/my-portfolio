@@ -110,19 +110,20 @@
 </thead>
 <tbody><tr>
 <td><code>audit-check.js</code></td>
-<td>Runs <code>npm audit --json</code>; fails the process if any high or critical vulnerabilities are found</td>
+<td>Runs <code>npm audit --json</code>; fails the process if any high or critical vulnerabilities are found outside its allowlist</td>
 <td>npm audit JSON output</td>
 <td>Exit code 0 (pass) / 1 (vulns found) / 2 (audit failed)</td>
 </tr>
 <tr>
-<td><code>prepareVercelOutput.sh</code></td>
-<td>Assembles the Vercel Output API v3 artifact: resets <code>.vercel/output/</code>, copies <code>dist/</code>, writes <code>config.json</code>; fails loudly if <code>dist/</code> is missing</td>
-<td><code>dist/</code></td>
-<td><code>.vercel/output/static/</code></td>
+<td><code>ci/injectBackLink.js</code></td>
+<td>Adds one idempotent &quot;back to the docs&quot; link to the coverage report before it is published</td>
+<td><code>coverage/index.html</code></td>
+<td>The same file with the link</td>
 </tr>
 </tbody></table>
+<p>The Vercel output (<code>.vercel/output/</code>) is written by <code>vercel build</code> itself; no script in this repository assembles it. The shell scripts that gate and publish the pipeline live in <code>.github/scripts/</code> and are described in <a href="07-deployment.html">CI/CD Pipeline</a>.</p>
 <h2 id="documentation-generation-scripts">Documentation Generation Scripts</h2>
-<p>Scripts in <code>scripts/docs/</code> are called by the <code>architecture-docs.yml</code> GitHub Actions workflow to transform Markdown documentation into the deployable HTML site under <code>docs/_theme/</code>.</p>
+<p><code>npm run docs:build</code> runs the scripts in <code>scripts/docs/</code> to turn the Markdown documentation into the HTML site. <code>docs-pr-check.yml</code> runs it on pull requests to catch build errors, and <code>docs-deploy.yml</code> runs it before publishing to <code>gh-pages</code>.</p>
 <table>
 <thead>
 <tr>
