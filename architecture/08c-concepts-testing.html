@@ -163,6 +163,9 @@ fails if any module drops below it.</p>
 well-covered module mask an untested one: adding a fully covered file raises
 the project total while the untested file stays exactly as untested as
 before. Per-file means every module carries its own weight.</p>
+<p>Every glob group in <code>vite.config.mjs</code> sets <code>perFile: true</code> itself. Vitest 5
+does not pass a top-level <code>perFile</code> on to glob groups; without the setting a
+group is checked as one aggregate of all files it matches.</p>
 <h3 id="exceptions">Exceptions</h3>
 <p>Three modules are held to lower numbers. Each is a case where 85% is only
 reachable through filler assertions, or through a change that would make the
