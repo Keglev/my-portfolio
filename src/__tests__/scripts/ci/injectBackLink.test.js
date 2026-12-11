@@ -3,17 +3,15 @@
  * @module src/__tests__/scripts/ci/injectBackLink
  * @testing scripts/ci/injectBackLink.js
  * @description Contract tests for the back-to-docs link injector that
- * api-docs.yml runs over the coverage report and the code reference.
+ * docs-deploy.yml runs over the coverage report.
  *
  * Contract:
  * - Injects the anchor immediately after the opening <body> tag, whatever
  *   attributes that tag carries.
  * - Is idempotent: a page that already carries id="back-to-docs" is left
- *   byte-identical and is NOT written back. gh-pages is republished, not
- *   rebuilt, so this runs over its own previous output routinely.
- * - Never writes a file it did not change, and never throws on a missing
- *   file — the coverage download is continue-on-error, so the report can
- *   legitimately be absent.
+ *   byte-identical and is NOT written back.
+ * - Never writes a file it did not change, and reports a missing file
+ *   instead of throwing.
  * - Takes colours from the theme's custom properties, not literals, so the
  *   link keeps following the docs theme.
  *
@@ -43,7 +41,7 @@ function fakeFs(files) {
 
 describe('injectBackLink', () => {
   describe('buildMarkup', () => {
-    it('should style the link from theme tokens rather than colour literals', () => {
+    it('should style the link from theme tokens when building the markup, not from colour literals', () => {
       const markup = buildMarkup(DEFAULT_HREF);
 
       expect(markup).toContain('/my-portfolio/_theme/css/tokens.css');
@@ -51,7 +49,7 @@ describe('injectBackLink', () => {
       expect(markup).toContain('var(--accent,');
     });
 
-    it('should point the anchor at the href it is given', () => {
+    it('should point the anchor at the given href when building the markup', () => {
       const markup = buildMarkup('/elsewhere/');
 
       expect(markup).toContain(`<a id="${LINK_ID}" href="/elsewhere/">`);
@@ -59,7 +57,7 @@ describe('injectBackLink', () => {
   });
 
   describe('injectIntoHtml', () => {
-    it('should insert the link directly after the opening body tag', () => {
+    it('should insert the link directly after the opening body tag when the page does not carry it yet', () => {
       const { html, status } = injectIntoHtml(PAGE, DEFAULT_HREF);
 
       expect(status).toBe('injected');
@@ -68,7 +66,7 @@ describe('injectBackLink', () => {
       expect(html.indexOf(LINK_ID)).toBeLessThan(html.indexOf('<h1>Report</h1>'));
     });
 
-    it('should leave a page that already carries the link untouched', () => {
+    it('should leave the page untouched when it already carries the link', () => {
       const once = injectIntoHtml(PAGE, DEFAULT_HREF).html;
 
       const { html, status } = injectIntoHtml(once, DEFAULT_HREF);
@@ -86,7 +84,7 @@ describe('injectBackLink', () => {
       expect(html).toBe(fragment);
     });
 
-    it('should treat a $& in the href literally rather than expanding it', () => {
+    it('should keep a $& in the href literally when injecting, not expand it', () => {
       const { html } = injectIntoHtml(PAGE, '/docs/$&/');
 
       expect(html).toContain('href="/docs/$&/"');
@@ -106,7 +104,7 @@ describe('injectBackLink', () => {
       expect(files['docs/coverage/index.html']).toContain(`id="${LINK_ID}"`);
     });
 
-    it('should not rewrite a file whose link is already present', () => {
+    it('should not rewrite the file when the link is already present', () => {
       const injected = injectIntoHtml(PAGE, DEFAULT_HREF).html;
       const fileSystem = fakeFs({ 'docs/coverage/index.html': injected });
 
@@ -116,7 +114,7 @@ describe('injectBackLink', () => {
       expect(fileSystem.writeFileSync).not.toHaveBeenCalled();
     });
 
-    it('should report a missing file instead of throwing', () => {
+    it('should report missing instead of throwing when the file does not exist', () => {
       const fileSystem = fakeFs({});
 
       const status = injectIntoFile('docs/coverage/index.html', DEFAULT_HREF, fileSystem);
@@ -135,7 +133,7 @@ describe('injectBackLink', () => {
   });
 
   describe('runCli', () => {
-    it('should report one line per target file and exit 0', () => {
+    it('should report one line per target file and exit 0 when every target is processed', () => {
       const log = vi.fn();
 
       const code = runCli(['node', 'injectBackLink.js', 'a.html', 'b.html'], log);
@@ -172,7 +170,7 @@ describe('injectBackLink', () => {
       }
     });
 
-    it('should not treat --href as a target file', () => {
+    it('should not treat --href as a target file when it is passed with files', () => {
       const log = vi.fn();
 
       const code = runCli(['node', 'injectBackLink.js', '--href=/x/', 'a.html'], log);
