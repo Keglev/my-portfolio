@@ -32,7 +32,7 @@ Organizational and technical constraints that shaped the architecture, distinct 
 
 | Convention | Reason |
 |------------|--------|
-| Default locale `de` (German) | The portfolio targets a German-speaking job market — see [i18n & Theming](08b-concepts-i18n-theming.md) |
+| Default locale `de` (German) | The portfolio targets a German-speaking job market — see [Internationalisation](08b-concepts-i18n-theming.md) |
 | ADRs for every significant technical choice | Single-maintainer projects lose decision context fastest; a short "why" document outlives its author's memory of the tradeoff |
 
 ## References

@@ -35,7 +35,7 @@ Each scenario follows a stimulus → response format: something happens, and the
 
 ### Internationalisation
 
-- **Scenario**: A visitor switches language. **Response**: Every visible string re-renders in the selected locale — there are no hardcoded UI strings outside i18next's locale JSON files, so no partial-translation state is reachable. See [i18n & Theming](08b-concepts-i18n-theming.md).
+- **Scenario**: A visitor switches language. **Response**: Every visible string re-renders in the selected locale — there are no hardcoded UI strings outside i18next's locale JSON files, so no partial-translation state is reachable. See [Internationalisation](08b-concepts-i18n-theming.md).
 
 ### Accessibility
 

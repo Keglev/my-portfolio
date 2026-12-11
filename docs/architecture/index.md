@@ -15,7 +15,7 @@ arc42 architecture documentation for the personal portfolio application, chapter
 | 05 | [Building Blocks](05-building-blocks.md) ([Components](05b-building-blocks-components.md)) | React component hierarchy and per-component prop catalog |
 | 06 | [Runtime View](06-runtime.md) ([Routing](06b-runtime-routing.md)) | Build-time and runtime data flow, state management, and navigation model |
 | 07 | [Deployment](07-deployment.md) ([Configuration](07b-deployment-configuration.md)) | CI/CD pipeline, Vercel deployment, and environment configuration |
-| 08 | [Crosscutting Concepts](08-concepts.md) ([i18n & Theming](08b-concepts-i18n-theming.md), [Testing](08c-concepts-testing.md), [Build Tooling](08d-concepts-build-tooling.md)) | Concerns that cut across multiple building blocks |
+| 08 | [Crosscutting Concepts](08-concepts.md) ([Internationalisation](08b-concepts-i18n-theming.md), [Theming & Styling](08e-concepts-theming.md), [Testing](08c-concepts-testing.md), [Build Tooling](08d-concepts-build-tooling.md)) | Concerns that cut across multiple building blocks |
 | 09 | [Architecture Decisions](09-decisions/index.md) | Architecture Decision Records — the *why* behind each significant technical choice |
 | 10 | [Quality Requirements](10-quality-requirements.md) | Quality tree and concrete quality scenarios |
 | 11 | [Risks and Technical Debt](11-risks-technical-debt.md) | Known risks and the deferred-work backlog |

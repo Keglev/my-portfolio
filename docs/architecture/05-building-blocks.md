@@ -56,13 +56,13 @@ graph TD
 
 ## Entry Point
 
-`src/index.jsx` mounts the tree as `<React.StrictMode><ErrorBoundary><App /></ErrorBoundary></React.StrictMode>` — `StrictMode` is the outermost wrapper, `ErrorBoundary` sits inside it, one level above `App`. `App` itself wraps its own render in `ThemeProvider` (see [Theme System](08b-concepts-i18n-theming.md#theme-system)), so every descendant can read the active theme via `useTheme()`.
+`src/index.jsx` mounts the tree as `<React.StrictMode><ErrorBoundary><App /></ErrorBoundary></React.StrictMode>` — `StrictMode` is the outermost wrapper, `ErrorBoundary` sits inside it, one level above `App`. `App` itself wraps its own render in `ThemeProvider` (see [Theme System](08e-concepts-theming.md#theme-system)), so every descendant can read the active theme via `useTheme()`.
 
 ## Sidebar Group
 
 The `Sidebar` component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and holds no state of its own: the highlight on the current section's link comes from react-scroll's `spy` option, which watches `div#scroll-container` (see [Page Structure and Navigation](06b-runtime-routing.md#active-section-highlight)).
 
-`Sidebar` renders its own name/title block and footer directly (via `Sidebar.css`, see [08b's Sidebar CSS section](08b-concepts-i18n-theming.md#sidebar-css)) and delegates the interactive controls to one sub-component:
+`Sidebar` renders its own name/title block and footer directly (via `Sidebar.css`, see [the Sidebar CSS section of Theming & Styling](08e-concepts-theming.md#sidebar-css)) and delegates the interactive controls to one sub-component:
 
 | Sub-component | Responsibility |
 |--------------|---------------|
@@ -96,4 +96,4 @@ The main content area renders six section components in source order, each wrapp
 - [React component composition](https://react.dev/learn/passing-props-to-a-component)
 - [react-scroll documentation](https://github.com/fisshy/react-scroll)
 - [06-runtime.md](06-runtime.md) — props and state flow between these components
-- [08b: i18n & Theming](08b-concepts-i18n-theming.md) — how translated strings and the active theme reach each component
+- [Internationalisation](08b-concepts-i18n-theming.md) and [Theming & Styling](08e-concepts-theming.md) — how translated strings and the active theme reach each component

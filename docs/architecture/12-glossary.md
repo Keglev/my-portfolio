@@ -13,7 +13,7 @@ Terms and abbreviations used throughout these docs, in alphabetical order.
 | destination_dir / keep_files | Options of the `peaceiris/actions-gh-pages` GitHub Action controlling whether a publish is scoped to one subdirectory (`destination_dir`) and whether files outside the publish are preserved (`keep_files`). See [Deployment](07-deployment.md). |
 | ErrorBoundary | A React class component that catches render errors in its subtree and shows a fallback UI instead of crashing the whole app; wraps the entire tree here. |
 | gh-pages | The git branch GitHub Pages serves static content from — the deploy target for this documentation site and the coverage report. |
-| i18next namespace | A named group of translation keys; this app uses a single `translation` namespace, so no prefix is needed when calling `t()`. See [i18n & Theming](08b-concepts-i18n-theming.md). |
+| i18next namespace | A named group of translation keys; this app uses a single `translation` namespace, so no prefix is needed when calling `t()`. See [Internationalisation](08b-concepts-i18n-theming.md). |
 | JSDoc | The documentation-comment convention used throughout `src/` and `scripts/`. A generated HTML site was published from these comments until [ADR-009](09-decisions/ADR-009-retire-code-reference.md) retired it; the comments themselves remain required — they are read in the source, which is where they were always most useful. |
 | Mermaid | A text-based diagramming syntax, rendered to SVG in the browser; used for every diagram in these docs. |
 | Prebuilt artifact deployment | Deploying a fully built application to Vercel via `vercel --prebuilt`, skipping Vercel's own build step. See [ADR-005](09-decisions/ADR-005-vercel-hosting.md). |
