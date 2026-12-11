@@ -57,7 +57,7 @@ skippable() {
   case "$target:$1" in
     *:.github/*|*:docs/*|*:README.md|*:LICENSE) ;;
     *:.gitignore|*:.env.example|*:eslint.config.mjs|*:jsconfig.json) ;;
-    site:src/__tests__/*|site:__mocks__/*|site:config/vitest/*|site:scripts/*) ;;
+    site:src/__tests__/*|site:config/vitest/*|site:scripts/*) ;;
     reports:public/*|reports:index.html|reports:vercel.json) ;;
     *) return 1 ;;
   esac

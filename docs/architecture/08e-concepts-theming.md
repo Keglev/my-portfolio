@@ -102,13 +102,13 @@ All colour, spacing, shadow, and transition values are defined in `src/index.css
 
 ## Sidebar CSS
 
-`src/components/Sidebar/Sidebar.css` contains all sidebar layout and control styling in plain CSS. The sidebar has complex responsive behaviour (fixed-to-static collapse at 768px), multiple interactive states (hover transforms, active link slides), and tightly coupled dynamic logic — all expressed through class names that map 1-to-1 to the former styled-component exports, so grep still connects CSS to JSX. The `react-scroll` `Link` component receives its `className` prop directly instead of being wrapped in a `styled()` call.
+`src/components/Sidebar/Sidebar.css` contains all sidebar layout and control styling in plain CSS. The sidebar has complex responsive behaviour (fixed-to-static collapse at 768px), multiple interactive states (hover transforms, active link slides), and tightly coupled dynamic logic — all expressed through class names that map 1-to-1 to the former styled-component exports, so grep still connects CSS to JSX. The highlight of the current section's link is styled through its `aria-current` attribute, the same attribute that announces it to screen readers.
 
 | Class | Role |
 |-------|------|
 | `.sidebar` | Fixed full-height column on desktop; collapses to a static top block on mobile |
 | `.sidebar-name` | Name and job title block; uses `clamp()` to keep the name on one line within the fixed sidebar width |
-| `.sidebar-link` | `react-scroll` Link; slides right 10px and switches to accent colour on hover/active |
+| `.sidebar-link` | Section anchor; slides right 10px and switches to accent colour on hover and while `aria-current` is set |
 | `.sidebar-menu` | Vertical nav link column; hidden via `display: none` on mobile |
 | `.sidebar-lang-group` | Language toggle button group with ghost-button styling and lift-on-hover transition |
 | `.sidebar-cv-link` | Anchor styled identically to the language buttons so both actions feel like peers |

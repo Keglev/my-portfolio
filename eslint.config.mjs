@@ -27,9 +27,7 @@ export default [
   js.configs.recommended,
 
   {
-    // __mocks__ is included here (not only in the test block below) so it
-    // inherits the JSX parser options -- the react-scroll mock renders JSX.
-    files: ['src/**/*.{js,jsx}', '__mocks__/**/*.{js,jsx}'],
+    files: ['src/**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
@@ -64,7 +62,7 @@ export default [
     // React-specific correctness rules (missing keys, nested component
     // definitions, leaked event listeners and timers, removed React APIs).
     // Same file set as the block above.
-    files: ['src/**/*.{js,jsx}', '__mocks__/**/*.{js,jsx}'],
+    files: ['src/**/*.{js,jsx}'],
     ...eslintReact.configs.recommended,
     rules: {
       ...eslintReact.configs.recommended.rules,
@@ -84,8 +82,8 @@ export default [
   },
 
   {
-    // Test and mock files: Vitest runs with `globals: true`.
-    files: ['src/__tests__/**/*.{js,jsx}', '__mocks__/**/*.{js,jsx}'],
+    // Test files: Vitest runs with `globals: true`.
+    files: ['src/__tests__/**/*.{js,jsx}'],
     languageOptions: {
       globals: {
         // The `globals` package has no vitest set; Vitest uses the Jest names.

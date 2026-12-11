@@ -3,23 +3,31 @@
  * @module src/__tests__/components/Sidebar/SidebarMenu
  * @testing components/Sidebar/SidebarMenu.jsx
  * @description Contract tests for the sidebar menu: language-button click
- * behavior, the German CV link/label swap, and one nav link per page
- * section pointing at the section wrapper ids in App.
+ * behavior, the German CV link/label swap, one nav link per page
+ * section pointing at the section wrapper ids in App, and the link of the
+ * section in view marked with aria-current.
  *
  * Out of scope: real translation resolution of the dynamic NAV_ITEMS keys
  * (t(key) where key is a variable, not a literal in source) -- covered
  * separately in SidebarMenu.i18n.test.js, which uses the real i18n
  * instance instead of this file's mock. See that file's header for why.
+ * Which section is in view is decided by useActiveSection, mocked here and
+ * tested in useActiveSection.test.js.
  */
 import { render, screen, fireEvent } from '@testing-library/react';
 import SidebarMenu from '../../../components/Sidebar/SidebarMenu';
 import { ThemeProvider } from '../../../context/ThemeContext';
 
-vi.mock('react-scroll');
 vi.mock('react-i18next', () => ({ useTranslation: vi.fn() }));
 import { useTranslation } from 'react-i18next';
+vi.mock('../../../components/Sidebar/useActiveSection', () => ({ default: vi.fn(() => null) }));
+import useActiveSection from '../../../components/Sidebar/useActiveSection';
 
 describe('SidebarMenu', () => {
+  beforeEach(() => {
+    useActiveSection.mockReturnValue(null);
+  });
+
   it('should call i18n.changeLanguage with the correct locale when a language button is clicked', () => {
     const changeLanguage = vi.fn();
     useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en', changeLanguage } });
@@ -53,6 +61,26 @@ describe('SidebarMenu', () => {
     expect(screen.getByRole('link', { name: /^skills$/i })).toHaveAttribute('href', '#Skills');
     expect(screen.getByRole('link', { name: /^projects$/i })).toHaveAttribute('href', '#Projects');
     expect(screen.getByRole('link', { name: /^contact$/i })).toHaveAttribute('href', '#Contact');
+  });
+
+  it('should mark only the link of the section in view as the current location when a section is active', () => {
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en', changeLanguage: vi.fn() } });
+    useActiveSection.mockReturnValue('Projects');
+
+    render(<SidebarMenu />);
+
+    expect(screen.getByRole('link', { name: /^projects$/i })).toHaveAttribute('aria-current', 'location');
+    expect(screen.getByRole('link', { name: /^about$/i })).not.toHaveAttribute('aria-current');
+  });
+
+  it('should mark no link as the current location when no section is in view', () => {
+    useTranslation.mockReturnValue({ t: (k) => k, i18n: { language: 'en', changeLanguage: vi.fn() } });
+
+    render(<SidebarMenu />);
+
+    // The Projects link exists, so the absence below is not vacuous.
+    expect(screen.getByRole('link', { name: /^projects$/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { current: 'location' })).not.toBeInTheDocument();
   });
 
   describe('theme switch', () => {

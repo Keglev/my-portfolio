@@ -44,7 +44,7 @@ describe('Sidebar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'sidebar.jumpToImpressum' }));
     fireEvent.click(screen.getByRole('button', { name: 'sidebar.jumpToPrivacy' }));
 
-    expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
+    expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith();
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledTimes(2);
   });
 

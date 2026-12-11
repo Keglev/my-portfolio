@@ -3,9 +3,9 @@
  * Module: components/Sidebar/Sidebar.css
  * Summary: All sidebar layout and control styling: name block, navigation,
  *   language and theme switches, CV download and legal buttons.
- * Enterprise: Fixed on desktop, static on mobile. The react-scroll Link
- *   receives its className directly; 'active' is the class react-scroll's
- *   spy sets on the link of the section in view.
+ * Enterprise: Fixed on desktop, static on mobile. The link of the section
+ *   in view is styled through aria-current, the attribute SidebarMenu sets
+ *   for screen readers, so the highlight and the announcement cannot drift.
  */
 
 /* Container */
@@ -65,7 +65,7 @@
 }
 
 .sidebar-link:hover,
-.sidebar-link.active {
+.sidebar-link[aria-current='location'] {
   transform: translateX(10px);
   color: var(--color-accent);
 }

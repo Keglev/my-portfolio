@@ -19,7 +19,7 @@ The table below maps each architectural layer to the chosen technology and the r
 | UI framework | React 19 | Mature ecosystem; the largest pool of documentation and answers for a solo maintainer |
 | Build tooling | Vite 8 | Fast dev server and build; replaced Create React App, deprecated in February 2025 — see [ADR-007](09-decisions/ADR-007-vite-migration.md) |
 | Styling | Plain CSS (CSS variables) | Co-located `.css` files per component, design tokens in `index.css` |
-| Scroll navigation | react-scroll | Smooth-scroll to in-page sections; no server or router required |
+| Scroll navigation | Native anchor links, CSS `scroll-behavior`, IntersectionObserver | In-page jumps without a library; reduced motion respected; no server or router required |
 | Internationalisation | i18next 27 + react-i18next 18 | Industry-standard i18n, React hooks API, JSON namespace support |
 | Contact form | Web3Forms (native `fetch`) | Static-site-friendly form backend — no server of our own needed |
 | Icons | react-icons 5 | Social/contact icon set (GitHub, LinkedIn, Xing, email) |
