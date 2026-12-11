@@ -8,9 +8,9 @@
  * assertable without that machinery.
  *
  * Lives at the repo root, not src/__mocks__/: Vitest resolves manual mocks
- * for node_modules packages relative to the project root. It is also NOT
- * applied automatically -- unlike Jest, Vitest requires an explicit
- * `vi.mock('react-scroll')` in each test file that wants it.
+ * for node_modules packages relative to the project root. It is not
+ * applied automatically: each test file that wants it calls
+ * `vi.mock('react-scroll')`.
  */
 export function Link({ children, to }) {
   return <a href={to ? `#${to}` : '#'}>{children}</a>;
