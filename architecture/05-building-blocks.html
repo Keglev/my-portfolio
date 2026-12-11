@@ -143,7 +143,7 @@
 <h2 id="entry-point">Entry Point</h2>
 <p><code>src/index.jsx</code> mounts the tree as <code>&lt;React.StrictMode&gt;&lt;ErrorBoundary&gt;&lt;App /&gt;&lt;/ErrorBoundary&gt;&lt;/React.StrictMode&gt;</code> — <code>StrictMode</code> is the outermost wrapper, <code>ErrorBoundary</code> sits inside it, one level above <code>App</code>. <code>App</code> itself wraps its own render in <code>ThemeProvider</code> (see <a href="08e-concepts-theming.html#theme-system">Theme System</a>), so every descendant can read the active theme via <code>useTheme()</code>.</p>
 <h2 id="sidebar-group">Sidebar Group</h2>
-<p>The <code>Sidebar</code> component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and holds no state of its own: the highlight on the current section&#39;s link comes from react-scroll&#39;s <code>spy</code> option, which watches <code>div#scroll-container</code> (see <a href="06b-runtime-routing.html#active-section-highlight">Page Structure and Navigation</a>).</p>
+<p>The <code>Sidebar</code> component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and holds no state of its own: the highlight on the current section&#39;s link comes from the <code>useActiveSection</code> hook in <code>SidebarMenu</code>, which observes the sections inside <code>div#scroll-container</code> (see <a href="06b-runtime-routing.html#active-section-highlight">Page Structure and Navigation</a>).</p>
 <p><code>Sidebar</code> renders its own name/title block and footer directly (via <code>Sidebar.css</code>, see <a href="08e-concepts-theming.html#sidebar-css">the Sidebar CSS section of Theming &amp; Styling</a>) and delegates the interactive controls to one sub-component:</p>
 <table>
 <thead>
@@ -154,11 +154,11 @@
 </thead>
 <tbody><tr>
 <td><code>SidebarMenu</code></td>
-<td>Navigation links for each content section (react-scroll <code>Link</code>s with smooth scrolling and <code>spy</code> for the active highlight), the DE/EN language switch, the theme toggle button, and the CV download link</td>
+<td>Navigation links for each content section (native <code>#id</code> anchors; <code>useActiveSection</code> marks the current one with <code>aria-current</code>), the DE/EN language switch, the theme toggle button, and the CV download link</td>
 </tr>
 </tbody></table>
 <h2 id="section-components">Section Components</h2>
-<p>The main content area renders six section components in source order, each wrapped in a <code>div.section</code> with an <code>id</code> matching the <code>react-scroll</code> target used by <code>SidebarMenu</code>.</p>
+<p>The main content area renders six section components in source order, each wrapped in a <code>div.section</code> with an <code>id</code> matching the anchor target used by <code>SidebarMenu</code>.</p>
 <table>
 <thead>
 <tr>
@@ -206,7 +206,7 @@
 <h2 id="references">References</h2>
 <ul>
 <li><a href="https://react.dev/learn/passing-props-to-a-component">React component composition</a></li>
-<li><a href="https://github.com/fisshy/react-scroll">react-scroll documentation</a></li>
+<li><a href="09-decisions/ADR-013-native-anchor-navigation.html">ADR-013: Native Anchor Navigation</a></li>
 <li><a href="06-runtime.html">06-runtime.md</a> — props and state flow between these components</li>
 <li><a href="08b-concepts-i18n-theming.html">Internationalisation</a> and <a href="08e-concepts-theming.html">Theming &amp; Styling</a> — how translated strings and the active theme reach each component</li>
 </ul>

@@ -1,0 +1,383 @@
+<!--
+  File: header.html
+  Summary: Shared page shell (DOCTYPE, head, body open, site header)
+    assembled into every generated docs page by build_docs.js via
+    scripts/docs/lib/renderPages.js.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Replaced at build time: full page title set by each consumer (page vs. landing) -->
+  <title>ADR-013: Native Anchor Navigation instead of react-scroll — my-portfolio docs</title>
+
+  <!-- Set the theme before paint to avoid a flash. Dark is the fallback
+       default, mirroring src/context/ThemeContext.jsx's own no-storage
+       fallback -- see docs/_theme/js/docs.js for the storage key. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("portfolio-docs-theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
+  <!-- Path adjusted at build time for pages nested below docs/ root (see adjustTemplate in scripts/docs/lib/renderPages.js) -->
+  <link rel="stylesheet" href="../../_theme/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Site header: breadcrumb + language switch + theme toggle + external nav -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__title" href="https://keglev.github.io/">Portfolio</a>
+      <span class="site-header__sep">/</span>
+      <!-- href adjusted at build time for subdirectory pages -->
+      <a class="site-header__title" href="../../index.html">my-portfolio</a>
+      <span class="site-header__sep">/</span>
+      <span class="site-header__section">Docs</span>
+      <div class="site-header__spacer"></div>
+      <nav aria-label="Docs navigation">
+        <ul class="site-header__nav">
+          <!-- No arrow glyph: U+2197 renders as a colour emoji on some platforms,
+               which the docs' no-emoji rule excludes. -->
+          <li><a href="https://github.com/Keglev/my-portfolio" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+      <!-- Hrefs resolved at runtime by docs.js against the current page's translated twin, if any -->
+      <span class="lang-switch">
+        <a href="../../index.html" aria-current="true">EN</a>
+        <a href="../../index-de.html">DE</a>
+      </span>
+      <button class="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle light or dark theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+<!--
+  File: page.html
+  Summary: Doc-page body partial (TOC sidebar + article + client-side
+    Mermaid/TOC-highlight/nav-active scripts), assembled between
+    header.html and footer.html by build_docs.js.
+-->
+
+  <!-- Doc layout: sticky TOC sidebar + article -->
+  <div class="doc-layout" id="main">
+
+    <aside class="doc-toc" aria-label="On this page">
+      <p class="doc-toc__label">On this page</p>
+      <!-- Replaced at build time by tocBuilder.buildToc() (see
+           scripts/docs/lib/tocBuilder.js); empty string when the page
+           has fewer than two headings -->
+      <ul class="doc-toc__list">
+  <li><a href="#table-of-contents">Table of Contents</a></li>
+  <li><a href="#status">Status</a></li>
+  <li><a href="#context">Context</a></li>
+  <li><a href="#decision">Decision</a></li>
+  <li><a href="#consequences">Consequences</a></li>
+  <li><a href="#references">References</a></li>
+</ul>
+    </aside>
+
+    <article class="article">
+      <!-- Replaced at build time by renderPages.convertMd() (see
+           scripts/docs/lib/renderPages.js) -->
+      <h1 id="adr-013-native-anchor-navigation-instead-of-react-scroll">ADR-013: Native Anchor Navigation instead of react-scroll</h1>
+<p><a href="index.html">← Decisions index</a></p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#status">Status</a></li>
+<li><a href="#context">Context</a></li>
+<li><a href="#decision">Decision</a></li>
+<li><a href="#consequences">Consequences</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+<h2 id="status">Status</h2>
+<p>Accepted (2026-12-11).</p>
+<h2 id="context">Context</h2>
+<p>The sidebar used react-scroll (1.9.3, the latest release) for its section
+links: a smooth-scroll animation inside <code>div#scroll-container</code> and a scroll
+spy that set the <code>active</code> class. Three problems showed up in the production
+build:</p>
+<ul>
+<li><strong>Console warnings.</strong> react-scroll registers its scroll-cancel handler
+through a helper that warns when the listener function has no name. The
+production minifier inlines that function anonymously, so every menu click
+printed four &quot;Listener must be a named function.&quot; warnings.</li>
+<li><strong>Lost cancel handler.</strong> The same helper falls back to the event name as
+its de-duplication key, so only the first animation&#39;s cancel listener is
+attached. Wheel or key input during a later smooth scroll did not stop it.</li>
+<li><strong>No keyboard access.</strong> react-scroll renders its links as <code>&lt;a&gt;</code> without
+<code>href</code>. Such an element is not focusable, so Tab skipped the four section
+links (WCAG 2.1.1).</li>
+</ul>
+<p>Keeping the function names in the minifier output removes the warnings, but
+it grows the main bundle by about 8 % for the whole application and leaves
+the other two problems in place.</p>
+<h2 id="decision">Decision</h2>
+<ul>
+<li><strong>Section links are native anchors.</strong> Each <code>SidebarMenu</code> link is
+<code>&lt;a href=&quot;#Section&quot;&gt;</code>. The browser scrolls <code>div#scroll-container</code>, the
+nearest scrolling ancestor of the target, without a library.</li>
+<li><strong>Smooth scrolling is a CSS property.</strong> <code>scroll-behavior: smooth</code> on
+<code>.main-content</code> applies only under <code>prefers-reduced-motion: no-preference</code>.
+The section&#39;s existing <code>scroll-margin-top</code> replaces the old 10 px offset
+prop. The Hero and legal jump buttons call <code>scrollIntoView()</code> without a
+behaviour option, so the same rule decides for them.</li>
+<li><strong>The active section comes from an IntersectionObserver.</strong> The hook
+<code>useActiveSection</code> observes the four sections with the scroll container as
+root and the upper fifth of the container as the band. The last section in
+page order that reaches into the band is active. The menu marks its link
+with <code>aria-current=&quot;location&quot;</code>, and <code>Sidebar.css</code> styles the highlight
+through that attribute.</li>
+<li><strong>react-scroll is removed</strong>, together with its manual test mock and the
+<code>__mocks__/</code> folder, which held nothing else. Component tests mock the hook
+at its module boundary; the hook has its own test with a fake observer.</li>
+</ul>
+<h2 id="consequences">Consequences</h2>
+<p><strong>Positive</strong></p>
+<ul>
+<li>No console warnings from navigation, and wheel or key input stops a smooth
+scroll, because the browser&#39;s own scrolling handles both.</li>
+<li>The section links are focusable, announced as links, and the current one
+is announced through <code>aria-current</code>.</li>
+<li>Reduced motion is respected for every in-page jump.</li>
+<li>Two runtime dependencies fewer (react-scroll and its <code>lodash.throttle</code>);
+the main bundle shrank by about 6 kB gzip.</li>
+</ul>
+<p><strong>Negative</strong></p>
+<ul>
+<li>A click now puts the section in the URL (<code>#Projects</code>) and adds a browser
+history entry, so the back button returns to the previous section. A
+shared link opens at that section, which <code>App</code> already supports.</li>
+<li>The scroll animation&#39;s speed is the browser&#39;s, not a fixed 500 ms.</li>
+<li>The band and the &quot;last match&quot; rule are a design choice of this hook; a
+change to the section spacing (<code>scroll-margin-top</code>) must be checked against
+them.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><code>src/components/Sidebar/useActiveSection.js</code>,
+<code>src/components/Sidebar/SidebarMenu.jsx</code>, <code>src/App.css</code></li>
+<li><a href="../06b-runtime-routing.html">Page Structure and Navigation</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior">MDN: scroll-behavior</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API">MDN: Intersection Observer API</a></li>
+<li><a href="https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/scrollspy">Chrome for Developers: Build a Scrollspy Navigation</a></li>
+</ul>
+
+    </article>
+
+  </div>
+
+  <!-- Mermaid, self-hosted in _theme/vendor, loaded only on pages with a diagram.
+       It bakes colours into the SVG, so following the theme means re-rendering
+       with themeVariables derived from the tokens. -->
+  <script type="module">
+    const SOURCE_ATTR = 'data-diagram-source';
+
+    /** Reads a theme token off :root, resolved for whichever theme is active. */
+    const token = (name, fallback) =>
+      getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+
+    /** '#rgb' / '#rrggbb' -> [r, g, b]. Theme tokens used here are all hex. */
+    function parseHex(value) {
+      let h = value.replace('#', '').trim();
+      if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    }
+
+    /** Blends two hex colours; t = 0 returns a, t = 1 returns b. */
+    function mix(a, b, t) {
+      const [x, y] = [parseHex(a), parseHex(b)];
+      const c = x.map((v, i) => Math.round(v + (y[i] - v) * t));
+      return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Level shading for `class <nodes> l1..l4`, mixed from --surface toward
+    // --accent so it follows the theme. Steps differ by a contrast of ~1.2;
+    // the darkest keeps 5.99:1 (dark) and 7.56:1 (light) to --text, WCAG AA.
+    const LEVEL_STEPS = [0.12, 0.26, 0.40, 0.54];
+
+    function levelClassDefs() {
+      const surface = token('--surface', '#1A1D2E');
+      const accent = token('--accent', '#3B82F6');
+      const heading = token('--heading', '#F8FAFC');
+      const text = token('--text', '#E2E8F0');
+
+      return LEVEL_STEPS.map((step, i) =>
+        `  classDef l${i + 1} fill:${mix(surface, accent, step)},` +
+        `stroke:${mix(accent, heading, step * 0.6)},stroke-width:2px,color:${text}`
+      ).join('\n');
+    }
+
+    /** True when a diagram assigns nodes to level classes. */
+    const usesLevels = (source) => /\bclass\s+[\w,]+\s+l[1-4]\b/.test(source);
+
+    /**
+     * Mermaid's colour set for the current theme, built from tokens.css.
+     * Read fresh on every render -- the same call returns light values once
+     * data-theme flips, which is the whole point.
+     */
+    function themeVariables() {
+      const surface = token('--surface', '#1A1D2E');
+      const surface2 = token('--surface-2', '#141622');
+      const text = token('--text', '#E2E8F0');
+      const heading = token('--heading', '#F8FAFC');
+      const accent = token('--accent', '#3B82F6');
+      const link = token('--link', '#60A5FA');
+      const bg = token('--bg', '#0F1117');
+
+      return {
+        fontFamily: 'Inter, sans-serif',
+        background: bg,
+        primaryColor: surface,
+        primaryTextColor: text,
+        primaryBorderColor: accent,
+        lineColor: link,
+        secondaryColor: surface2,
+        tertiaryColor: surface2,
+        edgeLabelBackground: bg,
+        clusterBkg: surface2,
+        clusterBorder: accent,
+        titleColor: heading,
+        noteBkgColor: surface,
+        noteTextColor: text,
+        actorBkg: surface,
+        actorBorder: accent,
+        actorTextColor: text,
+        actorLineColor: link,
+        activationBkgColor: surface2,
+        activationBorderColor: accent,
+        signalColor: link,
+        signalTextColor: text,
+        labelBoxBkgColor: surface,
+        labelBoxBorderColor: accent,
+        labelTextColor: text,
+        loopTextColor: text,
+        sequenceNumberColor: text,
+      };
+    }
+
+    const diagrams = Array.from(document.querySelectorAll('.mermaid-wrapper .mermaid'));
+
+    // Stash the source BEFORE the first render. After rendering, the node's
+    // content is SVG -- the diagram definition is gone, and a re-render would
+    // have nothing to work from.
+    diagrams.forEach((el) => {
+      if (!el.hasAttribute(SOURCE_ATTR)) el.setAttribute(SOURCE_ATTR, el.textContent);
+    });
+
+    let mermaidModule;
+
+    async function render() {
+      if (!diagrams.length) return;
+      mermaidModule ??= import('../../_theme/vendor/mermaid/mermaid.esm.min.mjs');
+      const { default: mermaid } = await mermaidModule;
+
+      diagrams.forEach((el) => {
+        const source = el.getAttribute(SOURCE_ATTR);
+        // textContent, not innerHTML: the source is plain text, not markup. The
+        // level palette is appended per render, so it matches the current theme.
+        el.textContent = usesLevels(source) ? source + '\n' + levelClassDefs() + '\n' : source;
+        // Mermaid skips any node it has already processed.
+        el.removeAttribute('data-processed');
+      });
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        // Mermaid 12 defaults to the ELK layout, a new look and a uniform
+        // minimum node width; these three settings keep the dagre layout,
+        // classic styling and content-sized nodes the diagrams were drawn for.
+        layout: 'dagre',
+        look: 'classic',
+        // Natural width: with useMaxWidth on, a wide diagram is squeezed into the
+        // column until its labels are unreadable; .mermaid-wrapper scrolls instead.
+        flowchart: { useMaxWidth: false, minNodeWidth: 1, wrappingWidth: 200 },
+        sequence: { useMaxWidth: false },
+        themeVariables: themeVariables(),
+      });
+      await mermaid.run({ nodes: diagrams });
+    }
+
+    // startOnLoad is off and the first render is explicit, so there is exactly
+    // one render path -- initial paint and re-theme run identical code, and a
+    // page opened directly in light theme cannot render dark first.
+    render();
+
+    // Observes the attribute, not the toggle button: data-theme also changes
+    // from header.html's pre-paint script, which a click handler would miss.
+    new MutationObserver(render).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  </script>
+
+  <!-- TOC: highlight the active section heading as the user scrolls -->
+  <script>
+    (function () {
+      const headings = Array.from(document.querySelectorAll('.article h2, .article h3'));
+      const items    = Array.from(document.querySelectorAll('.doc-toc__list li'));
+
+      if (!headings.length || !items.length) return;
+
+      const io = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            items.forEach(li => li.classList.remove('active'));
+            const hit = document.querySelector(
+              '.doc-toc__list li a[href="#' + entry.target.id + '"]'
+            );
+            if (hit) hit.closest('li').classList.add('active');
+          });
+        },
+        /* rootMargin pushes the activation zone toward the top quarter of the viewport */
+        { rootMargin: '-10% 0% -80% 0%' }
+      );
+
+      headings.forEach(h => io.observe(h));
+    })();
+  </script>
+
+  <!-- Nav: mark the current page link as active in the site header -->
+  <script>
+    (function () {
+      const page = location.pathname.split('/').pop() || 'index.html';
+      const link = document.querySelector('.site-header__nav a[href="' + page + '"]');
+      if (link) link.classList.add('active');
+    })();
+  </script>
+
+<!--
+  File: footer.html
+  Summary: Shared site footer + closing body/html tags, assembled at the
+    end of every generated docs page by build_docs.js.
+-->
+
+  <!-- Site footer -->
+  <footer class="site-footer">
+    <span>© Carlos Keglevich. Content and code available under their respective licenses.</span>
+    <span>
+      <a href="mailto:carlos.keglevich@gmail.com">carlos.keglevich@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/carloskeglevich" target="_blank" rel="noopener">LinkedIn</a> ·
+      <!-- German law requires both pages to be reachable from every page;
+           they live on the portfolio site, which scrolls to the hash on load -->
+      <a href="https://carloskeglevich.de/#Impressum">Impressum</a> ·
+      <a href="https://carloskeglevich.de/#Datenschutz">Datenschutz</a>
+    </span>
+  </footer>
+
+  <!-- Theme toggle, active-link marking, and the EN/DE language switch (see docs/_theme/js/docs.js). Path adjusted at build time like the stylesheet link above. -->
+  <script src="../../_theme/js/docs.js"></script>
+
+</body>
+</html>

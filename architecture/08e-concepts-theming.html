@@ -351,7 +351,7 @@
 </tr>
 </tbody></table>
 <h2 id="sidebar-css">Sidebar CSS</h2>
-<p><code>src/components/Sidebar/Sidebar.css</code> contains all sidebar layout and control styling in plain CSS. The sidebar has complex responsive behaviour (fixed-to-static collapse at 768px), multiple interactive states (hover transforms, active link slides), and tightly coupled dynamic logic — all expressed through class names that map 1-to-1 to the former styled-component exports, so grep still connects CSS to JSX. The <code>react-scroll</code> <code>Link</code> component receives its <code>className</code> prop directly instead of being wrapped in a <code>styled()</code> call.</p>
+<p><code>src/components/Sidebar/Sidebar.css</code> contains all sidebar layout and control styling in plain CSS. The sidebar has complex responsive behaviour (fixed-to-static collapse at 768px), multiple interactive states (hover transforms, active link slides), and tightly coupled dynamic logic — all expressed through class names that map 1-to-1 to the former styled-component exports, so grep still connects CSS to JSX. The highlight of the current section&#39;s link is styled through its <code>aria-current</code> attribute, the same attribute that announces it to screen readers.</p>
 <table>
 <thead>
 <tr>
@@ -369,7 +369,7 @@
 </tr>
 <tr>
 <td><code>.sidebar-link</code></td>
-<td><code>react-scroll</code> Link; slides right 10px and switches to accent colour on hover/active</td>
+<td>Section anchor; slides right 10px and switches to accent colour on hover and while <code>aria-current</code> is set</td>
 </tr>
 <tr>
 <td><code>.sidebar-menu</code></td>

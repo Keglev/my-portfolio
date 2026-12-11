@@ -2,7 +2,7 @@
 
 [← Architecture index](index.md)
 
-The portfolio is a single-page application with no URL-based routing. All content lives in one scrollable document; navigation is driven by scroll position. Clicking a sidebar link smooth-scrolls the content area to the target section. No page transitions occur, no browser history entries are pushed, and no `react-router-dom` routes are configured.
+The portfolio is a single-page application with no URL-based routing. All content lives in one scrollable document; navigation is driven by scroll position. Clicking a sidebar link scrolls the content area to the target section, smoothly unless the visitor's system asks for reduced motion. No page transitions occur and no `react-router-dom` routes are configured; the only URL change is the section's fragment (`#Projects`).
 
 ## Table of Contents
 
@@ -14,9 +14,15 @@ The portfolio is a single-page application with no URL-based routing. All conten
 
 ## Navigation Model
 
-`SidebarMenu` uses react-scroll's `<Link>` component to scroll to a named DOM `id` inside `div#scroll-container`. The `containerId="scroll-container"` prop scopes the animation to the `main-content` div rather than `window`, which avoids conflicts on mobile where the sidebar and content stack vertically.
+Each `SidebarMenu` link is a native anchor, `<a href="#Projects">`. The browser scrolls the nearest scrolling ancestor of the target, which is `div#scroll-container` (the window itself never scrolls in this layout). The fragment lands in the URL and in the browser history, so a shared link opens at that section and the back button returns to the previous one. On load, `App` repeats the jump once the sections exist, because the browser's own jump runs before React has rendered them.
 
-`react-router-dom` is not a dependency of this project — `package.json` lists only `react-scroll` for navigation. There is no routing library to not-use; scroll-based navigation was the only mechanism ever wired in for the current design.
+Three CSS rules shape the jump:
+
+- `scroll-behavior: smooth` on `.main-content`, inside `@media (prefers-reduced-motion: no-preference)`, animates it; with reduced motion the jump is instant.
+- `scroll-margin-top: 10px` on `.section` stops it slightly before the heading. There is no fixed top bar to compensate for (the sidebar is fixed only on desktop and is a static block on mobile), so the margin only avoids landing flush with the heading's top edge.
+- The Hero buttons and the legal jump buttons call `scrollIntoView()` without a behaviour option, so the same rule decides for them.
+
+No navigation library is a dependency of this project; the reasons for native anchors are recorded in [ADR-013](09-decisions/ADR-013-native-anchor-navigation.md).
 
 ## Section Registry
 
@@ -41,29 +47,28 @@ The diagram below traces a navigation click from the sidebar through to the high
 ```mermaid
 sequenceDiagram
     participant User
-    participant SidebarMenu
-    participant ReactScroll as react-scroll Link
+    participant Browser
     participant ScrollContainer as div#scroll-container
+    participant Observer as useActiveSection
 
-    User->>SidebarMenu: clicks nav link (e.g. "Projects")
-    SidebarMenu->>ReactScroll: smooth=true, to="Projects", containerId="scroll-container"
-    ReactScroll->>ScrollContainer: animates scrollTop to (div#Projects.offsetTop − 10px)
-    ScrollContainer-->>ReactScroll: scroll event (spy listener on the container)
-    ReactScroll->>ReactScroll: div#Projects now covers the container's top
-    ReactScroll-->>User: "Projects" link gets the active class
+    User->>Browser: clicks anchor href="#Projects"
+    Browser->>ScrollContainer: scrolls to div#Projects (CSS smooth, minus scroll-margin-top)
+    ScrollContainer-->>Observer: div#Projects reaches the top band
+    Observer->>Observer: last observed section in the band = Projects
+    Observer-->>User: "Projects" link gets aria-current="location"
 ```
-
-The `offset={-10}` prop on each `.sidebar-link` element stops the scroll slightly *before* the section heading, not after it — there is no fixed top bar to compensate for on this layout (sidebar is fixed only on desktop; on mobile it's a static block, not an overlay), so the offset's purpose is purely to avoid landing exactly flush with the heading's top edge.
 
 ## Active Section Highlight
 
-The highlight is react-scroll's own `spy` option on each `Link`, not component state. `spy` registers a scroll listener on `div#scroll-container` (the `containerId`) and, on every scroll, checks whether the container's scroll position, shifted by the link's `offset` of −10 px, lies inside the link's target section. The link whose section contains that point gets the `activeClass` (`active`, styled in `Sidebar.css`); the others lose it.
+The highlight comes from the `useActiveSection` hook (`src/components/Sidebar/useActiveSection.js`). It creates one IntersectionObserver with `div#scroll-container` as root and a band covering the upper fifth of the container, and observes the four `NAV_ITEMS` sections. On every crossing it keeps the set of sections that reach into the band and reports the last of them in page order. "Last", not "first": after an anchor jump, the 10 px scroll margin leaves a strip of the previous section inside the band.
 
-The container matters: the page itself never scrolls in this layout, only `div#scroll-container` does, so a listener on `window` would never fire. While the visitor is still in `Hero`, which has no nav link, no link is highlighted.
+`SidebarMenu` sets `aria-current="location"` on the link of the reported section, and `Sidebar.css` styles `.sidebar-link[aria-current='location']`, so the visual highlight and the screen-reader announcement come from one value.
+
+The root matters: the page itself never scrolls in this layout, only `div#scroll-container` does, so an observer rooted at the viewport would measure the wrong box. While the visitor is still in `Hero`, which has no nav link, no link is highlighted; the same holds in the `Legal` section below `Contact`.
 
 ## References
 
-- [react-scroll documentation](https://github.com/fisshy/react-scroll)
+- [ADR-013: Native Anchor Navigation](09-decisions/ADR-013-native-anchor-navigation.md)
 - [Component Catalog](05b-building-blocks-components.md) — `Sidebar` and `SidebarMenu`
 - [Data Flow](06-runtime.md) — where state lives
 - [Building Blocks](05-building-blocks.md) — where sidebar components sit in the hierarchy

@@ -29,7 +29,7 @@ flowchart TD
     i18next["i18next instance\n(initialised at startup)"]
     AllComponents["Translated components\n(useTranslation hook)"]
     ScrollContainer["div#scroll-container\nscroll position"]
-    SidebarMenu["SidebarMenu\n(react-scroll spy)"]
+    SidebarMenu["SidebarMenu\n(useActiveSection)"]
     ThemeStorage["localStorage\n(portfolio-theme)"]
     ThemeContext["ThemeContext\n(useState in ThemeProvider)"]
 
@@ -56,7 +56,7 @@ The app uses no global state management library such as Redux, Zustand, or MobX.
 | State | Owner | Shared via |
 |-------|-------|-----------|
 | Project list (static import) | `projects.config.js` → `Projects` | Props to `ProjectCard`, `ProjectSummary` |
-| Active nav section | No React state — react-scroll's `spy` sets the `active` class on the link | — |
+| Active nav section | `useActiveSection` hook state in `SidebarMenu`, fed by an IntersectionObserver on `div#scroll-container` | `SidebarMenu` |
 | Current language | i18next module instance | `react-i18next` context (not component state) |
 | Active theme (light/dark) | `ThemeContext` (React context, persisted to `localStorage`) | Context to every descendant via `useTheme()` — see [Theme System](08e-concepts-theming.md#theme-system) |
 | Legal / nav scroll targets | No state — DOM `getElementById` calls | — |

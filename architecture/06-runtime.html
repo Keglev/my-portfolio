@@ -112,7 +112,7 @@
     i18next[&quot;i18next instance\n(initialised at startup)&quot;]
     AllComponents[&quot;Translated components\n(useTranslation hook)&quot;]
     ScrollContainer[&quot;div#scroll-container\nscroll position&quot;]
-    SidebarMenu[&quot;SidebarMenu\n(react-scroll spy)&quot;]
+    SidebarMenu[&quot;SidebarMenu\n(useActiveSection)&quot;]
     ThemeStorage[&quot;localStorage\n(portfolio-theme)&quot;]
     ThemeContext[&quot;ThemeContext\n(useState in ThemeProvider)&quot;]
 
@@ -148,8 +148,8 @@
 </tr>
 <tr>
 <td>Active nav section</td>
-<td>No React state — react-scroll&#39;s <code>spy</code> sets the <code>active</code> class on the link</td>
-<td>—</td>
+<td><code>useActiveSection</code> hook state in <code>SidebarMenu</code>, fed by an IntersectionObserver on <code>div#scroll-container</code></td>
+<td><code>SidebarMenu</code></td>
 </tr>
 <tr>
 <td>Current language</td>

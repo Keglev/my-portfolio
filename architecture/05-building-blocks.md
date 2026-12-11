@@ -60,17 +60,17 @@ graph TD
 
 ## Sidebar Group
 
-The `Sidebar` component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and holds no state of its own: the highlight on the current section's link comes from react-scroll's `spy` option, which watches `div#scroll-container` (see [Page Structure and Navigation](06b-runtime-routing.md#active-section-highlight)).
+The `Sidebar` component is fixed to the left of the viewport for the entire user session. It owns navigation, identity, and utility controls, and holds no state of its own: the highlight on the current section's link comes from the `useActiveSection` hook in `SidebarMenu`, which observes the sections inside `div#scroll-container` (see [Page Structure and Navigation](06b-runtime-routing.md#active-section-highlight)).
 
 `Sidebar` renders its own name/title block and footer directly (via `Sidebar.css`, see [the Sidebar CSS section of Theming & Styling](08e-concepts-theming.md#sidebar-css)) and delegates the interactive controls to one sub-component:
 
 | Sub-component | Responsibility |
 |--------------|---------------|
-| `SidebarMenu` | Navigation links for each content section (react-scroll `Link`s with smooth scrolling and `spy` for the active highlight), the DE/EN language switch, the theme toggle button, and the CV download link |
+| `SidebarMenu` | Navigation links for each content section (native `#id` anchors; `useActiveSection` marks the current one with `aria-current`), the DE/EN language switch, the theme toggle button, and the CV download link |
 
 ## Section Components
 
-The main content area renders six section components in source order, each wrapped in a `div.section` with an `id` matching the `react-scroll` target used by `SidebarMenu`.
+The main content area renders six section components in source order, each wrapped in a `div.section` with an `id` matching the anchor target used by `SidebarMenu`.
 
 | Section | Responsibility |
 |---------|---------------|
@@ -94,6 +94,6 @@ The main content area renders six section components in source order, each wrapp
 ## References
 
 - [React component composition](https://react.dev/learn/passing-props-to-a-component)
-- [react-scroll documentation](https://github.com/fisshy/react-scroll)
+- [ADR-013: Native Anchor Navigation](09-decisions/ADR-013-native-anchor-navigation.md)
 - [06-runtime.md](06-runtime.md) — props and state flow between these components
 - [Internationalisation](08b-concepts-i18n-theming.md) and [Theming & Styling](08e-concepts-theming.md) — how translated strings and the active theme reach each component

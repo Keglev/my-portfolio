@@ -233,7 +233,7 @@ documentation build scripts</li>
 </ul>
 <p>Intentionally excluded from coverage:</p>
 <ul>
-<li>Test files and fixtures (<code>src/__tests__/</code>, <code>__mocks__/</code>)</li>
+<li>Test files and fixtures (<code>src/__tests__/</code>)</li>
 <li>Test infrastructure (<code>config/vitest/</code>)</li>
 </ul>
 <p><code>audit-check.js</code> is the CI dependency audit gate: it runs <code>npm audit --json</code>
@@ -256,15 +256,11 @@ file mocks are gone. Two deliberate doubles remain:</p>
 <td>The real SDK would initialise live telemetry during component tests</td>
 </tr>
 <tr>
-<td><code>react-scroll</code></td>
-<td><code>__mocks__/react-scroll.jsx</code></td>
-<td>Its <code>Link</code> registers a scroll-spy handler on mount that jsdom cannot satisfy</td>
+<td><code>useActiveSection</code></td>
+<td><code>vi.mock</code> in each test that renders <code>SidebarMenu</code></td>
+<td>jsdom has no IntersectionObserver; the hook&#39;s own test stubs the observer with <code>vi.stubGlobal</code> and delivers the crossings itself</td>
 </tr>
 </tbody></table>
-<p>The <code>react-scroll</code> mock lives at the repo root because Vitest resolves manual
-mocks for <code>node_modules</code> packages relative to the project root. Unlike Jest,
-Vitest does <strong>not</strong> apply it automatically — each test file that needs it
-must call <code>vi.mock(&#39;react-scroll&#39;)</code> explicitly.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
 <li><strong>A mocked module is ignored and the real one runs.</strong> Vitest keys its mock

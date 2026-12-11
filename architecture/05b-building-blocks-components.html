@@ -165,7 +165,7 @@
 <td>Navigation links, the DE/EN language switch, the theme toggle button, and the locale-aware CV download link</td>
 </tr>
 </tbody></table>
-<p>Neither component accepts props. The active highlight on the navigation links comes from react-scroll&#39;s <code>spy</code> option, not from component state; see <a href="06b-runtime-routing.html#active-section-highlight">Page Structure and Navigation</a>.</p>
+<p>Neither component accepts props. The active highlight on the navigation links comes from the <code>useActiveSection</code> hook, not from state of these components; see <a href="06b-runtime-routing.html#active-section-highlight">Page Structure and Navigation</a>.</p>
 <h2 id="section-components">Section Components</h2>
 <p>All six section components accept no external props; they source their content via <code>useTranslation()</code> and, where applicable, a static config module. Each is rendered inside a <code>div.section</code> wrapper in <code>App.jsx</code>, with an <code>id</code> that acts as a scroll target.</p>
 <table>
