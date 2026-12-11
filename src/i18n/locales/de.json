@@ -108,7 +108,9 @@
     "switchToEn": "Auf Englisch umschalten",
     "switchToLight": "Zum hellen Design wechseln",
     "switchToDark": "Zum dunklen Design wechseln",
-    "cvDownload": "Lebenslauf herunterladen"
+    "cvDownload": "Lebenslauf herunterladen",
+    "jumpToImpressum": "Zum Impressum springen",
+    "jumpToPrivacy": "Zur Datenschutzerklärung springen"
   },
   "projectCard": {
     "preview": "{{title}} Vorschau"

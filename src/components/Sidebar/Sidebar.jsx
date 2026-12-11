@@ -32,7 +32,7 @@ const Sidebar = () => {
           <button
             className="sidebar-legal-btn"
             type="button"
-            aria-label="Jump to Impressum section"
+            aria-label={t('sidebar.jumpToImpressum')}
             onClick={() => document.getElementById('Impressum')?.scrollIntoView({ behavior: 'smooth' })}
           >
             {t('impressumLink')}
@@ -41,7 +41,7 @@ const Sidebar = () => {
           <button
             className="sidebar-legal-btn"
             type="button"
-            aria-label="Jump to privacy policy section"
+            aria-label={t('sidebar.jumpToPrivacy')}
             onClick={() => document.getElementById('Datenschutz')?.scrollIntoView({ behavior: 'smooth' })}
           >
             {t('datenschutzLink')}
