@@ -41,8 +41,8 @@ describe('Sidebar', () => {
       </>
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /jump to impressum section/i }));
-    fireEvent.click(screen.getByRole('button', { name: /jump to privacy policy section/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'sidebar.jumpToImpressum' }));
+    fireEvent.click(screen.getByRole('button', { name: 'sidebar.jumpToPrivacy' }));
 
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
     expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalledTimes(2);
@@ -51,8 +51,8 @@ describe('Sidebar', () => {
   it('should not call scrollIntoView when the target legal section is absent from the DOM', () => {
     render(<Sidebar />);
 
-    fireEvent.click(screen.getByRole('button', { name: /jump to impressum section/i }));
-    fireEvent.click(screen.getByRole('button', { name: /jump to privacy policy section/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'sidebar.jumpToImpressum' }));
+    fireEvent.click(screen.getByRole('button', { name: 'sidebar.jumpToPrivacy' }));
 
     expect(HTMLElement.prototype.scrollIntoView).not.toHaveBeenCalled();
   });

@@ -108,7 +108,9 @@
     "switchToEn": "Switch to English",
     "switchToLight": "Switch to light theme",
     "switchToDark": "Switch to dark theme",
-    "cvDownload": "Download Resume"
+    "cvDownload": "Download Resume",
+    "jumpToImpressum": "Jump to the Impressum",
+    "jumpToPrivacy": "Jump to the privacy policy"
   },
   "projectCard": {
     "preview": "{{title}} preview"
