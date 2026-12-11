@@ -224,19 +224,17 @@ artifact CI uploads for republication.</p>
 <p>Tested source locations:</p>
 <ul>
 <li><code>src/**/*.{js,jsx}</code> — React components, context, and config modules</li>
-<li><code>scripts/**/*.js</code> — CI scope-resolution and documentation build scripts</li>
+<li><code>scripts/**/*.js</code> — the dependency audit gate, the CI helpers and the
+documentation build scripts</li>
 </ul>
 <p>Intentionally excluded from coverage:</p>
 <ul>
 <li>Test files and fixtures (<code>src/__tests__/</code>, <code>__mocks__/</code>)</li>
 <li>Test infrastructure (<code>config/vitest/</code>)</li>
-<li>Standalone operator scripts (<code>audit-check.js</code>), run by hand and not part
-of the application</li>
 </ul>
-<p><code>audit-check.js</code> runs <code>npm audit --json</code> and fails on any high or critical
-finding. The <code>overrides</code> block it used to work around no longer exists:
-every entry pinned a vulnerable transitive of <code>react-scripts</code>, and all of
-them left with CRA.</p>
+<p><code>audit-check.js</code> is the CI dependency audit gate: it runs <code>npm audit --json</code>
+and fails on any high or critical finding outside its allowlist. Its tests
+inject the process hooks, so no test spawns npm.</p>
 <h2 id="test-doubles">Test doubles</h2>
 <p>Vite handles CSS and static-asset imports natively, so the CRA-era style and
 file mocks are gone. Two deliberate doubles remain:</p>
