@@ -1,5 +1,5 @@
 /**
- * @file Legal.js
+ * @file Legal.jsx
  * @module components/Legal/Legal
  * @summary Renders the German legal pages: Impressum and Datenschutzerklarung.
  * @enterprise Both sections reuse the project-card layout for visual

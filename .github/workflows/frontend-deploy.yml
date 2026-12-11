@@ -43,10 +43,9 @@ permissions:
   contents: read
 
 env:
-  # Pinned: the CLI receives the deploy token, so its version is a reviewed
-  # choice. 59.x cannot read project settings with a team-scoped token (it
-  # needs a user or team read first); upgrade through a reviewed pull request.
-  # frontend-ci.yml checks the token with the same version, change both.
+  # Pinned: the CLI receives the deploy token. 59.x cannot read project
+  # settings with a team-scoped token. frontend-ci.yml checks the token with
+  # the same version; change both in one reviewed pull request.
   VERCEL_CLI: vercel@68.2.0
   # No usage telemetry from the CLI to Vercel; the deploy needs none.
   VERCEL_TELEMETRY_DISABLED: '1'
@@ -105,10 +104,9 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: npx --yes "$VERCEL_CLI" pull --yes --environment=production
 
-      # Vercel writes the placeholder "[SENSITIVE]" for the key it will not hand
-      # out; the line is removed so it cannot shadow the GitHub secret in the
-      # build. Without the key the build succeeds and the contact form fails
-      # silently in production, so an empty secret stops here.
+      # Vercel writes "[SENSITIVE]" for the key it will not hand out; the line is
+      # removed so it cannot shadow the GitHub secret. Without a key the contact
+      # form fails silently in production, so an empty secret stops here.
       - name: Take the Web3Forms key from the GitHub secret
         env:
           VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}

@@ -4,10 +4,10 @@
  * @summary Single source of truth for locale detection: maps any i18next
  * language code to 'de' or 'en', handling regional variants (e.g. 'de-DE')
  * and undefined/null from early-mount frames.
- * @enterprise Replaces the four independent detection patterns that were
- * scattered across ProjectCard, ProjectSummary, SidebarMenu, and
- * cvAssets.config. Every component that needs "is this German?" imports
- * one of these two helpers instead of re-deriving the check.
+ * @enterprise Every module that needs "is this German?" (ProjectCard,
+ * ProjectSummary, SidebarMenu, cvAssets.config) imports one of these two
+ * helpers instead of deriving the check itself, so a regional code is
+ * handled the same way everywhere.
  */
 
 /**
