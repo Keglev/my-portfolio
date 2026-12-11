@@ -14,12 +14,12 @@ This catalog documents every React component in `src/components/`, its purpose, 
 
 ## Root Components
 
-These components form the outermost shell of the application, mounted in `src/index.js`.
+These components form the outermost shell of the application, mounted in `src/index.jsx`.
 
 | Component | File | Purpose |
 |-----------|------|---------|
-| `App` | src/App.js | Wraps the tree in `ThemeProvider`; composes `Sidebar` with the `main-content` scroll container holding the six section components; imports `GlobalStyles` and `SpeedInsights` |
-| `ErrorBoundary` | src/components/ErrorBoundary/ErrorBoundary.js | Class component wrapping `App` (one level inside `React.StrictMode`, per `src/index.js`); renders a hardcoded (non-i18n) fallback message on any uncaught render error, deliberately not routed through `t()` in case the crash is i18n-related itself |
+| `App` | src/App.jsx | Wraps the tree in `ThemeProvider`; composes `Sidebar` with the `main-content` scroll container holding the six section components; renders Vercel's `SpeedInsights` and `Analytics`; repeats the jump to a URL hash once after the first render |
+| `ErrorBoundary` | src/components/ErrorBoundary/ErrorBoundary.jsx | Class component wrapping `App` (one level inside `React.StrictMode`, per `src/index.jsx`); on any uncaught render error it shows a fixed bilingual (DE + EN) message with a reload button and no error detail, deliberately not routed through `t()` in case the crash is i18n-related itself; the error is still logged |
 
 ### ErrorBoundary props
 
@@ -33,27 +33,21 @@ These components form the outermost shell of the application, mounted in `src/in
 
 | Component | File | Purpose |
 |-----------|------|---------|
-| `Sidebar` | src/components/Sidebar/Sidebar.js | Fixed navigation column; owns `activeSection` scroll-tracking state, renders the name/title block and footer directly, and passes `activeSection` down to `SidebarMenu` |
-| `SidebarMenu` | src/components/Sidebar/SidebarMenu.js | Navigation links, the DE/EN language switch, the theme toggle button, and the locale-aware CV download link |
+| `Sidebar` | src/components/Sidebar/Sidebar.jsx | Fixed navigation column; renders the name/title block, `SidebarMenu`, and the footer with the jump buttons to the Impressum and the privacy policy. Holds no state |
+| `SidebarMenu` | src/components/Sidebar/SidebarMenu.jsx | Navigation links, the DE/EN language switch, the theme toggle button, and the locale-aware CV download link |
 
-### SidebarMenu props
-
-| Prop | Type | Required | Description |
-|------|------|----------|-------------|
-| `activeSection` | string | yes | ID of the section currently in view (e.g. `'About'`, `'Projects'`); controls which nav link receives the active highlight |
-
-`Sidebar` derives `activeSection` from scroll position via a `window.scroll` listener, then passes it to `SidebarMenu`. See [06-runtime.md](06-runtime.md) for the full state flow.
+Neither component accepts props. The active highlight on the navigation links comes from react-scroll's `spy` option, not from component state; see [Page Structure and Navigation](06b-runtime-routing.md#active-section-highlight).
 
 ## Section Components
 
-All six section components accept no external props; they source their content via `useTranslation()` and, where applicable, a static config module. Each is rendered inside a `div.section` wrapper in `App.js`, with an `id` that acts as a scroll target.
+All six section components accept no external props; they source their content via `useTranslation()` and, where applicable, a static config module. Each is rendered inside a `div.section` wrapper in `App.jsx`, with an `id` that acts as a scroll target.
 
 | Component | Section ID | i18n key group | Data source |
 |-----------|-----------|---------------|-------------|
 | `Hero` | `Hero` | `hero` | i18n locale JSON |
 | `About` | `About` | `aboutSection` | i18n locale JSON; renders `CareerStrip` as its final child |
-| `Skills` | `SkillsSection` | `skills`, `skillsSection` | `data/skills.config` (group structure) + i18n locale JSON (labels) |
 | `Projects` | `Projects` | `projects`, `portfolioMeta` | `data/projects.config` (static, no fetch) |
+| `Skills` | `SkillsSection` | `skills`, `skillsSection` | `data/skills.config` (group structure) + i18n locale JSON (labels) |
 | `Contact` | `ContactSection` | `contactSection` | Web3Forms API (`VITE_WEB3FORMS_KEY` env var) |
 | `Legal` | `Impressum`, `Datenschutz` | `legal` | i18n locale JSON (tagged copy rendered by `Trans` with a fixed tag map) |
 
