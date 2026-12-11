@@ -67,6 +67,15 @@ Every glob group in `vite.config.mjs` sets `perFile: true` itself. Vitest 5
 does not pass a top-level `perFile` on to glob groups; without the setting a
 group is checked as one aggregate of all files it matches.
 
+The groups must partition the measured files: a file that matches no group
+has no threshold, and a group that matches no file gates nothing. Vitest
+reports neither, so CI runs `scripts/ci/checkCoveragePartition.js` right
+after the coverage run. It reads `coverage/coverage-summary.json` and the
+threshold groups from `vite.config.mjs`, matches them the way Vitest does,
+and fails when a file is in no group or in more than one, or when a group
+matches no file. Run it locally after `npm run test:coverage` with
+`node scripts/ci/checkCoveragePartition.js`.
+
 ### Exceptions
 
 Two modules are held to lower numbers. Each is a case where 85% is only

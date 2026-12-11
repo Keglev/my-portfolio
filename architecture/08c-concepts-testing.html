@@ -164,6 +164,14 @@ before. Per-file means every module carries its own weight.</p>
 <p>Every glob group in <code>vite.config.mjs</code> sets <code>perFile: true</code> itself. Vitest 5
 does not pass a top-level <code>perFile</code> on to glob groups; without the setting a
 group is checked as one aggregate of all files it matches.</p>
+<p>The groups must partition the measured files: a file that matches no group
+has no threshold, and a group that matches no file gates nothing. Vitest
+reports neither, so CI runs <code>scripts/ci/checkCoveragePartition.js</code> right
+after the coverage run. It reads <code>coverage/coverage-summary.json</code> and the
+threshold groups from <code>vite.config.mjs</code>, matches them the way Vitest does,
+and fails when a file is in no group or in more than one, or when a group
+matches no file. Run it locally after <code>npm run test:coverage</code> with
+<code>node scripts/ci/checkCoveragePartition.js</code>.</p>
 <h3 id="exceptions">Exceptions</h3>
 <p>Two modules are held to lower numbers. Each is a case where 85% is only
 reachable through filler assertions, or through a change that would make the
