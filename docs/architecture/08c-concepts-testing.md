@@ -132,7 +132,7 @@ Tested source locations:
 
 Intentionally excluded from coverage:
 
-- Test files and fixtures (`src/__tests__/`, `__mocks__/`)
+- Test files and fixtures (`src/__tests__/`)
 - Test infrastructure (`config/vitest/`)
 
 `audit-check.js` is the CI dependency audit gate: it runs `npm audit --json`
@@ -147,12 +147,7 @@ file mocks are gone. Two deliberate doubles remain:
 | Double | Location | Why |
 |--------|----------|-----|
 | `@vercel/speed-insights/react` | `config/vitest/speedInsightsMock.js`, wired via `test.alias` | The real SDK would initialise live telemetry during component tests |
-| `react-scroll` | `__mocks__/react-scroll.jsx` | Its `Link` registers a scroll-spy handler on mount that jsdom cannot satisfy |
-
-The `react-scroll` mock lives at the repo root because Vitest resolves manual
-mocks for `node_modules` packages relative to the project root. Unlike Jest,
-Vitest does **not** apply it automatically — each test file that needs it
-must call `vi.mock('react-scroll')` explicitly.
+| `useActiveSection` | `vi.mock` in each test that renders `SidebarMenu` | jsdom has no IntersectionObserver; the hook's own test stubs the observer with `vi.stubGlobal` and delivers the crossings itself |
 
 ## Troubleshooting
 

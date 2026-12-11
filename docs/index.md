@@ -1,6 +1,6 @@
 # Documentation Index
 
-A personal portfolio built with React and Vite, styled with plain CSS and custom properties, translated with i18next, and navigated with react-scroll — deployed on Vercel (live site) and GitHub Pages (generated docs and coverage).
+A personal portfolio built with React and Vite, styled with plain CSS and custom properties, translated with i18next, and navigated with native anchor links — deployed on Vercel (live site) and GitHub Pages (generated docs and coverage).
 
 | Section | Description | Link |
 |---------|-------------|------|

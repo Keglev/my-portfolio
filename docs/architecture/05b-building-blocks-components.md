@@ -36,7 +36,7 @@ These components form the outermost shell of the application, mounted in `src/in
 | `Sidebar` | src/components/Sidebar/Sidebar.jsx | Fixed navigation column; renders the name/title block, `SidebarMenu`, and the footer with the jump buttons to the Impressum and the privacy policy. Holds no state |
 | `SidebarMenu` | src/components/Sidebar/SidebarMenu.jsx | Navigation links, the DE/EN language switch, the theme toggle button, and the locale-aware CV download link |
 
-Neither component accepts props. The active highlight on the navigation links comes from react-scroll's `spy` option, not from component state; see [Page Structure and Navigation](06b-runtime-routing.md#active-section-highlight).
+Neither component accepts props. The active highlight on the navigation links comes from the `useActiveSection` hook, not from state of these components; see [Page Structure and Navigation](06b-runtime-routing.md#active-section-highlight).
 
 ## Section Components
 

@@ -101,7 +101,7 @@ Each starts with a gate job that reads the merge's changed paths (`git diff HEAD
 
 | Gate | Script | Publishes when |
 |------|--------|----------------|
-| site | `publish-gate.sh site` | any changed path can reach the bundle. Skips CI files, docs, lint and editor config, tests and their mocks, and the `scripts/` tools |
+| site | `publish-gate.sh site` | any changed path can reach the bundle. Skips CI files, docs, lint and editor config, tests and their setup, and the `scripts/` tools |
 | reports | `publish-gate.sh reports` | any changed path can change the coverage report or the runtime dependencies. Skips CI files, docs, lint and editor config, static assets and site-only config |
 | architecture | `architecture-gate.sh` | the merge touches `docs/` or `scripts/docs/`, published by exactly one of the two `docs-deploy.yml` runs (below) |
 
