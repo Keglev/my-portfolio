@@ -149,12 +149,9 @@ export default defineConfig({
       reportsDirectory: './coverage',
 
       thresholds: {
-        // perFile, NOT aggregate. An aggregate percentage lets a
-        // well-covered module mask an untested one: adding a fully covered
-        // file raises the project total even though the untested file is
-        // exactly as untested as before. Per-file means every module has to
-        // carry its own weight.
-        perFile: true,
+        // perFile on every group, not aggregate: a well-covered module must not
+        // mask an untested one. Vitest 5 groups do not inherit a top-level
+        // perFile (its coverage.thresholds.perFile type docs), so each sets it.
 
         // NO top-level statements/branches/functions/lines here, deliberately.
         // Vitest applies top-level thresholds to EVERY file even when a glob
@@ -179,25 +176,31 @@ export default defineConfig({
         // ---------------------------------------------------------------
         '**/src/**/*.jsx': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         '**/src/components/**/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         '**/src/{context,i18n,styles}/**/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         // No carve-out needed: the two data configs that used to require one
         // are excluded from collection entirely, so cvAssets.config.js is the
         // only file this group matches.
         '**/src/data/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         '**/scripts/ci/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         // Carve-out: markedConfig.js has its own entry further down.
         '**/scripts/docs/lib/!(markedConfig).js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
 
         // ---------------------------------------------------------------
@@ -220,6 +223,7 @@ export default defineConfig({
         // intercept. Every other line and branch is covered.
         '**/scripts/docs/lib/markedConfig.js': {
           statements: 84, branches: 100, functions: 100, lines: 84,
+          perFile: true,
         },
 
         // Branch gap only (statements/functions/lines are all >= 97). The
@@ -230,6 +234,7 @@ export default defineConfig({
         // violation than the uncovered branches are.
         '**/scripts/docs/build_docs.js': {
           statements: 95, branches: 50, functions: 90, lines: 95,
+          perFile: true,
         },
 
         // projects.config.js used to hold a 0/0/0/0 entry here, on the
