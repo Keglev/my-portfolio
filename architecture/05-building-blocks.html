@@ -119,6 +119,7 @@
     Projects[&quot;Projects&quot;]
     ProjectCard[&quot;ProjectCard (×N)&quot;]
     ProjectSummary[&quot;ProjectSummary&quot;]
+    ProjectLinks[&quot;ProjectLinks&quot;]
     Contact[&quot;Contact&quot;]
     Legal[&quot;Legal&quot;]
 
@@ -132,13 +133,14 @@
     MainContent --&gt; Projects
     Projects --&gt; ProjectCard
     ProjectCard --&gt; ProjectSummary
+    ProjectCard --&gt; ProjectLinks
     MainContent --&gt; Contact
     MainContent --&gt; Legal
 
     class App l1
     class Sidebar,MainContent l2
     class SidebarMenu,Hero,About,Skills,Projects,Contact,Legal l3
-    class CareerStrip,ProjectCard,ProjectSummary l4
+    class CareerStrip,ProjectCard,ProjectSummary,ProjectLinks l4
 </pre></div>
 <h2 id="entry-point">Entry Point</h2>
 <p><code>src/index.js</code> mounts the tree as <code>&lt;React.StrictMode&gt;&lt;ErrorBoundary&gt;&lt;App /&gt;&lt;/ErrorBoundary&gt;&lt;/React.StrictMode&gt;</code> — <code>StrictMode</code> is the outermost wrapper, <code>ErrorBoundary</code> sits inside it, one level above <code>App</code>. <code>App</code> itself wraps its own render in <code>ThemeProvider</code> (see <a href="08b-concepts-i18n-theming.html#theme-system">Theme System</a>), so every descendant can read the active theme via <code>useTheme()</code>.</p>
@@ -198,9 +200,10 @@
 <h2 id="projects-group">Projects Group</h2>
 <p><code>Projects</code> reads <code>data/projects.config</code> directly — there is no fetch, loading state, or custom data hook. It renders one <code>ProjectCard</code> per entry and, below the grid, a small &quot;portfolio meta&quot; strip linking to this repository&#39;s own source, docs, and coverage report.</p>
 <ul>
-<li><code>ProjectCard</code> — renders a single project tile: theme- and language-aware preview image (via <code>useTheme()</code>), title, summary, technology tags, and up to five links in a locked order.</li>
+<li><code>ProjectCard</code> — renders a single project tile: theme- and language-aware preview image (via <code>useTheme()</code>), title, summary, technology tags and the link rows.</li>
 <li><code>ProjectSummary</code> — renders the German or English summary field (<code>summaryDe</code>/<code>summaryEn</code>), both always present in the config.</li>
-<li><code>projectsUtils</code> — exports <code>generatePlaceholderSVGDataUrl</code>, the inline-SVG fallback shown when a project&#39;s preview image fails to load.</li>
+<li><code>ProjectLinks</code> — renders up to five primary links in a locked order and the optional row of deep documentation links.</li>
+<li><code>projectsUtils</code> — pure helpers: <code>projectTitle</code> (name in the active language), <code>resolveImageSrc</code> (preview image fallback order) and <code>generatePlaceholderSVGDataUrl</code> (the inline-SVG placeholder).</li>
 </ul>
 <h2 id="references">References</h2>
 <ul>

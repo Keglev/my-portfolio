@@ -30,6 +30,7 @@ graph TD
     Projects["Projects"]
     ProjectCard["ProjectCard (×N)"]
     ProjectSummary["ProjectSummary"]
+    ProjectLinks["ProjectLinks"]
     Contact["Contact"]
     Legal["Legal"]
 
@@ -43,13 +44,14 @@ graph TD
     MainContent --> Projects
     Projects --> ProjectCard
     ProjectCard --> ProjectSummary
+    ProjectCard --> ProjectLinks
     MainContent --> Contact
     MainContent --> Legal
 
     class App l1
     class Sidebar,MainContent l2
     class SidebarMenu,Hero,About,Skills,Projects,Contact,Legal l3
-    class CareerStrip,ProjectCard,ProjectSummary l4
+    class CareerStrip,ProjectCard,ProjectSummary,ProjectLinks l4
 ```
 
 ## Entry Point
@@ -84,9 +86,10 @@ The main content area renders six section components in source order, each wrapp
 
 `Projects` reads `data/projects.config` directly — there is no fetch, loading state, or custom data hook. It renders one `ProjectCard` per entry and, below the grid, a small "portfolio meta" strip linking to this repository's own source, docs, and coverage report.
 
-- `ProjectCard` — renders a single project tile: theme- and language-aware preview image (via `useTheme()`), title, summary, technology tags, and up to five links in a locked order.
+- `ProjectCard` — renders a single project tile: theme- and language-aware preview image (via `useTheme()`), title, summary, technology tags and the link rows.
 - `ProjectSummary` — renders the German or English summary field (`summaryDe`/`summaryEn`), both always present in the config.
-- `projectsUtils` — exports `generatePlaceholderSVGDataUrl`, the inline-SVG fallback shown when a project's preview image fails to load.
+- `ProjectLinks` — renders up to five primary links in a locked order and the optional row of deep documentation links.
+- `projectsUtils` — pure helpers: `projectTitle` (name in the active language), `resolveImageSrc` (preview image fallback order) and `generatePlaceholderSVGDataUrl` (the inline-SVG placeholder).
 
 ## References
 

@@ -67,7 +67,7 @@ Rendered by `About` as its final child, not standalone. Renders a two-column str
 
 ### ProjectCard
 
-Rendered by `Projects`, once per entry in `data/projects.config`. Displays a theme- and language-aware preview image, title, summary (via `ProjectSummary`), technology tags, and up to five links in a locked order (live app, docs hub, repo, optional second repo, API reference). Falls back to an inline SVG placeholder (`projectsUtils.generatePlaceholderSVGDataUrl`) on image load failure.
+Rendered by `Projects`, once per entry in `data/projects.config`, as an `<article>`. Displays a theme- and language-aware preview image, title, summary (via `ProjectSummary`), technology tags and the link rows (via `ProjectLinks`). `projectsUtils.resolveImageSrc` chooses the image: the active theme in the active language, then that theme in English, then dark English, then the inline SVG placeholder. The placeholder is also shown once if the chosen image fails to load.
 
 | Prop | Type | Required | Description |
 |------|------|----------|-------------|
@@ -78,12 +78,21 @@ Rendered by `Projects`, once per entry in `data/projects.config`. Displays a the
 
 ### ProjectSummary
 
-Rendered inside `ProjectCard`. Selects `project.summaryDe` or `project.summaryEn` by strict equality on the `language` prop — both fields are always present in the config, so there is no missing-translation fallback path to document.
+Rendered inside `ProjectCard`. Selects `project.summaryDe` or `project.summaryEn` by the `lang` prop — both fields are always present in the config, so there is no missing-translation fallback path to document.
 
 | Prop | Type | Required | Description |
 |------|------|----------|-------------|
 | `project` | object | yes | Curated project entry from `data/projects.config` |
-| `language` | string | yes | Active i18n locale code (`'en'` or `'de'`), passed through as-is from `ProjectCard`'s `i18n.language` |
+| `lang` | string | yes | Normalised locale (`'de'` or `'en'`) from the shared `i18n/language` helper |
+
+### ProjectLinks
+
+Rendered inside `ProjectCard`. Renders the primary links in a locked order (live app, docs hub, repository, optional second repository, API reference), skipping any that the entry does not set, then the optional `doc-links-row` of deep documentation links with titles in the active language.
+
+| Prop | Type | Required | Description |
+|------|------|----------|-------------|
+| `project` | object | yes | Curated project entry from `data/projects.config` |
+| `lang` | string | yes | Normalised locale (`'de'` or `'en'`); picks `titleDe` or `titleEn` for the documentation links |
 
 ## References
 

@@ -90,6 +90,7 @@
   <li class="toc-h3"><a href="#careerstrip">CareerStrip</a></li>
   <li class="toc-h3"><a href="#projectcard">ProjectCard</a></li>
   <li class="toc-h3"><a href="#projectsummary">ProjectSummary</a></li>
+  <li class="toc-h3"><a href="#projectlinks">ProjectLinks</a></li>
   <li><a href="#references">References</a></li>
 </ul>
     </aside>
@@ -238,7 +239,7 @@
 <h3 id="careerstrip">CareerStrip</h3>
 <p>Rendered by <code>About</code> as its final child, not standalone. Renders a two-column strip (career stations, education) from <code>aboutSection.career</code> and <code>aboutSection.educationItems</code> i18n list resources. Its wrapper <code>id=&quot;Career&quot;</code> is the scroll target of <code>Hero</code>&#39;s &quot;Experience&quot; CTA. Accepts no props.</p>
 <h3 id="projectcard">ProjectCard</h3>
-<p>Rendered by <code>Projects</code>, once per entry in <code>data/projects.config</code>. Displays a theme- and language-aware preview image, title, summary (via <code>ProjectSummary</code>), technology tags, and up to five links in a locked order (live app, docs hub, repo, optional second repo, API reference). Falls back to an inline SVG placeholder (<code>projectsUtils.generatePlaceholderSVGDataUrl</code>) on image load failure.</p>
+<p>Rendered by <code>Projects</code>, once per entry in <code>data/projects.config</code>, as an <code>&lt;article&gt;</code>. Displays a theme- and language-aware preview image, title, summary (via <code>ProjectSummary</code>), technology tags and the link rows (via <code>ProjectLinks</code>). <code>projectsUtils.resolveImageSrc</code> chooses the image: the active theme in the active language, then that theme in English, then dark English, then the inline SVG placeholder. The placeholder is also shown once if the chosen image fails to load.</p>
 <table>
 <thead>
 <tr>
@@ -274,7 +275,7 @@
 </tr>
 </tbody></table>
 <h3 id="projectsummary">ProjectSummary</h3>
-<p>Rendered inside <code>ProjectCard</code>. Selects <code>project.summaryDe</code> or <code>project.summaryEn</code> by strict equality on the <code>language</code> prop — both fields are always present in the config, so there is no missing-translation fallback path to document.</p>
+<p>Rendered inside <code>ProjectCard</code>. Selects <code>project.summaryDe</code> or <code>project.summaryEn</code> by the <code>lang</code> prop — both fields are always present in the config, so there is no missing-translation fallback path to document.</p>
 <table>
 <thead>
 <tr>
@@ -291,10 +292,34 @@
 <td>Curated project entry from <code>data/projects.config</code></td>
 </tr>
 <tr>
-<td><code>language</code></td>
+<td><code>lang</code></td>
 <td>string</td>
 <td>yes</td>
-<td>Active i18n locale code (<code>&#39;en&#39;</code> or <code>&#39;de&#39;</code>), passed through as-is from <code>ProjectCard</code>&#39;s <code>i18n.language</code></td>
+<td>Normalised locale (<code>&#39;de&#39;</code> or <code>&#39;en&#39;</code>) from the shared <code>i18n/language</code> helper</td>
+</tr>
+</tbody></table>
+<h3 id="projectlinks">ProjectLinks</h3>
+<p>Rendered inside <code>ProjectCard</code>. Renders the primary links in a locked order (live app, docs hub, repository, optional second repository, API reference), skipping any that the entry does not set, then the optional <code>doc-links-row</code> of deep documentation links with titles in the active language.</p>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>project</code></td>
+<td>object</td>
+<td>yes</td>
+<td>Curated project entry from <code>data/projects.config</code></td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Normalised locale (<code>&#39;de&#39;</code> or <code>&#39;en&#39;</code>); picks <code>titleDe</code> or <code>titleEn</code> for the documentation links</td>
 </tr>
 </tbody></table>
 <h2 id="references">References</h2>
