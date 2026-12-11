@@ -7,7 +7,7 @@
  *   comment below), not accidental duplication.
  */
 
-/* --- Contact --- */
+/* Contact */
 
 /* Centers the intro + form + socials as one block; labels/inputs inside
    stay left-aligned since block-level children don't inherit centering. */
@@ -120,11 +120,9 @@
   margin-top: 1rem;
 }
 
-/* Shared "outline" button recipe -- kept in sync with .hero-btn.ghost in
-   Hero.css. Both sit on the page background (not a card), so they use
-   page-level text with an accent border at rest -- a pale/page-level border
-   or accent-on-page text reads as near-invisible in light mode -- and fill
-   solid accent on hover/focus for a clear pressed state. */
+/* Outline button recipe shared with .hero-btn.ghost (Hero.css); keep in sync.
+   Accent border at rest, because a page-level border is near-invisible in the
+   light theme; solid accent fill on hover and focus. */
 .contact-submit,
 .contact-clear {
   font: inherit;
@@ -166,7 +164,7 @@
   color: #ff6b6b;
 }
 
-/* --- Socials --- */
+/* Socials */
 
 .contact-socials {
   display: flex;
@@ -186,7 +184,7 @@
   transform: translateY(-3px);
 }
 
-/* --- Responsive --- */
+/* Responsive */
 
 @media (max-width: 768px) {
   .contact-row {

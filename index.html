@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  File: index.html
+  Summary: Vite build entry and page shell: meta tags for search and link
+    previews, the #root mount node and the module script that loads the app.
+-->
 <html lang="de">
   <head>
     <meta charset="utf-8" />
@@ -15,18 +20,13 @@
     <meta property="og:url" content="https://carloskeglevich.de" />
     <meta property="og:type" content="website" />
 
-    <!-- favicon, apple-touch-icon and manifest deliberately omitted - not used in this site build -->
+    <!-- No favicon, touch icon or manifest: the site build ships none. -->
     <title>Carlos Keglevichs Portfolio</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <!--
-      Vite build entry. This file lives at the repo root (not public/) because
-      Vite treats index.html as the entry module and resolves this script from
-      it; public/ is now static passthrough only. The script tag is explicit --
-      Vite does not inject one, unlike CRA's HtmlWebpackPlugin.
-    -->
+    <!-- Vite resolves the app from this tag; it injects no entry script itself. -->
     <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

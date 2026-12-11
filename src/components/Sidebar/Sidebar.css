@@ -1,16 +1,14 @@
 /*
  * File: Sidebar.css
  * Module: components/Sidebar/Sidebar.css
- * Summary: All sidebar layout and control styling, converted from
- *   SidebarStyles.js (styled-components) to plain CSS.
- * Enterprise: Class names map 1-to-1 to the former styled exports
- *   (SidebarContainer → .sidebar, StyledLink → .sidebar-link, etc.)
- *   so grep still connects CSS to JSX. The react-scroll Link
- *   component receives its className prop directly instead of being
- *   wrapped in a styled() call.
+ * Summary: All sidebar layout and control styling: name block, navigation,
+ *   language and theme switches, CV download and legal buttons.
+ * Enterprise: Fixed on desktop, static on mobile. The react-scroll Link
+ *   receives its className directly; 'active' is the class react-scroll's
+ *   spy sets on the link of the section in view.
  */
 
-/* --- Container --- */
+/* Container */
 
 .sidebar {
   width: 280px;
@@ -29,7 +27,7 @@
   box-sizing: border-box;
 }
 
-/* --- Name / title block --- */
+/* Name / title block */
 
 .sidebar-name {
   text-align: center;
@@ -47,7 +45,7 @@
   color: var(--color-text-muted);
 }
 
-/* --- Navigation --- */
+/* Navigation */
 
 .sidebar-menu {
   margin-top: 1rem;
@@ -72,7 +70,7 @@
   color: var(--color-accent);
 }
 
-/* --- Language / theme toggle group --- */
+/* Language / theme toggle group */
 
 .sidebar-lang-group {
   margin-bottom: 1rem;
@@ -110,7 +108,7 @@
   font-weight: 700;
 }
 
-/* --- CV download --- */
+/* CV download */
 
 .sidebar-cv-wrapper {
   margin-top: 1rem;
@@ -142,7 +140,7 @@
   box-shadow: 0 8px 18px rgba(100, 255, 218, 0.14);
 }
 
-/* --- Footer --- */
+/* Footer */
 
 .sidebar-footer {
   margin-bottom: 0;
@@ -160,7 +158,7 @@
   margin-top: 0.15rem;
 }
 
-/* --- Legal buttons --- */
+/* Legal buttons */
 
 .sidebar-legal-btn {
   background: none;
@@ -172,7 +170,7 @@
   font: inherit;
 }
 
-/* --- Responsive --- */
+/* Responsive */
 
 @media (max-width: 768px) {
   .sidebar {

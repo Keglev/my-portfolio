@@ -9,7 +9,7 @@
  *   two breakpoints at the bottom (900px, 768px).
  */
 
-/* --- Container Layout --- */
+/* Container Layout */
 
 .about-container {
   text-align: left;
@@ -17,7 +17,7 @@
   color: var(--color-text);
 }
 
-/* --- Header (photo + heading) --- */
+/* Header (photo + heading) */
 
 .about-header {
   display: flex;
@@ -57,7 +57,7 @@
   margin: 0 0 1.5rem;
 }
 
-/* --- Storytelling Blocks --- */
+/* Storytelling Blocks */
 
 .about-blocks {
   display: grid;
@@ -91,7 +91,7 @@
   line-height: 1.55;
 }
 
-/* --- Career Strip --- */
+/* Career Strip */
 
 .career-strip {
   display: grid;
@@ -123,7 +123,7 @@
   margin-bottom: 0.5rem;
 }
 
-/* --- Responsive --- */
+/* Responsive */
 
 @media (max-width: 900px) {
   .about-blocks,
