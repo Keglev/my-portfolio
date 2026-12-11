@@ -89,7 +89,7 @@ A required check must report on every pull request. A workflow left out by a pat
 
 When the gate answers "not mine", the claimant's work jobs are skipped and its aggregator job (`build-and-test-frontend` or `build-and-test-docs`) passes. When it answers "mine", the aggregator requires the work job to succeed, and the token check and the YAML lint to succeed or skip. A documentation-only pull request therefore never waits on the test suite, and a source change never waits on the docs build.
 
-The frontend job runs, in this order: `npm run lint` over the whole repository, `npm run audit:ci` (fails on a high or critical advisory outside the allowlist in `scripts/audit-check.js`), `npm run test:coverage` (all settings in `vite.config.mjs`, so CI and a local run cannot drift), `npm run build`, and `npm sbom` for the runtime dependencies, checked with `jq` to be a non-empty CycloneDX document.
+The frontend job runs, in this order: `npm run lint` over the whole repository, `npm run audit:ci` (fails on a high or critical advisory outside the allowlist in `scripts/audit-check.js`), `npm run test:coverage` (all settings in `vite.config.mjs`, so CI and a local run cannot drift), the coverage group check (`scripts/ci/checkCoveragePartition.js`, see [Testing](08c-concepts-testing.md#enforced-thresholds)), `npm run build`, and `npm sbom` for the runtime dependencies, checked with `jq` to be a non-empty CycloneDX document.
 
 The Vercel token check calls the Vercel API and runs `vercel pull` with the pinned CLI against the preview settings. A deploy credential that stopped working fails a pull request instead of a production deploy. Fork and Dependabot pull requests get no secrets, so the check is skipped for them.
 
