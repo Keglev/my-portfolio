@@ -32,7 +32,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- --- Site header: breadcrumb + language switch + theme toggle + external nav --- -->
+  <!-- Site header: breadcrumb + language switch + theme toggle + external nav -->
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__title" href="https://keglev.github.io/">Portfolio</a>
@@ -44,10 +44,8 @@
       <div class="site-header__spacer"></div>
       <nav aria-label="Docs navigation">
         <ul class="site-header__nav">
-          <!-- No trailing arrow glyph: U+2197 has an emoji presentation form and
-               renders in colour on some platforms, which the zero-emoji rule for
-               docs output excludes. target/rel already carry the "opens elsewhere"
-               semantics for assistive tech. -->
+          <!-- No arrow glyph: U+2197 renders as a colour emoji on some platforms,
+               which the docs' no-emoji rule excludes. -->
           <li><a href="https://github.com/Keglev/my-portfolio" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       </nav>
@@ -72,10 +70,10 @@
     i18n rule: both languages ship together).
 
   Card set: mirrors landing-en.html exactly -- same six cards, same order,
-  same targets. See that file's header for why the other cards were removed.
+  same targets. Comments are in English; only the displayed copy is German.
 -->
 
-  <!-- --- Startseite: Hero + Kartenraster --- -->
+  <!-- Landing: hero + card grid -->
   <main class="hub" id="main">
 
     <div class="hub__hero">
@@ -92,7 +90,7 @@
       </div>
     </div>
 
-    <!-- --- Dokumentation --- -->
+    <!-- Documentation -->
     <p class="hub__section-label">Dokumentation</p>
     <div class="hub__grid">
 
@@ -102,8 +100,8 @@
         <span class="card__desc">arc42-Architekturdokumentation auf Englisch — 12 Kapitel, von Einführung &amp; Zielen bis zum Glossar</span>
       </a>
 
-      <!-- Kapitel 01 ist das einzige übersetzte arc42-Kapitel und damit der
-           deutsche Einstiegspunkt, bis weitere Kapitel Zwillinge erhalten. -->
+      <!-- Chapter 01 is the only translated arc42 chapter, so it is the German
+           entry point until further chapters gain twins. -->
       <a class="card" href="architecture/01-introduction-and-goals.de.html">
         <span class="card__tag">DE</span>
         <span class="card__title">Architektur</span>
@@ -124,17 +122,17 @@
 
     </div>
 
-    <!-- --- Generierte Berichte --- -->
+    <!-- Generated reports -->
     <p class="hub__section-label">Generierte Berichte</p>
     <div class="hub__grid">
 
-      <!-- Coverage-Bericht liegt unter der GitHub-Pages-Domain, kein relativer Pfad -->
+      <!-- Coverage report lives under the GitHub Pages domain, not a relative path -->
       <a class="card" href="https://keglev.github.io/my-portfolio/coverage/index.html">
         <span class="card__title">Testabdeckung</span>
         <span class="card__desc">Istanbul/Vitest-HTML-Bericht — Anweisungen, Zweige, Funktionen, Zeilen</span>
       </a>
 
-      <!-- SBOM liegt unter der GitHub-Pages-Domain, kein relativer Pfad -->
+      <!-- SBOM lives under the GitHub Pages domain, not a relative path -->
       <a class="card" href="https://keglev.github.io/my-portfolio/sbom/sbom.cdx.json">
         <span class="card__title">Software-Stückliste (SBOM)</span>
         <span class="card__desc">CycloneDX-SBOM der Laufzeitabhängigkeiten, die die Website ausliefert, mit jedem Build aus main neu erzeugt</span>
@@ -150,7 +148,7 @@
     end of every generated docs page by build_docs.js.
 -->
 
-  <!-- --- Site footer --- -->
+  <!-- Site footer -->
   <footer class="site-footer">
     <span>© Carlos Keglevich. Content and code available under their respective licenses.</span>
     <span>

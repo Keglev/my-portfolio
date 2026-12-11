@@ -32,7 +32,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- --- Site header: breadcrumb + language switch + theme toggle + external nav --- -->
+  <!-- Site header: breadcrumb + language switch + theme toggle + external nav -->
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__title" href="https://keglev.github.io/">Portfolio</a>
@@ -44,10 +44,8 @@
       <div class="site-header__spacer"></div>
       <nav aria-label="Docs navigation">
         <ul class="site-header__nav">
-          <!-- No trailing arrow glyph: U+2197 has an emoji presentation form and
-               renders in colour on some platforms, which the zero-emoji rule for
-               docs output excludes. target/rel already carry the "opens elsewhere"
-               semantics for assistive tech. -->
+          <!-- No arrow glyph: U+2197 renders as a colour emoji on some platforms,
+               which the docs' no-emoji rule excludes. -->
           <li><a href="https://github.com/Keglev/my-portfolio" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       </nav>
@@ -72,14 +70,11 @@
 
   Card set: six cards, fixed. Two entry points into the written docs (arc42
   overview and the documentation index), each in both languages, plus the
-  two generated reports. Everything else -- Deployment, Tests, Frontend,
-  Scripts, ADRs -- was removed from the landing because it lives inside the
-  arc42 chapter set and is reachable in two clicks via Architecture
-  (landing -> architecture/index.html -> the chapter). A landing card is for
-  entering the docs, not for indexing them; the index page does that job.
+  two generated reports. A landing card is for entering the docs, not for
+  indexing them: every chapter is two clicks away via Architecture.
 -->
 
-  <!-- --- Landing: hero + card grid --- -->
+  <!-- Landing: hero + card grid -->
   <main class="hub" id="main">
 
     <div class="hub__hero">
@@ -96,7 +91,7 @@
       </div>
     </div>
 
-    <!-- --- Documentation --- -->
+    <!-- Documentation -->
     <p class="hub__section-label">Documentation</p>
     <div class="hub__grid">
 
@@ -128,7 +123,7 @@
 
     </div>
 
-    <!-- --- Generated reports --- -->
+    <!-- Generated reports -->
     <p class="hub__section-label">Generated reports</p>
     <div class="hub__grid">
 
@@ -154,7 +149,7 @@
     end of every generated docs page by build_docs.js.
 -->
 
-  <!-- --- Site footer --- -->
+  <!-- Site footer -->
   <footer class="site-footer">
     <span>© Carlos Keglevich. Content and code available under their respective licenses.</span>
     <span>

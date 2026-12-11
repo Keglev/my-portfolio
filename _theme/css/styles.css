@@ -400,17 +400,17 @@
  *   docs/_theme/css/styles.css -- cascade order matters, tokens must stay
  *   first so every later file can reference these custom properties.
  *
- *   Theme contract: docs.js's inline boot script (in header.html) sets
+ *   Theme contract: the inline boot script in header.html sets
  *   data-theme="light|dark" on <html> before first paint, so the cascade
  *   never needs a prefers-color-scheme query and the page never flashes.
- *   Dark is the site's default identity (mirrors src/context/ThemeContext.js)
+ *   Dark is the site's default identity (mirrors src/context/ThemeContext.jsx)
  *   -- :root below IS the dark palette; :root[data-theme="light"] overrides
  *   it. With JS disabled the attribute is absent and the page still renders
  *   in dark, matching the live app's own no-storage fallback.
  */
 
 :root {
-  /* --- Dark theme (default) --- */
+  /* Dark theme (default) */
   --bg:            #0F1117;
   --surface:       #1A1D2E;
   --surface-2:     #141622;
@@ -427,7 +427,7 @@
   --code-bg:     #141622;
   --code-border: rgba(59, 130, 246, 0.35);
 
-  /* --- Layout --- */
+  /* Layout */
   --radius:       8px;
   --radius-sm:    4px;
   --maxw:         1200px;
@@ -438,7 +438,7 @@
   --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4);
   --shadow:    0 4px 12px rgba(0, 0, 0, 0.5);
 
-  /* --- Typography stacks --- */
+  /* Typography stacks */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-mono: 'JetBrains Mono', "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }
@@ -550,15 +550,14 @@ button:focus-visible {
  * File: components.css
  * Module: docs/_theme/css/components.css
  * Summary: Reusable chrome shared across doc pages: site header (with the
- *   language switch and theme toggle), TOC sidebar, mermaid diagram
- *   wrapper, and site footer. The landing page's card grid lives in
- *   landing.css instead.
+ *   language switch and theme toggle), TOC sidebar and site footer. Diagram
+ *   styles live in mermaid.css, the landing page's card grid in landing.css.
  * Enterprise: Fourth of seven files concatenated into
  *   docs/_theme/css/styles.css (see tokens.css's header); relies on
  *   tokens.css's custom properties already being in scope.
  */
 
-/* --- Site header --- */
+/* Site header */
 .site-header {
   position: sticky;
   top: 0;
@@ -628,7 +627,7 @@ button:focus-visible {
   background: var(--code-bg);
 }
 
-/* --- Language switch --- */
+/* Language switch */
 .lang-switch { display: inline-flex; gap: 0.15rem; }
 .lang-switch a {
   font-size: 0.8rem;
@@ -651,7 +650,7 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* --- Theme toggle --- */
+/* Theme toggle */
 .theme-toggle {
   display: inline-flex;
   padding: 0.35rem;
@@ -663,7 +662,7 @@ button:focus-visible {
 }
 .theme-toggle:hover { color: var(--text); border-color: var(--border-strong); }
 
-/* --- TOC sidebar --- */
+/* TOC sidebar */
 .doc-toc {
   position: sticky;
   top: calc(var(--topbar-h) + 16px);
@@ -717,7 +716,42 @@ button:focus-visible {
   font-size: 0.75rem;
 }
 
-/* --- Mermaid diagram wrapper --- */
+/* Site footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-footer a:hover { color: var(--link); }
+
+/* Narrow viewport (<= 620px) */
+@media (max-width: 620px) {
+  /* Hide nav links to save horizontal space; content is still reachable via the landing */
+  .site-header__nav { display: none; }
+  /* Stack footer items vertically when horizontal space is insufficient */
+  .site-footer { flex-direction: column; }
+}
+
+/*
+ * File: mermaid.css
+ * Module: docs/_theme/css/mermaid.css
+ * Summary: Layout of Mermaid diagrams on doc pages: the scrolling wrapper,
+ *   natural-size SVGs and thicker edges for legibility.
+ * Enterprise: Fifth of seven files concatenated into
+ *   docs/_theme/css/styles.css. Colours are not set here: page.html derives
+ *   Mermaid's themeVariables from the tokens and re-renders on theme change.
+ */
+
 .mermaid-wrapper {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -727,12 +761,9 @@ button:focus-visible {
   overflow-x: auto;
 }
 
-/* Reset pre/div styles that marked injects inside the wrapper.
-   width: max-content, not 100%: this element is the wrapper's scroll content,
-   so at 100% it stayed the width of the column and a wider SVG spilled out of
-   it without ever extending the wrapper's scrollable area -- the diagram was
-   clipped rather than scrollable. Sizing it to its content is what makes
-   overflow-x above actually produce a scrollbar. */
+/* Resets the pre/div that marked emits. width: max-content, not 100%: as the
+   wrapper's scroll content it must be as wide as the diagram, or a wide SVG
+   is clipped instead of producing a scrollbar. */
 .mermaid-wrapper pre.mermaid,
 .mermaid-wrapper div.mermaid {
   background: transparent;
@@ -743,12 +774,9 @@ button:focus-visible {
   min-width: 100%;
 }
 
-/* Render at natural size and let the wrapper scroll. The previous rule forced
-   width/max-width to 100%, which made a wide diagram shrink to fit the column
-   -- the sequence diagram in 06b-runtime-routing became unreadable long before
-   it reached a narrow viewport. Mermaid is initialised with useMaxWidth: false
-   (see page.html) so it no longer emits a competing width="100%".
-   margin: auto keeps narrow diagrams centred rather than left-stranded. */
+/* Natural size, the wrapper scrolls: shrinking a wide diagram to the column
+   makes its labels unreadable. Pairs with useMaxWidth: false in page.html;
+   margin: auto centres narrow diagrams. */
 .mermaid-wrapper svg {
   max-width: none;
   height: auto;
@@ -772,39 +800,13 @@ button:focus-visible {
   stroke-width: 2px !important;
 }
 
-/* --- Site footer --- */
-.site-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 2rem;
-  padding: 1.25rem 1.5rem;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.site-footer a {
-  color: var(--muted);
-  text-decoration: none;
-}
-.site-footer a:hover { color: var(--link); }
-
-/* --- Narrow viewport (<= 620px) --- */
-@media (max-width: 620px) {
-  /* Hide nav links to save horizontal space; content is still reachable via the landing */
-  .site-header__nav { display: none; }
-  /* Stack footer items vertically when horizontal space is insufficient */
-  .site-footer { flex-direction: column; }
-}
-
 /*
  * File: content.css
  * Module: docs/_theme/css/content.css
  * Summary: Typography for rendered markdown content inside .article --
  *   prose, headings, tables, inline code, code blocks, block quotes.
  *   Scoped to .article so it never reaches the surrounding chrome.
- * Enterprise: Fifth of seven files concatenated into
+ * Enterprise: Sixth of seven files concatenated into
  *   docs/_theme/css/styles.css (see tokens.css's header); .article is kept
  *   (not renamed to the reference's .doc-body) because scripts/docs/lib and
  *   page.html's TOC-highlight script already select on it.
@@ -858,7 +860,7 @@ button:focus-visible {
 .article li > ul,
 .article li > ol { margin-top: 0.3rem; margin-bottom: 0.1rem; }
 
-/* --- Tables --- */
+/* Tables */
 .article table {
   width: 100%;
   border-collapse: collapse;
@@ -884,7 +886,7 @@ button:focus-visible {
 }
 .article tr:nth-child(even) td { background: var(--surface-2); }
 
-/* --- Inline code --- */
+/* Inline code */
 .article code {
   font-family: var(--font-mono);
   font-size: 0.85em;
@@ -895,7 +897,7 @@ button:focus-visible {
   color: var(--link);
 }
 
-/* --- Code blocks --- */
+/* Code blocks */
 .article pre {
   background: var(--code-bg);
   border: 1px solid var(--code-border);
@@ -915,7 +917,7 @@ button:focus-visible {
   color: var(--text);
 }
 
-/* --- Block quotes --- */
+/* Block quotes */
 .article blockquote {
   border-left: 4px solid var(--accent);
   padding: 0.5rem 1.25rem;
@@ -938,7 +940,7 @@ button:focus-visible {
  * Module: docs/_theme/css/landing.css
  * Summary: Styles for docs/index.html and docs/index-de.html: hero, tech
  *   stack badges, and the section card grid.
- * Enterprise: Sixth of seven files concatenated into
+ * Enterprise: Seventh of seven files concatenated into
  *   docs/_theme/css/styles.css (see tokens.css's header); owns .card and
  *   .card-grid outright -- components.css intentionally defines no card
  *   styling so there is exactly one definition to reconcile.
@@ -970,7 +972,7 @@ button:focus-visible {
   line-height: 1.7;
 }
 
-/* --- Technology stack badges --- */
+/* Technology stack badges */
 .stack {
   display: flex;
   flex-wrap: wrap;
@@ -1026,16 +1028,9 @@ button:focus-visible {
 /* Snap back to resting position on press */
 .card:active { transform: translateY(0); }
 
-/* Cards carry no icon. The emoji icons this rule used to size are gone (no
-   color emoji anywhere in docs output), and the reference theme's landing
-   uses a text tag rather than an icon -- so "none" was taken over authoring
-   a monochrome SVG set.
-
-   .card__tag replaces the one icon that carried meaning rather than
-   decoration: the German card's flag. Four of the six cards are two EN/DE
-   pairs with near-identical titles, so the language marker has to be
-   visible before the description is read. Text, not a flag -- a flag stands
-   for a country, and the marker is about a language. */
+/* Language marker for the EN/DE card pairs, whose titles are nearly equal.
+   Text, not a flag: a flag stands for a country, not a language. Cards carry
+   no icons (Standards Section 9). */
 .card__tag {
   align-self: flex-start;
   padding: 0.125rem 0.4rem;
@@ -1060,7 +1055,7 @@ button:focus-visible {
   line-height: 1.45;
 }
 
-/* --- Narrow viewport (<= 620px) --- */
+/* Narrow viewport (<= 620px) */
 @media (max-width: 620px) {
   .hub__grid { grid-template-columns: 1fr; }
   .hub__hero h1 { font-size: 1.5rem; }

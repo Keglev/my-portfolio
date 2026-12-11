@@ -6,17 +6,17 @@
  *   docs/_theme/css/styles.css -- cascade order matters, tokens must stay
  *   first so every later file can reference these custom properties.
  *
- *   Theme contract: docs.js's inline boot script (in header.html) sets
+ *   Theme contract: the inline boot script in header.html sets
  *   data-theme="light|dark" on <html> before first paint, so the cascade
  *   never needs a prefers-color-scheme query and the page never flashes.
- *   Dark is the site's default identity (mirrors src/context/ThemeContext.js)
+ *   Dark is the site's default identity (mirrors src/context/ThemeContext.jsx)
  *   -- :root below IS the dark palette; :root[data-theme="light"] overrides
  *   it. With JS disabled the attribute is absent and the page still renders
  *   in dark, matching the live app's own no-storage fallback.
  */
 
 :root {
-  /* --- Dark theme (default) --- */
+  /* Dark theme (default) */
   --bg:            #0F1117;
   --surface:       #1A1D2E;
   --surface-2:     #141622;
@@ -33,7 +33,7 @@
   --code-bg:     #141622;
   --code-border: rgba(59, 130, 246, 0.35);
 
-  /* --- Layout --- */
+  /* Layout */
   --radius:       8px;
   --radius-sm:    4px;
   --maxw:         1200px;
@@ -44,7 +44,7 @@
   --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4);
   --shadow:    0 4px 12px rgba(0, 0, 0, 0.5);
 
-  /* --- Typography stacks --- */
+  /* Typography stacks */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-mono: 'JetBrains Mono', "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 }

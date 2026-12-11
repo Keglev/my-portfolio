@@ -32,7 +32,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- --- Site header: breadcrumb + language switch + theme toggle + external nav --- -->
+  <!-- Site header: breadcrumb + language switch + theme toggle + external nav -->
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__title" href="https://keglev.github.io/">Portfolio</a>
@@ -44,10 +44,8 @@
       <div class="site-header__spacer"></div>
       <nav aria-label="Docs navigation">
         <ul class="site-header__nav">
-          <!-- No trailing arrow glyph: U+2197 has an emoji presentation form and
-               renders in colour on some platforms, which the zero-emoji rule for
-               docs output excludes. target/rel already carry the "opens elsewhere"
-               semantics for assistive tech. -->
+          <!-- No arrow glyph: U+2197 renders as a colour emoji on some platforms,
+               which the docs' no-emoji rule excludes. -->
           <li><a href="https://github.com/Keglev/my-portfolio" target="_blank" rel="noopener">GitHub</a></li>
         </ul>
       </nav>
@@ -71,7 +69,7 @@
     header.html and footer.html by build_docs.js.
 -->
 
-  <!-- --- Doc layout: sticky TOC sidebar + article --- -->
+  <!-- Doc layout: sticky TOC sidebar + article -->
   <div class="doc-layout" id="main">
 
     <aside class="doc-toc" aria-label="On this page">
@@ -172,14 +170,9 @@
 
   </div>
 
-  <!-- Mermaid: every diagram is rendered here, in the browser, from the
-       self-hosted copy in _theme/vendor (build_docs.js copies it from npm).
-       It is imported only on pages that draw a diagram; the path is
-       adjusted at build time for nested pages (renderPages.js).
-       themeVariables are derived from the theme tokens at render time.
-       Mermaid bakes colours into the SVG when it renders, so a stylesheet
-       cannot restyle a finished diagram: following the theme means
-       re-rendering. -->
+  <!-- Mermaid, self-hosted in _theme/vendor, loaded only on pages with a diagram.
+       It bakes colours into the SVG, so following the theme means re-rendering
+       with themeVariables derived from the tokens. -->
   <script type="module">
     const SOURCE_ATTR = 'data-diagram-source';
 
@@ -201,15 +194,9 @@
       return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
     }
 
-    // Level shading. Diagrams mark nesting depth with `class <nodes> l1..l4`;
-    // the palette for those levels is built here, from --surface toward
-    // --accent, so it inverts with the theme instead of being pinned to one.
-    //
-    // The fractions are not arbitrary. Each step is far enough from its
-    // neighbour to read as a distinct level (contrast ratio ~1.2 between
-    // adjacent steps in both themes) while the darkest step still holds
-    // 5.99:1 against --text in dark and 7.56:1 in light -- WCAG AA on every
-    // level, in both themes, not just at the comfortable end.
+    // Level shading for `class <nodes> l1..l4`, mixed from --surface toward
+    // --accent so it follows the theme. Steps differ by a contrast of ~1.2;
+    // the darkest keeps 5.99:1 (dark) and 7.56:1 (light) to --text, WCAG AA.
     const LEVEL_STEPS = [0.12, 0.26, 0.40, 0.54];
 
     function levelClassDefs() {
@@ -290,10 +277,8 @@
 
       diagrams.forEach((el) => {
         const source = el.getAttribute(SOURCE_ATTR);
-        // textContent, not innerHTML: the source is plain text and may contain
-        // characters that would otherwise be parsed as markup.
-        // The level palette is appended per render, so it is regenerated for
-        // the current theme rather than carried over from the previous one.
+        // textContent, not innerHTML: the source is plain text, not markup. The
+        // level palette is appended per render, so it matches the current theme.
         el.textContent = usesLevels(source) ? source + '\n' + levelClassDefs() + '\n' : source;
         // Mermaid skips any node it has already processed.
         el.removeAttribute('data-processed');
@@ -307,11 +292,8 @@
         // classic styling and content-sized nodes the diagrams were drawn for.
         layout: 'dagre',
         look: 'classic',
-        // Render at natural size instead of stretching to the container.
-        // With useMaxWidth on, mermaid emits width="100%" and a wide diagram
-        // is squeezed into the column until its labels are unreadable. Off,
-        // it keeps its real width and .mermaid-wrapper scrolls -- which is
-        // what the wrapper's overflow-x has always been there for.
+        // Natural width: with useMaxWidth on, a wide diagram is squeezed into the
+        // column until its labels are unreadable; .mermaid-wrapper scrolls instead.
         flowchart: { useMaxWidth: false, minNodeWidth: 1, wrappingWidth: 200 },
         sequence: { useMaxWidth: false },
         themeVariables: themeVariables(),
@@ -324,10 +306,8 @@
     // page opened directly in light theme cannot render dark first.
     render();
 
-    // A MutationObserver on the attribute rather than a click handler on the
-    // toggle button: this fires for any change to data-theme, whoever made it.
-    // The button is one such source; header.html's pre-paint boot script is
-    // another. Binding to the button would silently miss the rest.
+    // Observes the attribute, not the toggle button: data-theme also changes
+    // from header.html's pre-paint script, which a click handler would miss.
     new MutationObserver(render).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
@@ -376,7 +356,7 @@
     end of every generated docs page by build_docs.js.
 -->
 
-  <!-- --- Site footer --- -->
+  <!-- Site footer -->
   <footer class="site-footer">
     <span>© Carlos Keglevich. Content and code available under their respective licenses.</span>
     <span>
