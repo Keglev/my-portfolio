@@ -4,9 +4,8 @@
  * @summary Fixed left-hand navigation sidebar.
  * @enterprise Holds the name, the footer and the jump buttons to the German
  * legal pages; navigation, language and theme switching and the CV download
- * live in SidebarMenu. The active-section highlight is react-scroll's spy
- * on #scroll-container (see SidebarMenu), because the window itself never
- * scrolls in this layout.
+ * live in SidebarMenu. The jumps leave the animation to the scroll
+ * container's CSS (App.css), which turns it off for reduced motion.
  */
 import { useTranslation } from 'react-i18next';
 import './Sidebar.css';
@@ -33,7 +32,7 @@ const Sidebar = () => {
             className="sidebar-legal-btn"
             type="button"
             aria-label={t('sidebar.jumpToImpressum')}
-            onClick={() => document.getElementById('Impressum')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('Impressum')?.scrollIntoView()}
           >
             {t('impressumLink')}
           </button>
@@ -42,7 +41,7 @@ const Sidebar = () => {
             className="sidebar-legal-btn"
             type="button"
             aria-label={t('sidebar.jumpToPrivacy')}
-            onClick={() => document.getElementById('Datenschutz')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('Datenschutz')?.scrollIntoView()}
           >
             {t('datenschutzLink')}
           </button>

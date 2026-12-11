@@ -42,7 +42,7 @@ describe('Hero', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'hero.ctaProjects' }));
 
-    expect(target.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
+    expect(target.scrollIntoView).toHaveBeenCalledWith();
 
     document.body.removeChild(target);
   });
@@ -57,7 +57,7 @@ describe('Hero', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'hero.ctaExperience' }));
 
-    expect(target.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
+    expect(target.scrollIntoView).toHaveBeenCalledWith();
 
     document.body.removeChild(target);
   });

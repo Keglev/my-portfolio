@@ -19,7 +19,9 @@ const Hero = () => {
   const { t, i18n } = useTranslation();
   const cvFile = getCvFile(i18n.language);
 
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  // No behavior option: the scroll container's CSS animates the jump and
+  // turns the animation off for visitors who ask for reduced motion.
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView();
 
   return (
     <section className="hero" aria-label="Introduction">
