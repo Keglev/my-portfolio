@@ -112,11 +112,9 @@ describe('Contact', () => {
   });
 
   describe('submit guards', () => {
-    // The disabled submit button is the visible half of the consent gate; the
-    // handler's own check is the half that actually holds. A form can still be
-    // submitted with the Enter key while a disabled button is focused
-    // elsewhere, so the guard below is what keeps a message from being sent
-    // without consent -- a GDPR requirement, not a nicety.
+    // The disabled button is only the visible half of the consent gate: Enter
+    // can still submit the form, so the handler's own check is what keeps a
+    // message from being sent without consent (a GDPR requirement).
     it('should not send the message when the form is submitted without consent', () => {
       render(<Contact />);
       fill();

@@ -6,11 +6,9 @@
  * switch: which pages resolve to a translated twin, and what happens on the
  * pages that have none.
  *
- * The regression this locks down: DE used to point at the German landing on
- * every untranslated page, which silently threw the reader off the page they
- * were on. It must now be disabled instead -- href removed (that is what
- * blocks navigation) AND aria-disabled set (that is what assistive tech
- * reads). Asserting only one of the two would let the other regress.
+ * On a page without a German twin, DE must not send the reader elsewhere:
+ * it is disabled, with href removed (blocks navigation) AND aria-disabled
+ * set (what assistive tech reads). Each is asserted, so neither can regress.
  *
  * docs.js is a side-effecting browser script with no exports, so it is
  * evaluated as source against a jsdom document rather than imported. It

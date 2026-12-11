@@ -56,10 +56,8 @@ describe('SidebarMenu', () => {
   });
 
   describe('theme switch', () => {
-    // The button is a toggle whose label, tooltip, and glyph must all describe
-    // the theme it will switch TO, not the one currently active. Getting that
-    // backwards is invisible in a screenshot but tells a screen-reader user
-    // the opposite of what the button does.
+    // Label, tooltip and glyph describe the theme the button switches TO; the
+    // reverse looks fine in a screenshot but misleads a screen-reader user.
     beforeEach(() => {
       useTranslation.mockReturnValue({
         t: (k) => k,

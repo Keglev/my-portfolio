@@ -48,8 +48,7 @@ describe('Hero', () => {
   });
 
   it('should scroll to the career section when the visitor clicks the experience button', () => {
-    // The second scroll CTA was never exercised, so a typo in its target id
-    // would have shipped as a button that silently does nothing.
+    // A typo in the target id would ship a button that silently does nothing.
     const target = document.createElement('div');
     target.id = 'Career';
     target.scrollIntoView = vi.fn();
