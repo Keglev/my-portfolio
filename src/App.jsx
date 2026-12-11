@@ -4,7 +4,8 @@
  * @summary Root application component; composes the fixed sidebar with the
  * scrollable main content column.
  * @enterprise Single-page portfolio: no router, no pages/ layer -- each
- * section (Hero/About/Projects/Skills/Contact/Legal) renders exactly once,
+ * section (Hero/About/Projects/Skills/Career/Education/Contact/Legal)
+ * renders exactly once,
  * in the order the sidebar nav expects (SidebarMenu's NAV_ITEMS ids match
  * these section ids, its links are #id anchors). Projects comes before Skills so
  * recruiters see the live systems first. Wraps everything in ThemeProvider so
@@ -19,6 +20,7 @@ import About from './components/About/About';
 import Sidebar from './components/Sidebar/Sidebar';
 import Hero from './components/Hero/Hero';
 import Skills from './components/Skills/Skills';
+import Timeline from './components/Timeline/Timeline';
 import Contact from './components/Contact/Contact';
 import { ThemeProvider } from './context/ThemeContext';
 import Legal from './components/Legal/Legal';
@@ -50,6 +52,12 @@ function App() {
           <div className="section" id="About"><About /></div>
           <div className="section" id="Projects"><Projects /></div>
           <div className="section" id="Skills"><Skills /></div>
+          <div className="section" id="Career">
+            <Timeline headingKey="careerSection.heading" itemsKey="careerSection.items" />
+          </div>
+          <div className="section" id="Education">
+            <Timeline headingKey="educationSection.heading" itemsKey="educationSection.items" />
+          </div>
           <div className="section" id="Contact"><Contact /></div>
           <div className="section" id="Legal"><Legal /></div>
         </div>

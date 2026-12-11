@@ -3,8 +3,9 @@
  * @module src/__tests__/App
  * @testing App.jsx
  * @description Contract tests for the root App component: the top-level
- * render produces the container/scroll wrapper and all six section
- * wrappers (Hero, About, Projects, Skills, Contact, Legal) in the order
+ * render produces the container/scroll wrapper and all eight section
+ * wrappers (Hero, About, Projects, Skills, Career, Education, Contact,
+ * Legal) in the order
  * the sidebar nav expects, and a URL hash naming a section scrolls to it
  * on load.
  *
@@ -76,6 +77,18 @@ describe('App', () => {
     expect(document.getElementById('Skills')).toBeInTheDocument();
   });
 
+  it('should render the Career section when App mounts', () => {
+    setup();
+
+    expect(document.getElementById('Career')).toBeInTheDocument();
+  });
+
+  it('should render the Education section when App mounts', () => {
+    setup();
+
+    expect(document.getElementById('Education')).toBeInTheDocument();
+  });
+
   it('should render the Contact section when App mounts', () => {
     setup();
 
@@ -92,7 +105,7 @@ describe('App', () => {
     setup();
     const ids = Array.from(document.querySelectorAll('.section')).map((el) => el.id);
 
-    expect(ids).toEqual(['Hero', 'About', 'Projects', 'Skills', 'Contact', 'Legal']);
+    expect(ids).toEqual(['Hero', 'About', 'Projects', 'Skills', 'Career', 'Education', 'Contact', 'Legal']);
   });
 
   describe('URL hash on load', () => {
