@@ -87,7 +87,7 @@ Rendered inside `ProjectCard`. Selects `project.summaryDe` or `project.summaryEn
 
 ### ProjectLinks
 
-Rendered inside `ProjectCard`. Renders the primary links in a locked order (live app, docs hub, repository, optional second repository, API reference), skipping any that the entry does not set, then the optional `doc-links-row` of deep documentation links with titles in the active language.
+Rendered inside `ProjectCard`. Renders the primary links in a locked order (live app, docs hub, repository, optional second repository, API reference), skipping any that the entry does not set, in a two-column grid (one column below 768 px), then the optional `doc-links-row` of deep documentation links with titles in the active language.
 
 | Prop | Type | Required | Description |
 |------|------|----------|-------------|
