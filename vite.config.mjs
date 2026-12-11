@@ -115,9 +115,8 @@ export default defineConfig({
 
         // The groups partition the measured tree; a file in no group is
         // ungated, a file in two is checked against both, hence the `!(name)`
-        // carve-outs. Partition check 2026-12-11: 29 files, one group each.
-
-        // BUCKET: partition-completeness meta-test for coverage globs (CB-P10-01)
+        // carve-outs. CI enforces the partition after the coverage run
+        // (scripts/ci/checkCoveragePartition.js).
 
         // Project standard: 85% on every metric, every file.
         '**/src/**/*.jsx': {
