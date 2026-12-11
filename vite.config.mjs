@@ -117,7 +117,7 @@ export default defineConfig({
 
         // The groups partition the measured tree; a file in no group is
         // ungated, a file in two is checked against both, hence the `!(name)`
-        // carve-outs. Partition check 2026-12-11: 28 files, one group each.
+        // carve-outs. Partition check 2026-12-11: 27 files, one group each.
 
         // BUCKET: partition-completeness meta-test for coverage globs (CB-P10-01)
 
