@@ -88,7 +88,6 @@ export default defineConfig({
       exclude: [
         // Tests and fixtures never count toward their own coverage.
         'src/__tests__/**',
-        '__mocks__/**',
         'config/vitest/**',
         // Data, not code: the locale catalogues and the two config arrays of
         // hand-written copy. Only filler assertions on their contents would

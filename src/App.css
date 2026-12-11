@@ -4,7 +4,8 @@
  * Summary: Page shell: the sidebar beside the scrolling main column
  *   (stacked below 768px) and the section wrapper.
  * Enterprise: .main-content (#scroll-container) scrolls, not the window;
- *   react-scroll's links and spy target it, so it owns overflow-y.
+ *   the sidebar's anchor links and its active-section observer target it,
+ *   so it owns overflow-y and the smooth-scroll setting.
  */
 
 /* Layout shell */
@@ -34,6 +35,13 @@
   .main-content {
     margin-left: 0;
     padding: 1rem;
+  }
+}
+
+/* Anchor jumps animate only for visitors who have not asked the system for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .main-content {
+    scroll-behavior: smooth;
   }
 }
 

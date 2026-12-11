@@ -31,15 +31,8 @@ vi.mock('react-i18next', () => ({
   initReactI18next: { type: '3rdParty', init: vi.fn() },
 }));
 
-// react-scroll needs a real scroll container. The factory may return JSX: it is
-// hoisted, but its body runs on first import, when the JSX runtime is loaded.
-vi.mock('react-scroll', () => ({
-  Link: ({ children, to }) => <a href={`#${to}`}>{children}</a>,
-  Element: ({ children }) => <div>{children}</div>,
-  Events: { scrollEvent: { register: vi.fn(), remove: vi.fn() } },
-  animateScroll: {},
-  scrollSpy: { update: vi.fn() },
-}));
+// jsdom has no IntersectionObserver; the active-section hook has its own test.
+vi.mock('../components/Sidebar/useActiveSection', () => ({ default: () => null }));
 
 // Stub Projects to a bare marker element -- Projects.jsx itself renders from static
 // config (data/projects.config), not a fetch, but this test only cares that App

@@ -6,7 +6,7 @@
  * @enterprise Single-page portfolio: no router, no pages/ layer -- each
  * section (Hero/About/Projects/Skills/Contact/Legal) renders exactly once,
  * in the order the sidebar nav expects (SidebarMenu's NAV_ITEMS ids match
- * these section ids for react-scroll). Projects comes before Skills so
+ * these section ids, its links are #id anchors). Projects comes before Skills so
  * recruiters see the live systems first. Wraps everything in ThemeProvider so
  * every descendant can read the active theme. "./i18n" is imported for its
  * side effect only (i18next init) and must run before any translated
@@ -44,7 +44,7 @@ function App() {
       <Analytics />
       <div className="container">
         <Sidebar />
-        {/* id matches the containerId prop used by react-scroll in SidebarMenu */}
+        {/* id is the root SidebarMenu's active-section observer watches */}
         <div className="main-content" id="scroll-container">
           <div className="section" id="Hero"><Hero /></div>
           <div className="section" id="About"><About /></div>
