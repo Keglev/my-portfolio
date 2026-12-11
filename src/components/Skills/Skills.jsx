@@ -1,5 +1,5 @@
 /**
- * @file Skills.js
+ * @file Skills.jsx
  * @module components/Skills/Skills
  * @summary Skills section: a single-column stack of full-width skill groups.
  * @enterprise Single-column (not a grid) is deliberate so a recruiter can
