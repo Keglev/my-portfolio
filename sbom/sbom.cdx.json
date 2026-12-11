@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:c1876eb8-f79f-4b8b-9ee6-72070848df16",
+  "serialNumber": "urn:uuid:b422358a-80bd-450f-92d4-f35eddac9702",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-11T22:36:09.847Z",
+    "timestamp": "2026-12-11T22:41:40.376Z",
     "lifecycles": [
       {
         "phase": "build"
@@ -19,12 +19,12 @@
       }
     ],
     "component": {
-      "bom-ref": "my-portfolio@0.1.0",
+      "bom-ref": "my-portfolio@2.0.0",
       "type": "application",
       "name": "my-portfolio",
-      "version": "0.1.0",
+      "version": "2.0.0",
       "scope": "required",
-      "purl": "pkg:npm/my-portfolio@0.1.0",
+      "purl": "pkg:npm/my-portfolio@2.0.0",
       "properties": [
         {
           "name": "cdx:npm:package:private",
@@ -340,7 +340,7 @@
   ],
   "dependencies": [
     {
-      "ref": "my-portfolio@0.1.0",
+      "ref": "my-portfolio@2.0.0",
       "dependsOn": [
         "@fontsource/inter@5.3.0",
         "@fontsource/jetbrains-mono@5.3.0",
