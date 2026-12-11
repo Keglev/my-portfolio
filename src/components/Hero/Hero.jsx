@@ -1,5 +1,5 @@
 /**
- * @file Hero.js
+ * @file Hero.jsx
  * @module components/Hero/Hero
  * @summary Hero section: the first thing a recruiter sees.
  * @enterprise A short eyebrow line (stack + location), a value-proposition

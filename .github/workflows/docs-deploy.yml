@@ -155,10 +155,9 @@ jobs:
           run-id: ${{ steps.source.outputs.run-id }}
           github-token: ${{ github.token }}
 
-      # The Vercel project is connected to this repository, so every push to
-      # gh-pages would start a Vercel build of the docs branch, which fails.
-      # Vercel reads vercel.json from the commit it builds; this one turns Git
-      # deployments off for that branch.
+      # The Vercel project is connected to this repository and would build every
+      # gh-pages push (and fail). Vercel reads vercel.json from the commit it
+      # builds, so this one turns Git deployments off for that branch.
       - name: Disable Vercel builds of gh-pages
         run: |
           mkdir -p site

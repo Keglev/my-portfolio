@@ -1,5 +1,5 @@
 /**
- * @file ProjectSummary.js
+ * @file ProjectSummary.jsx
  * @module components/Projects/ProjectSummary
  * @summary Renders the descriptive summary for a curated project card.
  * @enterprise Both summaryEn and summaryDe are always present in the

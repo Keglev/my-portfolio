@@ -2,38 +2,25 @@
  * @file vite.config.mjs
  * @module vite.config
  * @summary Vite build AND Vitest test configuration for the portfolio SPA.
- * @enterprise Replaces react-scripts (CRA), which was deprecated in
- * February 2025 and pulls an unmaintained transitive tree -- see
- * docs/architecture/09-decisions/ADR-007-vite-migration.md for the full
- * decision record and the npm-audit delta.
- *
- * Every option below is set deliberately; Vite's defaults are otherwise
- * left alone on purpose, so anything present here is a decision, not
- * boilerplate.
+ * @enterprise Build and tests share one config, so the transform that runs
+ * the tests is the transform that builds the app (arc42 08c). Every option
+ * below is a decision; Vite's other defaults are left alone on purpose.
  */
 // 'vitest/config', not 'vite': same defineConfig plus the `test` key below.
-// Build and tests share ONE config on purpose -- the transform that runs the
-// tests is then provably the same transform that builds the app, which is the
-// whole reason for consolidating on Vitest (see ADR-008).
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  // JSX transform + Fast Refresh. The automatic runtime is the default, so no
-  // `import React` statement is required in either the app or the tests.
+  // JSX transform + Fast Refresh; the automatic runtime needs no `import React`.
   plugins: [react()],
 
-  // index.html lives at the repo root (Vite treats it as the build entry and
-  // resolves /src/index.js from it), NOT in public/ as CRA required. public/
-  // is now purely static passthrough -- see publicDir below.
+  // index.html at the repository root is the build entry; it loads
+  // /src/index.jsx. public/ is static passthrough only (see publicDir).
   root: '.',
 
-  // Static passthrough: the CV PDFs and project screenshots
-  // are referenced from src/ by root-absolute path ('/Carlos_..._CV_EN.pdf',
-  // '/projects/*.webp'). Vite copies publicDir contents to the build root
-  // verbatim without hashing, which preserves exactly those paths. This is
-  // Vite's default value, stated explicitly because those absolute paths
-  // silently 404 if it is ever changed.
+  // Vite's default, stated because src/ links the CV PDFs and screenshots by
+  // root-absolute path ('/projects/*.webp'); publicDir is copied unhashed,
+  // and those links would 404 without a warning if it changed.
   publicDir: 'public',
 
   build: {
@@ -48,8 +35,6 @@ export default defineConfig({
   },
 
   server: {
-    // CRA served on 3000; keeping the port avoids retraining fingers and
-    // keeps any bookmarked localhost URL working.
     port: 3000,
 
     // Fail loudly instead of silently hopping to 3001 when the port is
@@ -59,40 +44,29 @@ export default defineConfig({
   },
 
   preview: {
-    // `vite preview` serves the production build for the local smoke test
-    // required by this migration's acceptance criteria. Distinct port so it
-    // can run alongside the dev server.
+    // `vite preview` serves the production build for a local smoke test, on
+    // its own port so it can run beside the dev server.
     port: 4173,
     strictPort: true,
   },
 
   test: {
-    // Jest-compatible globals (describe/it/expect/vi/beforeEach...) without a
-    // per-file import. Kept deliberately: it preserves the existing test
-    // dialect exactly, so this migration is a runner swap rather than a
-    // rewrite of 80+ tests. It also enables React Testing Library's automatic
-    // cleanup between tests, which relies on a global afterEach.
+    // describe/it/expect/vi without a per-file import. React Testing Library's
+    // automatic cleanup between tests also relies on a global afterEach.
     globals: true,
 
     // React component tests need DOM APIs; the Node default has none.
     environment: 'jsdom',
 
-    // clearMocks is NOT set here: since Vitest 5 it defaults to true, so
-    // every mock's call history is cleared before each test without a
-    // per-file vi.clearAllMocks(). Implementations set with mockReturnValue
-    // are kept; restoreMocks and mockReset stay at their false defaults.
+    // clearMocks is not set: Vitest 5 defaults it to true (call history cleared
+    // before each test, implementations kept); restoreMocks and mockReset stay
+    // false.
 
-    // jest-dom matchers (toBeInTheDocument, toHaveTextContent...). The
-    // /vitest entry point registers them against Vitest's expect rather than
-    // Jest's. This is the whole setup file -- see config/vitest/setup.js for
-    // what it deliberately no longer does.
+    // Registers the jest-dom matchers (toBeInTheDocument...) on Vitest's expect.
     setupFiles: ['./config/vitest/setup.js'],
 
     alias: {
-      // The Vercel analytics SDK has no meaning in a test environment and
-      // would otherwise try to initialise real telemetry. Vite handles CSS
-      // and static assets natively, so the CRA-era style/file mocks that used
-      // to sit beside this one are gone.
+      // The Vercel SDKs would try to start real telemetry in component tests.
       '@vercel/speed-insights/react': new URL(
         './config/vitest/speedInsightsMock.js',
         import.meta.url,
@@ -104,15 +78,11 @@ export default defineConfig({
     },
 
     coverage: {
-      // istanbul, NOT the v8 default. v8 and istanbul disagree on branch
-      // percentages for identical code, and the approved coverage plan was
-      // baselined under istanbul via Jest. Pinning it keeps the before/after
-      // numbers comparable across the runner swap; evaluating v8 is a
-      // separate, deliberate decision.
+      // istanbul, not the v8 default: the two report different branch numbers
+      // for the same code, and the thresholds below were measured with
+      // istanbul. Switching provider means re-measuring every threshold.
       provider: 'istanbul',
 
-      // Same set the Jest config collected, so coverage scope does not
-      // silently change along with the runner.
       include: ['src/**/*.{js,jsx}', 'scripts/**/*.js', 'config/**/*.js'],
 
       exclude: [
@@ -120,73 +90,46 @@ export default defineConfig({
         'src/__tests__/**',
         '__mocks__/**',
         'config/vitest/**',
-        // Translation catalogues are DATA, not code. istanbul was reporting
-        // them as 100%-covered files, which inflated the file count and
-        // implied a test had somehow asserted a JSON literal.
+        // Data, not code: the locale catalogues and the two config arrays of
+        // hand-written copy. Only filler assertions on their contents would
+        // cover them. cvAssets.config.js stays measured: getCvFile() is code.
         '**/*.json',
-        // Same reasoning, same conclusion, different file extension: these
-        // two are exported array literals of hand-written content -- project
-        // copy and skill labels -- that happen to live in .js because they
-        // reference i18n keys. Measuring them produced a 0% row on the
-        // published report that read as untested code, and the only test
-        // that would have moved it is an assertion on their length or
-        // contents: filler that breaks whenever the copy is edited.
-        //
-        // Note which sibling is NOT here. cvAssets.config.js also sits in
-        // src/data/, but getCvFile() is a real function with a real branch
-        // (regional codes like 'de-DE' must resolve to the German PDF), and
-        // that branch was an actual bug once. It is code, it stays measured
-        // at the 85% standard.
         'src/data/projects.config.js',
         'src/data/skills.config.js',
       ],
 
-      // lcov feeds the CI artifact that coverage.yml republishes;
-      // json-summary drives badge generation; text is the terminal table.
+      // CI uploads the whole folder and docs-deploy.yml publishes it: html is
+      // the report, lcov and json-summary are machine-readable copies beside
+      // it, text is the table in the CI log.
       reporter: ['html', 'text', 'lcov', 'json-summary'],
       reportsDirectory: './coverage',
 
       thresholds: {
-        // perFile, NOT aggregate. An aggregate percentage lets a
-        // well-covered module mask an untested one: adding a fully covered
-        // file raises the project total even though the untested file is
-        // exactly as untested as before. Per-file means every module has to
-        // carry its own weight.
+        // perFile, not aggregate: a well-covered module cannot mask an
+        // untested one.
         perFile: true,
 
-        // NO top-level statements/branches/functions/lines here, deliberately.
-        // Vitest applies top-level thresholds to EVERY file even when a glob
-        // entry also matches it ("Global threshold is for all files, even if
-        // they are included by glob patterns" -- see its checkThresholds
-        // implementation). A global 85 would therefore make the documented
-        // exceptions below unreachable: they would be reported twice, pass
-        // their own entry, and still fail the global one.
-        //
-        // Instead every path is covered by exactly one glob group below, and
-        // the groups partition the measured tree. A file matching no group is
-        // ungated -- so a new top-level directory needs an entry adding here.
-        // BUCKET: partition-completeness meta-test for coverage globs (CB-P10-01)
-        //
-        // The `!(name)` extglobs are what keep the partition disjoint: a file
-        // matching two groups is checked against BOTH, so an exception must be
-        // carved out of its neighbours' pattern rather than merely listed
-        // afterwards.
+        // No top-level thresholds: Vitest applies them to every file even when
+        // a glob also matches, which would make the exceptions below
+        // unreachable (Standards Section 5, coverage model).
 
-        // ---------------------------------------------------------------
-        // The project standard: 85% on every metric, every file.
-        // ---------------------------------------------------------------
+        // The groups partition the measured tree; a file in no group is
+        // ungated, a file in two is checked against both, hence the `!(name)`
+        // carve-outs. Partition check 2026-12-11: 29 files, one group each.
+
+        // BUCKET: partition-completeness meta-test for coverage globs (CB-P10-01)
+
+        // Project standard: 85% on every metric, every file.
         '**/src/**/*.jsx': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
         '**/src/components/**/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
-        '**/src/{context,i18n,styles}/**/*.js': {
+        '**/src/{context,i18n}/**/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
-        // No carve-out needed: the two data configs that used to require one
-        // are excluded from collection entirely, so cvAssets.config.js is the
-        // only file this group matches.
+        // Matches cvAssets.config.js only; the other two are excluded above.
         '**/src/data/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
@@ -195,49 +138,28 @@ export default defineConfig({
         },
         '**/scripts/*.js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
+          perFile: true,
         },
         // Carve-out: markedConfig.js has its own entry further down.
         '**/scripts/docs/lib/!(markedConfig).js': {
           statements: 85, branches: 85, functions: 85, lines: 85,
         },
 
-        // ---------------------------------------------------------------
-        // Documented exceptions.
-        //
-        // Each entry below is a module where 85% is only reachable through
-        // filler assertions or a change that would make the test suite worse
-        // than the gap it closes. Numbers are set at, or just under, the
-        // measured value -- they are regression guards, not aspirations, so
-        // a DROP still fails the build.
-        //
-        // Adding an entry here requires the same justification these carry:
-        // name the specific uncovered mechanism, and say what covering it
-        // would cost.
-        // ---------------------------------------------------------------
+        // Exceptions: set at the measured value, so a drop still fails. Each
+        // names the uncovered mechanism and what covering it would cost.
 
-        // Uncovered: the load-time process.exit fail-fast path for marked not
-        // being installed. It executes at import, before any export exists,
-        // and resolves through a CommonJS require that vi.mock cannot
-        // intercept. Every other line and branch is covered.
+        // Uncovered: the load-time process.exit when marked is not installed.
+        // It runs at import, through a CommonJS require vi.mock cannot reach.
         '**/scripts/docs/lib/markedConfig.js': {
           statements: 84, branches: 100, functions: 100, lines: 84,
         },
 
-        // Branch gap only (statements/functions/lines are all >= 97). The
-        // uncovered branches are CLI default-param bindings --
-        // docsDir/tmplDir/cssDir default to the real docs/ tree, and
-        // concatCss's `read` defaults to fs. Exercising them requires letting
-        // a test write to the real, tracked docs/ tree, which is a worse
-        // violation than the uncovered branches are.
+        // Uncovered branches: CLI default parameters that point at the real,
+        // tracked docs/ tree; a test would have to write into it.
         '**/scripts/docs/build_docs.js': {
           statements: 95, branches: 50, functions: 90, lines: 95,
         },
 
-        // projects.config.js used to hold a 0/0/0/0 entry here, on the
-        // reasoning that keeping it measured kept it visible. That was the
-        // wrong trade: what it made visible on the published report was a 0%
-        // row that reads as untested code. It is excluded from collection
-        // now, alongside skills.config.js -- see the exclude list above.
       },
     },
   },

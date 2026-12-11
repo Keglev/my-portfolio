@@ -1,5 +1,5 @@
 /**
- * @file About.js
+ * @file About.jsx
  * @module components/About/About
  * @summary About section: profile photo, four storytelling blocks, and a
  * condensed career/education strip.

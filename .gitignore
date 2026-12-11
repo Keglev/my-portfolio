@@ -6,8 +6,7 @@
 # testing
 /coverage
 
-# production
-# Vite build output (CRA's /build is gone with react-scripts)
+# production build (Vite)
 /dist
 
 # misc
@@ -22,13 +21,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Generated docs output (npm run docs:build). The HTML is built in CI by
-# docs-deploy.yml and published to gh-pages -- it is never committed.
-# Listed explicitly rather than as a blanket docs/**/*.html because
-# docs/_theme/templates/*.html are hand-written sources that must stay
-# tracked. Without these entries a local docs build leaves ~35 untracked
-# files next to real new sources, and a git-status-based cleanup then risks
-# deleting a genuine new file with them.
+# Generated docs output (npm run docs:build), published to gh-pages by CI.
+# Listed path by path, not as docs/**/*.html: the templates in
+# docs/_theme/templates/ are hand-written sources and stay tracked.
 /docs/index.html
 /docs/index-de.html
 /docs/docs-index*.html
